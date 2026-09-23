@@ -147,9 +147,482 @@ off, so the change was a two-line rebuild: `Z_MICROSTEPS 8 → 32` and Z steps/m
 now 6.25 µm.
 
 Resolution decision: the z1 axis Resolution stays at 0.0001 like every other axis.
-The field only feeds `coordinatesMatch()` (move needed? soft-limit hit? position report
-drifted?), never the command or the DRO, and 0.00625 cannot be expressed in the
-`%.4f` move format. Revisit only if position-report drift resets appear in the log.
+Verified in the 2.6 source: the field only feeds `coordinatesMatch()` (move needed?
+soft-limit hit? position report drifted?), never the command text or the DRO. The DRO
+shows the coordinate OpenPnP commanded, not what the firmware did; the only position
+read-back is the M114 on enable, and Marlin prints that with two decimals. Marlin parses
+axis words with `strtof` and converts to steps with `LROUND(z * steps_per_mm)`, so the
+existing `%.4f` format (0.1 µm) already resolves every 6.25 µm step; no fifth digit is
+needed. Setting 0.00625 would gain nothing and would make Issues & Solutions propose
+`%.3f` for Z (`digitsToExpress()` caps at four digits).
+
+### Data Collection Settings
+
+Settings for the accuracy, repeatability and hysteresis runs:
+
+- Set the length display format to `%.4f` (Machine Setup → Preferences) so the DRO can
+  show commanded Z on the 6.25 µm grid.
+- Use increments that are multiples of 6.25 µm: 0.0125, 0.025, 0.05. A 0.01 jog is
+  1.6 steps, so it physically moves 12.5, 6.25, 12.5, 6.25 … µm in alternation. The jog
+  panel increments are fixed, so drive a ladder by typed coordinates or a script.
+- Record the physical commanded Z as round(Z × 160) / 160, not the DRO value.
+- Confirm with `M503` that the running firmware reports Z160 before the run.
+
+G-code for the ladder, typed into Machine Setup → Driver → GcodeDriver → Console. The
+machine must be homed first. Absolute mode is what OpenPnP leaves the controller in, so
+either style below works; the relative one is less error-prone for a ladder. Z is 160
+steps/mm, so every target that is a multiple of 0.00625 lands on a whole step. Feed
+F60 (1 mm/s) keeps each step slow; the firmware's Z cap is 500 mm/s (`M203` is in
+units per second), so nothing clamps these feeds.
+
+```
+M503                     ; confirm "M92 ... Z160.00"
+G90                      ; absolute
+G1 Z4.00000 F600          ; start of ladder, arrive from above
+M400                     ; finish move
+G1 Z3.99375 F60          ; one microstep down (6.25 µm)
+M400
+G1 Z3.98750 F60          ; two
+M400
+G1 Z3.98125 F60          ; three
+M400
+M114                     ; reports Z to 0.01 only; do not use it as the record
+```
+
+Relative form, one microstep per line:
+
+```
+G91                      ; relative
+G1 Z-0.00625 F600
+M400                     ; finish move
+G1 Z-0.00625 F600
+M400
+G90                      ; back to absolute before handing control to OpenPnP
+```
+
+The console bypasses OpenPnP's coordinate tracking. Finish every ladder by moving to
+the exact Z the DRO showed before the first console command (`G1 Z<dro value>` then
+`G90`), or by homing, before jogging from the GUI again. `M400` is needed because the
+console returns on `ok`, which Marlin sends when the move is queued, not finished.
+
+### Effective Z Motion
+
+`F` in Marlin G-code is always mm per minute (G94 units-per-minute mode is the only
+mode Marlin implements), so `F600` is 10 mm/s. `M203` is mm/s and `M204` is mm/s².
+OpenPnP keeps its own settings in mm/s and mm/s² and multiplies the feed by 60 when
+it builds the `MOVE_TO_COMMAND`. Three layers set what a Z move actually gets; the
+tightest wins.
+
+| Layer | Feed | Acceleration |
+|---|---|---|
+| OpenPnP z1 axis (`machine.xml`) | 200 mm/s = `F12000` | 250 mm/s² = `M204 S250` (1000 until 2026-09-22) |
+| OpenPnP stock default for a new axis | 250 mm/s | 500 mm/s² |
+| Marlin cap, Z (`DEFAULT_MAX_FEEDRATE`, `DEFAULT_MAX_ACCELERATION`) | 500 mm/s = `F30000` | 10000 mm/s² |
+| Marlin default travel accel (only until the first OpenPnP move) | — | 2500 mm/s² |
+| **Effective on every OpenPnP Z move** | **200 mm/s, never reached** | **250 mm/s²** |
+
+Neither Marlin cap bites; the z1 axis fields are the real values. An earlier draft of
+this section read the Z cap as 500 mm/min. The `M503` header says `units/s` and
+`M203` is documented as units per second (`M200-M205.cpp:174`), so it is 500 mm/s.
+At 250 mm/s² the axis would need 80 mm to reach 200 mm/s, so a ~22 mm plunge from
+the safe zone to a pick Z is triangular: it peaks near 74 mm/s and takes about 0.6 s
+(at the old 1000, 148 mm/s and 0.3 s).
+Machine speed is 1.0 and no part overrides speed; the speed slider scales feed
+linearly and acceleration by its square, so 0.5 gives `M204 S250`.
+
+`M204 S` is Marlin's legacy form and sets both `P` (print) and `T` (travel)
+(`M200-M205.cpp`, `GcodeSuite::M204`). With no extruder every block is a travel
+block (`planner.cpp:2504`), so `T` is the value in use, and `M204 S`, `M204 T` and
+`M204 P… T…` are equivalent here. `M503` reports `P R T` only, never `S`. The `M503`
+taken on 2026-09-22:
+
+```
+M203 X1500.00 Y1500.00 Z500.00 A50000.00 B50000.00    ; units/s
+M201 X10000.00 Y10000.00 Z10000.00 A10000 B10000       ; units/s²
+M204 P250.00 R3000.00 T250.00
+M205 D20000.00 S0.00 T0.00 J0.01
+```
+
+`M204 P250 T250` is not a firmware default (those are 2000 and 2500). It is the last
+move OpenPnP sent: 1000 × 0.5². The x and y axes (then both 1000) use
+OneSidedPositioning with a `backlash-speed-factor` of 0.5, so the final segment of every X/Y move goes out at
+speed factor 0.5 (`AbstractMotionPlanner.java:582`, acceleration scaled by the square
+in `Motion.java:292`), and a 50 % jog does the same. Every OpenPnP move re-sends
+`M204`, so the console value is only ever the last move's. EEPROM is off in this
+build, so nothing set by `M201`, `M203` or `M204` would survive a reset anyway.
+
+For the bench: any acceleration change goes in the axis field in OpenPnP (Machine
+Setup → Axes → z1 → Acceleration), not in Marlin. Console `G1` lines without a
+preceding `M204` run at whatever the last OpenPnP move set: the z1 value after a
+Z-only jog, the X/Y backlash value (500 × 0.5² = 125 since 2026-09-22) after any X/Y
+move.
+
+### DTI Session 2026-09-16
+
+Data: `docs/Z-DTI-Tests-2026-09-16.csv` (six tests, N1, dial test indicator reading in
+mils to 0.05 mil = 1.27 µm). "Err" in the sheet is DTI travel minus commanded travel, so
+a negative Err means the tip ended **lower** than commanded. Each test was re-zeroed
+(the DTI reading at Z 0 is 2.4, 2.5, 4.3, 4.9, 15.4 and 9.5 mil across the six tests),
+so absolute positions cannot be compared between tests, only within one.
+
+Headline: the axis is far better than the 20 µm mechanical floor assumed above. The
+limits now are a slow downward drift of roughly 1 µm per cycle, a 10–30 µm loss on
+direction reversal, and a 30 µm transient overshoot at F600.
+
+#### Linearity
+
+Plunge from +1.0 mm to each target in turn, F600.
+
+| Ladder | Steps | Mean step | Step σ | Detrended residual σ |
+|---|---|---|---|---|
+| 6.25 µm | 14 | 7.0 µm | 2.3 µm | 1.6 µm |
+| 12.5 µm | 18 | 12.4 µm | 2.9 µm | 2.5 µm |
+
+Every 6.25 µm command produced a distinct move of 3.8–10.2 µm, so the 1/32 firmware
+build resolves single microsteps under load. Microstep non-uniformity is about ±3 µm,
+at the DTI's resolution. The 6.25 ladder's mean step of 7.0 µm is not a scale error:
+its error column drifts −0.75 µm per cycle, the same drift seen in the repeatability
+tests below, and the 12.5 ladder (+0.34 µm per cycle) shows a mean step of 12.4 µm.
+Quantisation is no longer a factor in anything downstream.
+
+#### Repeatability
+
+| Test | n | Raw σ | Range | Drift per cycle | Detrended σ |
+|---|---|---|---|---|---|
+| 1.0 mm plunge to one target | 13 | 2.2 µm | 6.4 µm | −0.53 µm | 0.8 µm |
+| 0.5 mm above, 10 × 0.05 mm steps | 12 | 5.5 µm | 17.7 µm | −1.39 µm | 2.3 µm |
+
+Same-direction arrival repeats to about 1 µm once the drift is removed, which is at
+the DTI's resolution. The stepped approach is noisier, 2.3 µm, and drifted almost three
+times faster. Both tests were monotonic in the same direction: the tip sat lower every
+cycle. Rows were about 15 s apart and the tests were run in file order, so the drift
+is also 2–6 µm per minute if it is time-based rather than per-move.
+
+The plunge-vs-ladder offset the earlier plan asked for is not extractable from this
+session because the DTI was re-zeroed between the two tests.
+
+#### Drift
+
+Four of the six tests show a monotonic downward creep of 0.5–1.4 µm per cycle (the
+6.25 ladder, both repeatability runs, and the zero readings of the hysteresis loop,
+which fell 15 µm over 19 moves). The 12.5 ladder, run second and straight after the
+first, does not, which argues against a steady thermal ramp. Candidates, in the order
+worth testing:
+
+- **The DTI mount.** The indicator is stuck to the 6 mm aluminium build plate with
+  thin double-sided tape. Adhesive tape under a side load creeps for hours, and the
+  direction (indicator sinking, reading as the tip going lower) fits. This is the
+  cheapest thing to rule out and the most likely.
+- **Hold-current sag.** See Hold Current below. It settles within seconds of each
+  stop, so it cannot accumulate across cycles on its own, but it would show as the
+  needle creeping for the first few seconds after every arrival, and a reading taken
+  at a variable moment after the stop adds noise.
+- **Thermal.** Motor and driver warm the rocker arm or belt. A 100 mm aluminium arm at
+  23 µm/m/K needs only ~0.5 K per µm, but the non-drifting second test makes a steady
+  ramp unlikely.
+- The compliance spring or shaft slide settling under repeated impacts at F600.
+
+Placement consequence if the axis really moves: a 20-minute job could see the tip
+20–40 µm lower than at calibration, comparable to the whole squish window in #11, and
+sniffle at MachineHome would not catch it. The drift test below decides this.
+
+#### Hold Current
+
+The TMC2226 drops from run current to hold current after standstill. In this build
+(`trinamic.cpp`): `TPOWERDOWN(128)`, about 2 s after the last step, then the current
+ramps down in steps set by `iholddelay(10)`. Z hold is `HOLD_MULTIPLIER 0.5`, and the
+M122 above confirms it: run 25/31, hold 12/31. With the head's spring load on the
+rocker, half the current means twice the load angle, so the rotor sags toward the
+load by a few µm, which is what the needle shows over the 30 s after a stop.
+
+There is no runtime G-code for it: `M906` sets run current, hold stays at the
+multiplier. The fork's `Configuration_adv.h:2896` already carries a commented
+`Z_HOLD_MULTIPLIER`; setting it to `1.0` is a one-line rebuild in the #60 style. Cost
+is Z motor and driver heat at standstill, which the thermal candidate above argues
+against. The 2026-09-17 static test showed no settling term at all (first reading 28 s after
+arrival equals the arrival reading), so the sag is under the DTI's resolution and the
+multiplier stays at 0.5.
+
+Where it matters even if small: any Z captured by hand after a pause (feeder Z, board
+Z, touch location) embeds the sagged position, while a job arrives and acts within
+the 2 s window at full current. That is a constant, absorbed by whatever reference
+was captured the same way, so it only bites if references are captured inconsistently.
+
+#### Hysteresis
+
+Loop at F60: 0 → −Δ → 0 → +Δ for Δ = 6.25 µm to 200 µm, no plunge, direct moves. Lost
+motion per move, computed from consecutive DTI readings:
+
+| Move | Same direction as previous | Reversal |
+|---|---|---|
+| 6–12 µm | 4–5 µm | 6–17 µm |
+| 25–37 µm | 6 µm | 12–13 µm |
+| 50–75 µm | 7 µm | 17–18 µm |
+| 100–150 µm | 4 µm | 21–23 µm |
+| 200–300 µm | 0 µm | 30–31 µm |
+
+Same-direction moves lose nothing beyond drift and DTI resolution. A reversal loses
+10–30 µm, and the loss grows with the length of the move, matching the 22 µm short /
+43 µm long observation from the previous session. Pure backlash would be a constant, so
+the length dependence is unexplained; it may be the drift adding to a constant of
+about 10 µm, since the longer moves were also the later ones. This does not change
+the Direction Of Approach conclusion: everything that matters arrives downward.
+
+#### Speed And Overshoot
+
+1.0 mm plunge at each feed, DTI needle watched for the transient past the final
+reading:
+
+| Feed | mm/s | Overshoot |
+|---|---|---|
+| F30–F200 | 0.5–3.3 | none seen |
+| F400 | 6.7 | 7.6 µm |
+| F600 | 10 | 30 µm |
+| F600, 10 mm plunge | 10 | 23 µm |
+| F600, 0.1 mm plunge | 10 | 30 µm |
+| F200, 0.1 mm plunge | 3.3 | 3.8 µm |
+
+Final positions were the same at all speeds within the drift, so the overshoot is a
+transient, not a settling error. It does not depend on move length, so it is not a
+planner effect; it is the head's kinetic energy at 10 mm/s going into the belt,
+rocker and compliance spring after a near-instant stop. Two things bear on real
+placements:
+
+- The console tests ran with whatever acceleration the last OpenPnP move had set:
+  1000 mm/s² after a Z-only jog, 250 after any X/Y move (see Effective Z Motion).
+  Which one the F600 rows saw was not recorded, so the 30 µm belongs to one of the
+  two and the sweep must set `M204` explicitly. Real plunges are much faster than any
+  row here, about 150 mm/s peak on a 22 mm plunge, with the same 1000 mm/s² stop. The
+  last 10 ms of every stop, 10 mm/s to rest over 50 µm, are identical whatever the
+  approach speed; what a real plunge adds is 140 ms of constant-force deceleration
+  before that. Whether the F600 rows stand in for a placement is a row in the sweep.
+- 30 µm at 10 mm/s is 3 ms of extra travel. Whether that presses the part 30 µm
+  deeper into paste or drives the tip into a part at impact depends on where the
+  compliance spring is on its stroke, which the DTI on the tip cannot see.
+
+Agree that acceleration, not feed, is the knob. The impulse the belt sees is set by
+the deceleration; halving the feed only quarters the energy while a ten-fold lower
+deceleration stretches the stop over 100 ms, longer than any plausible belt/rocker
+resonance period. The overshoot column was read from 240 fps slow-motion video, so
+the peak is real to about one frame (4 ms). Caveat: the DTI plunger has its own mass
+and spring, and a 10 mm/s stop can bounce the needle on its own. The acceleration
+sweep below separates the two, because a DTI artefact would not respond to `M204`.
+
+#### Next Data
+
+Requested, in priority order. All on N1 with the same DTI setup, zero **not** reset
+between tests that are meant to be compared.
+
+1. **Drift, no motion.** Done 2026-09-17 with a clamped DTI; see the next session.
+2. **Acceleration sweep.** Done 2026-09-22 as far as needed; see Acceleration
+   Tuning.
+3. **Plunge vs ladder, interleaved.** Alternate: 1.0 mm plunge, read; up 0.5 mm,
+   10 × 0.05 mm steps down, read. Ten pairs, no re-zero. Drift cancels in the pairwise
+   difference, which is the Final Adjustment value for sniffle.
+4. **Reversal at fixed length.** Dropped 2026-09-22: every Z that matters arrives
+   downward (see Direction Of Approach), so the length dependence is academic.
+
+Record a timestamp per row in future sheets. The 10 × 0.05 mm test ran rows 1–5 at
+F600 and rows 6–12 at F60 for both the 0.5 mm rise and the steps; no offset appears at
+the switch, so the stepped arrival is feed-independent between 1 and 10 mm/s within
+the drift. Next session: the DTI moves from tape to a steel clamp before anything
+else is measured.
+
+### DTI Session 2026-09-17
+
+Data: `docs/Z-DTI-Tests-2026-09-17.csv` from row 106 (the earlier rows repeat the
+09-16 tests). DTI clamped to the build plate, no tape. Readings estimated between
+0.5 mil marks. Plunge from +10 mm to Z 0 at F300, then three phases:
+
+| Phase | Duration | Head | Drift | Rate | Residual σ |
+|---|---|---|---|---|---|
+| Static | 34 min | sitting at Z 0 | −33 µm | 0.94 µm/min | 0.8 µm |
+| Lift 3 s, plunge, read | 13 min | at Z 0 except 3 s per minute | −9 µm | 0.74 µm/min | 0.9 µm |
+| Lift, wait, plunge, read | 27 min | at Z +10 between reads | −6 µm | 0.30 µm/min | 0.3 µm |
+
+Total over 75 minutes: −52 µm, tip lower.
+
+#### What It Says
+
+- **The tape was most of the 09-16 drift.** Per-cycle drift on 09-16 was 2–6 µm/min;
+  with the clamp it is under 1 µm/min. The mount is now good enough.
+- **Hold-current sag is negligible.** The first reading, 28 s after the plunge, was
+  identical to the arrival reading and the next was 1.3 µm lower, on the same line as
+  the rest. There is no fast settling term to see. `Z_HOLD_MULTIPLIER` stays at 0.5;
+  drop that item.
+- **The drift is linear, not settling.** 67 points over 34 min fit a straight line
+  with 0.8 µm residual, which is the reading resolution. Nothing exponential, so it
+  is not a spring, belt, or plastic part relaxing after the plunge. A steady rate over
+  half an hour is what a slow temperature ramp or a continuously loaded polymer
+  creeping looks like.
+- **Roughly two thirds of it depends on the head being down.** Parking at +10 mm
+  between reads cut the rate from 0.9 to 0.3 µm/min. The clean split candidates are
+  the loads that differ between Z 0 and Z +10: the belt and rocker holding against
+  the return spring at full extension, and the DTI plunger pushing up on the tip and
+  its compliance spring. The remaining 0.3 µm/min is there either way: frame,
+  extrusions, plate support post, bench, or a morning warm-up curve that had not
+  finished. Time-of-day is a confound, since the lifted phase was also the latest.
+- **Repeatability is unchanged.** Plunge-to-plunge scatter about the drift line is
+  under 1 µm in both plunge phases, the same as 09-16.
+
+#### Consequence
+
+A placement job does not sit at Z 0; it spends most of its time at Safe Z and plunges
+for a fraction of a second. So the job-time rate is the 0.3 µm/min figure or below,
+which is 10 µm over a 30 minute job, plus whatever the slow term does across a day.
+That is inside the ±50 µm squish window in #11 by a wide margin **as long as the Z
+reference is fresh at job start.** What the data cannot say is the day-to-day term:
+whether a feeder Z taught on Monday is still right on Friday. That is the number that
+decides how much sniffle has to do.
+
+The "more drift than I'd want" reading is right for hand-taught references that are
+hours or days old, and wrong for within-job drift, which is already small. The
+machine's stiffness is not the issue; the age of the references is.
+
+#### Recommendations
+
+Decision 2026-09-22: the Z reference will be a sniffle calibration before each job
+(#49). That makes items 4 and 5 below moot and they are dropped; no more drift
+measurements. Items 1–3 stand. The next bench work is Vacuum Forces On Z.
+
+1. **Stop chasing the drift mechanically for now.** 0.3–0.9 µm/min is well inside
+   what a fresh per-session reference absorbs. A beefier frame would reduce a term
+   that is not yet the limiting one.
+2. **Make the Z reference per session, not per machine.** That is #49 as already
+   planned: `ContactProbeNozzle`, VacuumSense, trigger `MachineHome`, touch location
+   on the build plate. The probe senses the same chain as placement (motor, belt,
+   rocker, tip, compliance spring, plate), so it tracks whichever of these is
+   drifting. Every hand-taught Z then only needs to be right relative to the plate at
+   the moment it was taught, and the probe at home carries the rest.
+3. **Periodic re-probe exists only by script.** The 2.6 triggers are `Manual`,
+   `MachineHome`, and `NozzleTipChange` (`ReferenceNozzleTip.java:149`); there is no
+   interval trigger. `ContactProbeNozzle.calibrateZ(ReferenceNozzleTip)` is public
+   (`ContactProbeNozzle.java:689`), so a `Job.Placement.Complete` script can call it
+   when more than N minutes have elapsed since the last probe. At 12 s per probe and
+   the measured rates, every 30 minutes is plenty; `NozzleTipChange` as the trigger
+   gives a similar cadence for free on jobs that swap tips. Write the script after
+   #49 passes its 20-home validation, not before.
+4. **Dropped 2026-09-22.** Measure the day-to-day term. Same clamp, head parked at Safe Z, machine
+   enabled but idle: read the DTI at start, after 1 h, and next morning. Then one
+   plunge and read. If the overnight change is under 30 µm the daily re-probe covers
+   it; if it is 100 µm or more, feeder and board Z need re-teaching against the probe
+   more often than once per session and #51 (board probing) moves up the list.
+5. **Dropped 2026-09-22.** One more split, cheap. 20 min static with the DTI on the rocker arm or nozzle
+   holder casting instead of the tip. If the 0.9 µm/min survives, the tip and
+   compliance spring are cleared and the belt/rocker or frame own it; if it drops to
+   0.3, the DTI load on the compliance spring is creeping the tip and placement (no
+   sustained load) does not see the extra term at all.
+6. **Acceleration.** Done 2026-09-22, z1 at 250 mm/s², overshoot 6.4 µm. See
+   Acceleration Tuning.
+
+### Acceleration Tuning
+
+**Done 2026-09-22.** z1 acceleration 1000 → 250 in the axis field. Overshoot at
+F600 fell from 30 µm to about 6.4 µm (0.25 mil, the DTI's reading limit) on 0.1, 1.0
+and 10 mm plunges alike. Not zero, but inside the drift and hysteresis terms, so it
+is good enough for now; the cost is about 1.2 s per placement (see Cost). The
+remaining sweep rows (2500, 500, 100, the real-plunge row and the head-casting row)
+were not run. Getting the time back, by sneak-up or a different motion control type,
+is tracked as a low-priority issue; see Sneak-Up. y went 1000 → 500 in the same
+session because 1000 felt abrupt on 1 mm steps.
+
+The placement-Z term this addressed was the 30 µm transient at F600. Acceleration is
+the knob, and it lives in OpenPnP, per axis, not in Marlin (see Effective Z Motion).
+The sweep measures it; the two sections after it, Axis Field and Sneak-Up, are the
+ways to apply the result.
+
+#### Sweep
+
+Console, DTI on the tip, N1, no re-zero. Use a 1.0 mm plunge, not 0.1 mm: at
+1000 mm/s² the axis needs 50 µm to reach 10 mm/s, so a 0.1 mm move is already
+triangular at 1000 and at lower accelerations never gets near F600, which would
+confound the acceleration rows with the feed rows already taken. A 1.0 mm plunge
+reaches 10 mm/s at every acceleration down to 100 (0.5 mm needed).
+
+```
+G90
+M204 S1000               ; row value; S sets P and T, T is the one in use
+G1 Z<target+1.0> F600
+M400
+G1 Z<target> F600
+M400                     ; overshoot from video, final from the DTI
+```
+
+Rows: `M204 S` at 2500, 1000, 500, 250, 100, three plunges each. Then two rows
+outside the console:
+
+- **Real plunge.** Head at Safe Z over the DTI, machine speed 100 %, type the target
+  into the Z DRO. This is the move a placement makes: 1000 mm/s², ~150 mm/s peak,
+  22 mm. If its overshoot matches the console row at 1000, the console rows stand in
+  for placements. If it is worse, repeat the sweep as DRO plunges with the z1
+  acceleration field changed between rows.
+- **DTI on the head casting**, real plunge, to see how much of the transient is the
+  compliance spring rather than belt and rocker.
+
+Pass: overshoot under 10 µm with the final position unchanged from the 1000 row
+within drift.
+
+#### Cost
+
+A plunge from the safe zone to a pick Z is about 22 mm and, with a 200 mm/s feed, is
+triangular at every acceleration below about 1800 mm/s²:
+
+| z1 acceleration | Peak speed | One 22 mm move | Added per placement (4 Z moves) |
+|---|---|---|---|
+| 1000 (until 2026-09-22) | 148 mm/s | 0.30 s | — |
+| 500 | 105 mm/s | 0.42 s | +0.5 s |
+| 250 (now) | 74 mm/s | 0.59 s | +1.2 s |
+| 100 | 47 mm/s | 0.94 s | +2.6 s |
+
+#### Axis Field
+
+Machine Setup → Axes → z1 → Acceleration. One field, every Z move including retracts
+and sniffle steps. Cheap down to 500; 250 costs more than a second per placement.
+
+#### Sneak-Up
+
+`DirectionalSneakUp` on z1 keeps the plunge at 1000 and slows only the last segment.
+Verified in `AbstractMotionPlanner.java:500-610`: the move is split `sneak-up-offset`
+before the target, the first part runs at the commanded speed and the second at
+`backlash-speed-factor`, which scales feed linearly and acceleration by its square.
+It needs a non-zero `backlash-offset` or the whole branch is skipped (`:504`); one
+microstep, 0.00625 mm, is enough, and it is absorbed by the capture rule because it
+is added to every move in that direction alike. N2 moves the opposite way on z1, so
+the offset lands on N2's retracts rather than its plunges; the sneak-up itself runs
+in both directions for both nozzles.
+
+Sizing, last segment 0.5 mm, from z1's 200 mm/s and 1000 mm/s²:
+
+| Speed factor | Last-segment accel | Peak speed in last 0.5 mm | Time per segment |
+|---|---|---|---|
+| 0.1 (the field's current value) | 10 mm/s² | 2.2 mm/s | 0.45 s |
+| 0.3 | 90 mm/s² | 6.7 mm/s | 0.15 s |
+| 0.5 | 250 mm/s² | 11 mm/s | 0.09 s |
+
+The sneak-up also ends every retract, so a placement pays four segments: 0.6 s at
+0.3, comparable to the axis field at 500, but the arrival is an order of magnitude gentler
+than anything in the sweep. The two moves are sent back to back and `M400` follows
+the pair (`NullMotionPlanner.java:50`), so Marlin junction-blends them; the slow
+block's entry speed is capped at its own feed, so the slow segment stays slow.
+Confirm on the DTI before trusting it.
+
+The axis field at 250 was taken without running 500 (see the top of this section),
+so sneak-up is the candidate for buying the 1.2 s back if placement time ever
+matters, alongside a look at the driver's motion control type. Deferred to the
+Z-speed issue. z1 currently holds `DirectionalCompensation`, factor 0.1, offset 0,
+which is inert.
+
+#### Y Axis
+
+Y is 1000 mm/s² in the same field on the y axis (x and y both run 200 mm/s). The Y
+feel is unrelated to the Z work and can be changed on its own. A coordinated move is
+limited by whichever axis reaches its own limit first, so lowering y also softens
+diagonal moves while x can stay at 1000; the x and y backlash segments already run
+at 250 (factor 0.5). No firmware setting is involved: the `M201` caps of 10000 never
+bite, `S_CURVE_ACCELERATION` is not compiled in, and `M205 J` junction deviation only
+acts between queued moves, which the null planner never leaves queued. Set to 500 on
+2026-09-22 and kept. Cost at 200 mm/s: a 20 mm feeder-to-feeder move goes from 0.28 s to 0.40 s, a
+200 mm move from 1.2 s to 1.4 s, so 0.25–0.4 s per placement over its two X/Y moves.
 
 ### Direction Of Approach
 
