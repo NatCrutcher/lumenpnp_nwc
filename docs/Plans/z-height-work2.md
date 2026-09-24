@@ -523,7 +523,7 @@ and 10 mm plunges alike. Not zero, but inside the drift and hysteresis terms, so
 is good enough for now; the cost is about 1.2 s per placement (see Cost). The
 remaining sweep rows (2500, 500, 100, the real-plunge row and the head-casting row)
 were not run. Getting the time back, by sneak-up or a different motion control type,
-is tracked as a low-priority issue; see Sneak-Up. y went 1000 → 500 in the same
+is tracked as [#61](https://github.com/NatCrutcher/lumenpnp_nwc/issues/61); see Sneak-Up. y went 1000 → 500 in the same
 session because 1000 felt abrupt on 1 mm steps.
 
 The placement-Z term this addressed was the 30 µm transient at F600. Acceleration is
@@ -608,8 +608,8 @@ Confirm on the DTI before trusting it.
 
 The axis field at 250 was taken without running 500 (see the top of this section),
 so sneak-up is the candidate for buying the 1.2 s back if placement time ever
-matters, alongside a look at the driver's motion control type. Deferred to the
-Z-speed issue. z1 currently holds `DirectionalCompensation`, factor 0.1, offset 0,
+matters, alongside a look at the driver's motion control type. Deferred to
+#61. z1 currently holds `DirectionalCompensation`, factor 0.1, offset 0,
 which is inert.
 
 #### Y Axis
