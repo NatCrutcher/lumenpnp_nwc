@@ -720,25 +720,32 @@ first-step part-off check.
 
 #### What It Means
 
-- **Shaft lift is the missing placement-Z term.** Every hand-taught Z (feeder, board,
-  head offset) is captured with the vacuum off and the shaft on its lower stop. At
-  placement the part seals the tip and the shaft rides 50–100 µm higher, so the part
-  is held that much above the taught Z: the "parts placed slightly high" symptom, at
-  the size of the whole ±50 µm squish window in #11. The amount depends on how well
-  each part seals, so it is between 0 and the sealed value, not a clean constant.
-- **Sniffle does not cancel it.** The probe fires with the tip open (N045 at −5350,
-  5 µm of lift), so it references the vacuum-off geometry within a few µm. Good for
-  drift tracking, silent on the sealed-part lift.
-- **Release helps.** When the vacuum drops the spring pushes the shaft back down onto
-  the part, which becomes a press into the paste at spring force, not a displacement.
-- **Fix is mechanical.** Software can absorb a constant, and the lift is not one. A
-  preload shim (or stiffer spring) that raises the preload above the sealed force
-  zeroes the lift for every part and every tip on that nozzle. The cost is a higher
-  force before the tip yields on contact, from the current ~0.2 N toward ~0.3 N,
-  which the 0402-class parts on this machine tolerate. Until then, a per-nozzle Z
-  offset of roughly −40 µm (N1/N045) and −80 µm (N2/N24) is the software stopgap,
-  applied via board Z or the #11 placement offset, knowing it overshoots on parts
-  that seal poorly.
+- **Shaft lift moves the part only while the vacuum holds it.** Every hand-taught Z
+  (feeder, board, head offset) is captured with the vacuum off and the shaft on its
+  lower stop. When the head stops at placement Z with a sealed part, the part is
+  50–100 µm above the taught depth. Then the valve opens, the spring pushes the shaft
+  back toward its stop at about 0.2 N, and the part goes with it until the shaft
+  lands on the stop or the paste pushes back harder. Paste yields far below 0.2 N on
+  a 1414-sized footprint, so the part ends at the taught depth and the lift becomes
+  placement **force**, not a position error. Squish is then set by the taught Z, and
+  it is independent of how well the part seals.
+- **So no Z correction.** A per-nozzle offset of −40/−80 µm would be added to a
+  position the release already restores, and would over-squish by that amount.
+  Dropped. This also means the lift does not explain "parts placed slightly high";
+  the zero part heights in #11 and references captured after an upward jog remain
+  the candidates for that.
+- **Two conditions to verify, cheap.** (a) The shaft returns fully: repeat the lift
+  test and read the DTI after vacuum off; the shaft seal's friction could hold it
+  up, and the spring force at the stop is only the preload. (b) It returns within
+  the 1000 ms place dwell: same test with the valve switched and the needle watched.
+  If either fails, the preload shim below becomes the fix; if both pass, the #11
+  squish ladder on the 9LED board is the only remaining check.
+- **Sniffle is unaffected.** The probe fires with the tip open (N045 at −5350, 5 µm
+  of lift), so it references the vacuum-off geometry, which is the geometry the part
+  ends up in after release.
+- **Preload shim, only if the return test fails.** Raising the preload above the
+  sealed force zeroes the lift outright, at the cost of a higher force before the
+  tip yields on contact, from ~0.2 N toward ~0.3 N.
 - **Both nozzles' knees pass.** Sharp for N045, a steep ramp for N24; both trigger
   30–45 µm above contact and both are inside the "sharp knee, σ ≤ 50 µm" gate. #49
   can proceed with the thresholds as they are; the remaining caveat is the pulsed,
