@@ -434,7 +434,7 @@ else is measured.
 
 ### DTI Session 2026-09-17
 
-Data: `docs/Z-DTI-Tests-2026-09-17.csv` from row 106 (the earlier rows repeat the
+Data: `docs/Z-DTI-Tests-2026-09-16.csv` from row 106 (the earlier rows repeat the
 09-16 tests). DTI clamped to the build plate, no tape. Readings estimated between
 0.5 mil marks. Plunge from +10 mm to Z 0 at F300, then three phases:
 
