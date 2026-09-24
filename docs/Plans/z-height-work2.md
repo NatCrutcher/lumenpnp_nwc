@@ -339,9 +339,13 @@ There is no runtime G-code for it: `M906` sets run current, hold stays at the
 multiplier. The fork's `Configuration_adv.h:2896` already carries a commented
 `Z_HOLD_MULTIPLIER`; setting it to `1.0` is a one-line rebuild in the #60 style. Cost
 is Z motor and driver heat at standstill, which the thermal candidate above argues
-against. The 2026-09-17 static test showed no settling term at all (first reading 28 s after
-arrival equals the arrival reading), so the sag is under the DTI's resolution and the
-multiplier stays at 0.5.
+against. The 2026-09-17 static test showed no settling term (first reading 28 s after arrival
+equalled the arrival reading), but the 2026-09-23 vacuum ladders, with the tip loaded
+near the plate, did show about 0.3 mil (7.6 µm) of relaxation within 5–10 s of every
+stop, before a reading could be taken. It is real, small, and a constant for any
+reading taken relaxed, while a job acts within the 2 s full-current window. Treat it
+as a constant; the multiplier stays at 0.5 unless a #60-style rebuild is happening
+anyway, in which case `Z_HOLD_MULTIPLIER 1.0` removes it.
 
 Where it matters even if small: any Z captured by hand after a pause (feeder Z, board
 Z, touch location) embeds the sagged position, while a job arrives and acts within
@@ -667,6 +671,80 @@ Two effects raised on the LumenPnP Discord, both measurable with the DTI:
   constant absorbed by the per-tip touch location as long as each tip calibrates
   itself.
 
+#### Results 2026-09-23
+
+Data: `docs/Z-DTI-Tests-2026-09-16.csv` rows 192–245. DTI on the tip end face for the
+lift test, on the shaft collar for the pull-down and knee ladders. Vacuum readings are
+steady state with the valve open. The DRO steps were 0.01 mm, which the 6.25 µm grid
+turns into alternating 6.25/12.5 µm moves (±2.5 µm on any single row; corrected below
+where it matters). Readings were taken after the hold-current relaxation of about
+0.3 mil (7.6 µm), see Hold Current.
+
+**Lift (test 1).** Tip in free air, vacuum off → on with the tip open → on with the
+tip taped shut:
+
+| Tip | Open tip | Sealed | Sealed vacuum |
+|---|---|---|---|
+| N045 | 4 µm up | **53 µm up** | −7350 |
+| N24 | 0 | **107 µm up** | −7180 |
+
+Far above the 10 µm line. Lift is not proportional to vacuum: the open tip reads
+about 73 % of the sealed level yet lifts almost nothing, so the compliance spring's
+preload is close to 70 % of the sealed force and only the last 30 % moves the shaft.
+The two tips are on different nozzles, so the 2× between them is two springs, not tip
+geometry (a tip-aperture force would differ 28× between N045 and N24). Implied spring
+rate is under 1 N/mm. With the tip sealed against the plate (ladder rows 3.94–3.92),
+N045 lifted only 13–18 µm at −7060: the shaft rises until the seal leaks, then hovers.
+
+**Pull-down (test 2).** N24 at 0.06 to 0 mm above the plate, vacuum on: the shaft
+moved 1–2.5 µm **up**, never down, at −4500 to −4970 (the tip does not seal on the
+plate; the taped value is −7180). Belt and rocker compliance under this load is below
+the DTI's resolution. N75 not tested; N24 is the widest tip in use, so drop it.
+
+**Vacuum knee, N045.** Plateau −5350 ± 10 from 0.35 mm above the plate down to
+0.10 mm, a gentle rise to −5916 at 3.97, a jump to −6882 at 3.96, saturation at
+−7050..−7090 from 3.95. Mechanical contact (collar stops following the DRO) at
+3.93–3.94. The part-on-high threshold of −5800 is crossed between 3.98 (−5745) and
+3.97 (−5916): 17 counts per µm against ±10 counts of plateau noise, so the sniffle
+trigger point is repeatable to about 1 µm at steady state. It sits 35–45 µm above
+mechanical contact, a per-tip constant the probe reference absorbs.
+
+**Vacuum knee, N24.** No plateau. The reading climbs from −1121 at 0.23 mm above
+contact to −1892 at 0.06 mm, then −2577, −2994, −3528, −4518 over the next 40 µm,
+and reaches −4971 at contact (4.00). The wide annulus throttles flow long before it
+seals. The part-on-high threshold of −3500 is crossed at about 4.035, on the steepest
+part of the ramp (about 50 counts per µm), 35 µm above contact. Usable, and the
+0.3 mm start offset is safe: at 0.13 mm above the tip still reads −1277, inside the
+part-off range (low −2500), while 0.05 mm above (−2577) would already fail the
+first-step part-off check.
+
+#### What It Means
+
+- **Shaft lift is the missing placement-Z term.** Every hand-taught Z (feeder, board,
+  head offset) is captured with the vacuum off and the shaft on its lower stop. At
+  placement the part seals the tip and the shaft rides 50–100 µm higher, so the part
+  is held that much above the taught Z: the "parts placed slightly high" symptom, at
+  the size of the whole ±50 µm squish window in #11. The amount depends on how well
+  each part seals, so it is between 0 and the sealed value, not a clean constant.
+- **Sniffle does not cancel it.** The probe fires with the tip open (N045 at −5350,
+  5 µm of lift), so it references the vacuum-off geometry within a few µm. Good for
+  drift tracking, silent on the sealed-part lift.
+- **Release helps.** When the vacuum drops the spring pushes the shaft back down onto
+  the part, which becomes a press into the paste at spring force, not a displacement.
+- **Fix is mechanical.** Software can absorb a constant, and the lift is not one. A
+  preload shim (or stiffer spring) that raises the preload above the sealed force
+  zeroes the lift for every part and every tip on that nozzle. The cost is a higher
+  force before the tip yields on contact, from the current ~0.2 N toward ~0.3 N,
+  which the 0402-class parts on this machine tolerate. Until then, a per-nozzle Z
+  offset of roughly −40 µm (N1/N045) and −80 µm (N2/N24) is the software stopgap,
+  applied via board Z or the #11 placement offset, knowing it overshoots on parts
+  that seal poorly.
+- **Both nozzles' knees pass.** Sharp for N045, a steep ramp for N24; both trigger
+  30–45 µm above contact and both are inside the "sharp knee, σ ≤ 50 µm" gate. #49
+  can proceed with the thresholds as they are; the remaining caveat is the pulsed,
+  cold-pump reading in the loop, which the Part Off test button at 0.3 mm above the
+  plate should confirm before the 20-home validation.
+
 Tests, all at one fixed commanded Z near Z 4:
 
 1. **Lift.** DTI on the tip end face in free air. Read pump off, pump on with tip
@@ -730,9 +808,11 @@ coordinates, and the touch location is meant to be captured once and never re-pr
 
 ### Bench session B: touch knee
 
-The first pass is done (see Bench Findings). Remaining: repeat the ladder with the
-pulsed Part Off test at 0.025 mm steps (one microstep) on plate, bare FR4, mask, and
-wet paste, and 10× at one spot to get σ. Outcomes:
+Done for N045 and N24 on the plate at steady state (Vacuum Forces On Z, Results
+2026-09-23): both pass. Remaining, and optional: the pulsed Part Off test at 0.3 mm
+above the plate to confirm the first-step part-off read with a cold pump, and a
+spot check on mask or wet paste if #49's validation shows a surface dependence.
+Outcomes:
 
 - Sharp knee, σ ≤ 50 µm → proceed to #49.
 - Mushy or σ > 50 µm → skip #49, do #50 manually, and spend the effort on fixture
