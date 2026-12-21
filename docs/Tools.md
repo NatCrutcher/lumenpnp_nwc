@@ -1,12 +1,13 @@
 # Repo Tools
 
-The helper scripts in `bin/`. They fall into three groups: running OpenPnP, working on the
-OpenPnP fork, and measuring what the machine sees.
+The helper scripts in `bin/`. They fall into four groups: running OpenPnP, editing its config,
+working on the OpenPnP fork, and measuring what the machine sees.
 
 | Script | Group | What it does |
 |---|---|---|
 | [`pnp26`](../bin/pnp26) | Run | Launches the released OpenPnP 2.6 against the live config |
 | [`pnptest`](../bin/pnptest) | Run | Launches the locally built `local-test` OpenPnP against the same config |
+| [`feeder-sets`](../bin/feeder-sets) | Config | Exports, removes and re-imports sets of feeders in `machine.xml` |
 | [`openpnp-deploy`](../bin/openpnp-deploy) | Fork | Builds the `local-test` branch and deploys it for `pnptest` |
 | [`openpnp-changes`](../bin/openpnp-changes) | Fork | Lists what changed between two OpenPnP refs |
 | [`openpnp-dev-setup`](../bin/openpnp-dev-setup) | Fork | One-time per-PC setup of the fork working tree |
@@ -27,6 +28,50 @@ deployed build's `BUILD.txt` (commit and merged branches) at startup so there is
 of which build is on screen. It refuses to start if nothing has been deployed.
 
 Both point at the same config directory, so a session in either one can rewrite `config/`.
+
+## Feeder Sets
+
+`feeder-sets` exists because `machine.xml` accumulates every feeder for every board, while the
+machine only ever holds the strips for the board in hand. It parks a project's feeders in
+`feeder-sets/<name>.feeders.xml` and brings them back, keyed on the convention that a feeder's
+name starts with its project (`9LED_1_01_a07`).
+
+```sh
+feeder-sets list                        # feeders per project prefix, then the saved sets
+feeder-sets list -v                     # every feeder: name, part, class, id
+feeder-sets export 9LED                 # copy 9LED* to feeder-sets/9LED.feeders.xml
+feeder-sets export 9LED --remove        # ...and take them out of machine.xml
+feeder-sets export 9LED_2 ABC -o bench  # several prefixes into one named set
+feeder-sets export --regex '_k16$' -o k16
+feeder-sets export --all                # everything, to all.feeders.xml
+feeder-sets import 9LED                 # append the set to machine.xml
+feeder-sets import 9LED --only '^9LED_2_'
+```
+
+A prefix is a literal `startswith`, so `9LED` also matches `9LEDX_…`; write `9LED_` to exclude
+it. `--regex` is `re.search` on the name, so anchor it when that matters. `-n` shows what any
+command would do without writing.
+
+**Close OpenPnP first.** It reads `machine.xml` only at startup and rewrites it from memory on
+save and exit, so an edit made underneath a running instance is silently undone. The tool
+refuses to write when it sees an OpenPnP Java process; `--force` overrides.
+
+Feeders move as text, never through an XML serializer: the tool finds each `<feeder>` by byte
+offset and cuts whole lines. A set file is those lines verbatim inside an
+`<openpnp-feeder-set>` wrapper, so `export --remove` then `import` restores the same bytes, and
+the config diff in git shows only the feeders that moved. Imports append, so a set taken from
+the middle of the list comes back at the end; OpenPnP does not care about the order.
+
+On import, a feeder whose id or name is already in `machine.xml` is a conflict and stops the
+import before anything is written. `--skip-existing` keeps the machine's version and
+`--replace` takes the set's. Feed counts and taught hole locations travel with the feeder, so
+`--replace` with a stale set rolls those back. A part id missing from `parts.xml` is only a
+warning.
+
+Re-exporting over an existing set is refused when it would drop feeders the set holds and the
+export does not — the easy mistake after `--remove`, when the set is the only copy. Import the
+set first, or pass `--force`. Before each change `machine.xml` is copied to `machine.xml.bak`
+(git-ignored) and then replaced atomically.
 
 ## Working on the Fork
 
@@ -92,7 +137,7 @@ bottom camera's geometric mean from `machine.xml`) is what converts them to mill
 
 ## Python With uv
 
-`bv-analyze` is Python; the rest are `sh`. The system interpreter is `EXTERNALLY-MANAGED` with no
+`bv-analyze`, `vacuum-log` and `feeder-sets` are Python; the rest are `sh`. The system interpreter is `EXTERNALLY-MANAGED` with no
 `pip`, so the script declares its own dependencies inline ([PEP 723](https://peps.python.org/pep-0723/))
 and runs under [uv](https://docs.astral.sh/uv/):
 

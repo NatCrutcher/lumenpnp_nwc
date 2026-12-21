@@ -1,0 +1,458 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.11"
+# dependencies = []
+# ///
+"""Move sets of feeders between OpenPnP's machine.xml and per-project files.
+
+machine.xml holds every feeder for every board ever set up. This parks the ones that are
+not on the machine right now in feeder-sets/<name>.feeders.xml and brings them back later:
+
+  list              Feeders in machine.xml, grouped by project prefix (the name up to the
+                    first "_"), then the saved sets. -v lists every feeder. Given a set
+                    name or file, lists that set instead.
+
+  export PREFIX...  Copy the feeders whose names start with any PREFIX to a set file.
+                    --regex RE selects by regular expression (re.search on the name)
+                    instead of, or as well as, prefixes; --all takes everything.
+                    --remove then deletes them from machine.xml.
+
+  import SET...     Append the feeders in each set (a name under feeder-sets/, or a path)
+                    to machine.xml. A feeder whose id or name is already there is a
+                    conflict: an error by default, or --skip-existing / --replace.
+
+Feeders are cut and pasted as text, never re-serialised, so every byte of a feeder and of
+the rest of machine.xml is exactly what OpenPnP wrote; export --remove followed by import
+restores the same feeders byte for byte (appended at the end of the list). machine.xml is
+copied to machine.xml.bak before each change and replaced atomically.
+
+OpenPnP reads machine.xml only at startup and rewrites it from memory on save and on exit,
+so changes made while it is running are lost. The tool refuses to write if it finds an
+OpenPnP process; --force overrides.
+
+Reads $NWC_DIR/config (default ~/dev/lumenpnp_nwc/config); --config and --sets override.
+"""
+
+import argparse
+import datetime
+import os
+import re
+import shutil
+import sys
+import xml.etree.ElementTree
+import xml.parsers.expat
+from xml.sax.saxutils import quoteattr
+
+MACHINE_PATH = ("openpnp-machine", "machine", "feeders")
+SET_ROOT = "openpnp-feeder-set"
+SET_PATH = (SET_ROOT,)
+SET_SUFFIX = ".feeders.xml"
+
+
+class Problem(Exception):
+    pass
+
+
+class Feeder:
+    def __init__(self, attrs, block):
+        self.id = attrs.get("id", "")
+        self.name = attrs.get("name", "")
+        self.cls = attrs.get("class", "").rsplit(".", 1)[-1]
+        self.part = attrs.get("part-id", "")
+        self.enabled = attrs.get("enabled", "true") == "true"
+        self.block = block          # the element's whole lines, indentation and newline included
+
+    @property
+    def project(self):
+        return self.name.split("_", 1)[0]
+
+
+class Doc:
+    """An XML file as bytes, with the <feeder> children of one container located in it."""
+
+    def __init__(self, path, container_path):
+        self.path = path
+        try:
+            with open(path, "rb") as f:
+                self.data = f.read()
+        except OSError as e:
+            raise Problem("%s: %s" % (path, e.strerror))
+        self._scan(container_path)
+
+    def _scan(self, container_path):
+        data = self.data
+        stack, starts, span = [], [], {}
+        parser = xml.parsers.expat.ParserCreate()
+
+        def start(tag, attrs):
+            stack.append(tag)
+            if tuple(stack) == container_path:
+                span["open"] = parser.CurrentByteIndex
+            elif tuple(stack[:-1]) == container_path and tag == "feeder":
+                starts.append((parser.CurrentByteIndex, attrs))
+
+        def end(tag):
+            if tuple(stack) == container_path:
+                span["close"] = parser.CurrentByteIndex
+            stack.pop()
+
+        parser.StartElementHandler = start
+        parser.EndElementHandler = end
+        try:
+            parser.Parse(data, True)
+        except xml.parsers.expat.ExpatError as e:
+            raise Problem("%s: not well-formed XML: %s" % (self.path, e))
+        if "open" not in span:
+            raise Problem("%s: no <%s> element" % (self.path, "><".join(container_path)))
+
+        # For <feeders/> expat reports the end of the tag, not a closing tag; there is
+        # nothing to cut, and import expands it.
+        self.empty_tag = data[span["close"]:span["close"] + 2] != b"</"
+        self.open, self.close = span["open"], span["close"]
+        self.indent = data[self._line_start(self.open):self.open]
+        self.newline = b"\r\n" if b"\r\n" in data else b"\n"
+
+        # Each feeder owns the lines from its own start to the next sibling's (or to the
+        # container's closing tag), which is only true if every one starts its own line.
+        edges = [self._own_line(i) for i, _ in starts]
+        if not self.empty_tag:
+            edges.append(self._own_line(self.close))
+        self.feeders = [Feeder(attrs, data[edges[n]:edges[n + 1]])
+                        for n, (_, attrs) in enumerate(starts)]
+        self.body = (edges[0], edges[-1]) if edges else None
+
+    def _line_start(self, i):
+        return self.data.rfind(b"\n", 0, i) + 1
+
+    def _own_line(self, i):
+        s = self._line_start(i)
+        if self.data[s:i].strip():
+            raise Problem("%s: byte %d: a feeder does not start on its own line; this is not "
+                          "the layout OpenPnP writes, so it cannot be edited as text"
+                          % (self.path, i))
+        return s
+
+    def with_feeders(self, feeders):
+        """The file's bytes with the container's feeders replaced by the given list."""
+        blocks = b"".join(f.block for f in feeders)
+        if not self.empty_tag:
+            a, b = self.body
+            return self.data[:a] + blocks + self.data[b:]
+        if not feeders:
+            return self.data
+        tag_end = self.close
+        name = MACHINE_PATH[-1].encode()
+        return (self.data[:self.open] + b"<" + name + b">" + self.newline + blocks
+                + self.indent + b"</" + name + b">" + self.data[tag_end:])
+
+
+# ---------------------------------------------------------------- locations and safety
+
+def repo_dir():
+    return os.environ.get("NWC_DIR") or os.path.expanduser("~/dev/lumenpnp_nwc")
+
+
+def openpnp_pids():
+    """PIDs of Java processes that look like OpenPnP. Linux only; elsewhere finds nothing."""
+    found = []
+    try:
+        pids = [p for p in os.listdir("/proc") if p.isdigit()]
+    except OSError:
+        return found
+    for pid in pids:
+        try:
+            with open("/proc/%s/cmdline" % pid, "rb") as f:
+                argv = f.read().split(b"\0")
+        except OSError:
+            continue
+        if (os.path.basename(argv[0]).startswith(b"java")
+                and any(b"openpnp" in a.lower() for a in argv)):
+            found.append(int(pid))
+    return found
+
+
+def write_atomic(path, data):
+    tmp = path + ".tmp"
+    with open(tmp, "wb") as f:
+        f.write(data)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, path)
+
+
+def write_machine(args, doc, feeders):
+    """Replace machine.xml's feeders, after checking the result parses to exactly those."""
+    new = doc.with_feeders(feeders)
+    check = Doc.__new__(Doc)
+    check.path, check.data = doc.path + " (edited)", new
+    check._scan(MACHINE_PATH)
+    if [f.block for f in check.feeders] != [f.block for f in feeders]:
+        raise Problem("internal error: edited machine.xml does not hold the expected feeders; "
+                      "nothing written")
+    if args.dry_run:
+        return
+    shutil.copy2(doc.path, doc.path + ".bak")
+    write_atomic(doc.path, new)
+
+
+def refuse_if_running(args):
+    pids = [] if args.force or args.dry_run else openpnp_pids()
+    if pids:
+        raise Problem("OpenPnP appears to be running (pid %s). It rewrites machine.xml from "
+                      "memory on save and exit, which would undo this. Close it first, or "
+                      "pass --force." % ", ".join(map(str, pids)))
+
+
+# ---------------------------------------------------------------- set files
+
+def set_path(args, name):
+    """A set argument is a path if it names an existing file or has a directory part."""
+    if os.path.isfile(name) or os.sep in name:
+        return name
+    if not name.endswith(SET_SUFFIX):
+        name += SET_SUFFIX
+    return os.path.join(args.sets, name)
+
+
+def set_bytes(feeders, source, selection):
+    stamp = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
+    head = "<%s version=\"1\" exported=%s source=%s selection=%s count=\"%d\">\n" % (
+        SET_ROOT, quoteattr(stamp), quoteattr(source), quoteattr(selection), len(feeders))
+    return head.encode() + b"".join(f.block for f in feeders) + ("</%s>\n" % SET_ROOT).encode()
+
+
+def saved_sets(args):
+    try:
+        names = sorted(n for n in os.listdir(args.sets) if n.endswith(SET_SUFFIX))
+    except OSError:
+        return []
+    return [os.path.join(args.sets, n) for n in names]
+
+
+# ---------------------------------------------------------------- commands
+
+def table(feeders):
+    w = max([len(f.name) for f in feeders] + [4])
+    for f in feeders:
+        print("  %-*s  %-8s %-22s %s%s" % (w, f.name, f.part, f.cls, f.id,
+                                           "" if f.enabled else "  (disabled)"))
+
+
+def summary(feeders):
+    projects = {}
+    for f in feeders:
+        projects.setdefault(f.project, []).append(f)
+    w = max([len(p) for p in projects] + [4])
+    for project, group in projects.items():
+        off = sum(not f.enabled for f in group)
+        print("  %-*s  %3d feeder%s%s" % (w, project, len(group), "" if len(group) == 1 else "s",
+                                          "  (%d disabled)" % off if off else ""))
+
+
+def cmd_list(args):
+    if args.set:
+        for name in args.set:
+            doc = Doc(set_path(args, name), SET_PATH)
+            print("%s: %d feeders" % (doc.path, len(doc.feeders)))
+            table(doc.feeders)
+        return
+    doc = Doc(args.machine, MACHINE_PATH)
+    print("%s: %d feeders" % (doc.path, len(doc.feeders)))
+    (table if args.verbose else summary)(doc.feeders)
+    for path in saved_sets(args):
+        saved = Doc(path, SET_PATH)
+        here = {f.id for f in doc.feeders}
+        loaded = sum(f.id in here for f in saved.feeders)
+        print("%s: %d feeders, %d of them in machine.xml" % (path, len(saved.feeders), loaded))
+        if args.verbose:
+            table(saved.feeders)
+
+
+def cmd_export(args):
+    if not (args.prefix or args.regex or args.all):
+        raise Problem("export: give one or more name prefixes, --regex RE, or --all")
+    try:
+        patterns = [re.compile(r) for r in args.regex]
+    except re.error as e:
+        raise Problem("--regex: %s" % e)
+
+    def wanted(f):
+        return (args.all or any(f.name.startswith(p) for p in args.prefix)
+                or any(r.search(f.name) for r in patterns))
+
+    doc = Doc(args.machine, MACHINE_PATH)
+    chosen = [f for f in doc.feeders if wanted(f)]
+    if not chosen:
+        raise Problem("no feeder in %s matches; `feeder-sets list -v` shows the names" % doc.path)
+    for p in args.prefix:
+        if not any(f.name.startswith(p) for f in chosen):
+            raise Problem("no feeder name starts with %r" % p)
+
+    selection = " ".join(["--all"] * args.all + args.prefix + ["--regex " + r for r in args.regex])
+    if args.output:
+        out = args.output
+    elif args.all:
+        out = set_path(args, "all")
+    elif len(args.prefix) == 1 and not args.regex:
+        out = set_path(args, args.prefix[0].rstrip("_-. ") or "all")
+    else:
+        raise Problem("export: several prefixes or a regex need -o NAME for the set file")
+    if out != "-" and os.sep not in out and not os.path.isfile(out):
+        out = set_path(args, out)
+
+    if args.remove:
+        if out == "-":
+            raise Problem("export: --remove needs a set file, not stdout")
+        refuse_if_running(args)
+
+    data = set_bytes(chosen, os.path.basename(doc.path), selection)
+    if out == "-":
+        sys.stdout.buffer.write(data)
+        return
+
+    # Overwriting a set is routine after a re-teach, but not if it would drop feeders that
+    # now exist nowhere else: the usual way there is exporting again after --remove.
+    if os.path.exists(out) and not args.force:
+        ids = {f.id for f in chosen}
+        lost = [f for f in Doc(out, SET_PATH).feeders if f.id not in ids]
+        if lost:
+            raise Problem("%s already holds %d feeder%s this export would drop (%s). Import "
+                          "that set first, choose another -o, or pass --force."
+                          % (out, len(lost), "" if len(lost) == 1 else "s",
+                             ", ".join(f.name for f in lost[:6]) + (", ..." if len(lost) > 6 else "")))
+
+    verb = "would write" if args.dry_run else "wrote"
+    if not args.dry_run:
+        os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+        write_atomic(out, data)
+        if [f.block for f in Doc(out, SET_PATH).feeders] != [f.block for f in chosen]:
+            raise Problem("%s did not read back as written; machine.xml untouched" % out)
+    print("%s %d feeders to %s" % (verb, len(chosen), out))
+    if args.verbose or args.dry_run:
+        table(chosen)
+
+    if args.remove:
+        gone = {id(f) for f in chosen}
+        write_machine(args, doc, [f for f in doc.feeders if id(f) not in gone])
+        print("%s %d feeders from %s, %d left" % (
+            "would remove" if args.dry_run else "removed", len(chosen), doc.path,
+            len(doc.feeders) - len(chosen)))
+
+
+def cmd_import(args):
+    try:
+        only = re.compile(args.only) if args.only else None
+    except re.error as e:
+        raise Problem("--only: %s" % e)
+    refuse_if_running(args)
+    doc = Doc(args.machine, MACHINE_PATH)
+
+    incoming, seen = [], {}
+    for name in args.set:
+        src = Doc(set_path(args, name), SET_PATH)
+        for f in src.feeders:
+            if only and not only.search(f.name):
+                continue
+            if f.id in seen:
+                raise Problem("feeder id %s (%s) is in both %s and %s"
+                              % (f.id, f.name, seen[f.id], src.path))
+            seen[f.id] = src.path
+            incoming.append(f)
+    if not incoming:
+        raise Problem("nothing to import")
+
+    # Sets keep OpenPnP's own indentation, so blocks drop in as they are; one written at a
+    # different depth would still load but is not what this tool produced.
+    ids = {f.id for f in incoming}
+    names = {f.name for f in incoming}
+    by_id = {f.id for f in doc.feeders}
+    by_name = {f.name for f in doc.feeders}
+    clash = [f for f in incoming if f.id in by_id or f.name in by_name]
+    keep = doc.feeders
+    if clash and args.replace:
+        keep = [f for f in doc.feeders if f.id not in ids and f.name not in names]
+    elif clash and args.skip_existing:
+        incoming = [f for f in incoming if f not in clash]
+    elif clash:
+        raise Problem("%d feeder%s already in %s by id or name (%s). Use --skip-existing to "
+                      "leave those alone or --replace to overwrite them."
+                      % (len(clash), "" if len(clash) == 1 else "s", doc.path,
+                         ", ".join(f.name for f in clash[:6]) + (", ..." if len(clash) > 6 else "")))
+
+    would = "would " if args.dry_run else ""
+    if clash:
+        print("%s%s %d existing feeders" % (would, "replace" if args.replace else "skip", len(clash)))
+    if not incoming:
+        print("nothing new to import")
+        return
+    write_machine(args, doc, keep + incoming)
+    print("%simport%s %d feeders into %s, %d total" % (
+        would, "" if args.dry_run else "ed", len(incoming), doc.path, len(keep) + len(incoming)))
+    if args.verbose or args.dry_run:
+        table(incoming)
+
+    parts_file = os.path.join(os.path.dirname(doc.path), "parts.xml")
+    try:
+        known = {p.get("id") for p in xml.etree.ElementTree.parse(parts_file).getroot()}
+    except (OSError, xml.etree.ElementTree.ParseError):
+        return
+    orphans = [f for f in incoming if f.part and f.part not in known]
+    if orphans:
+        print("warning: part id not in parts.xml: "
+              + ", ".join("%s (%s)" % (f.name, f.part) for f in orphans), file=sys.stderr)
+
+
+def main():
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("--config", metavar="DIR", default=os.path.join(repo_dir(), "config"),
+                        help="OpenPnP config directory (default: $NWC_DIR/config)")
+    common.add_argument("--sets", metavar="DIR", default=os.path.join(repo_dir(), "feeder-sets"),
+                        help="where set files live (default: $NWC_DIR/feeder-sets)")
+    common.add_argument("-v", "--verbose", action="store_true", help="list each feeder")
+    change = argparse.ArgumentParser(add_help=False)
+    change.add_argument("-n", "--dry-run", action="store_true", help="show what would happen")
+    change.add_argument("--force", action="store_true",
+                        help="write even if OpenPnP is running or a set would lose feeders")
+
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="command", required=True)
+
+    p = sub.add_parser("list", parents=[common], help="show feeders in machine.xml or in a set")
+    p.add_argument("set", nargs="*", help="set name or file to list instead of machine.xml")
+    p.set_defaults(run=cmd_list)
+
+    p = sub.add_parser("export", parents=[common, change], help="copy feeders to a set file")
+    p.add_argument("prefix", nargs="*", help="feeder name prefix, e.g. 9LED or 9LED_2")
+    p.add_argument("--regex", action="append", default=[], metavar="RE",
+                   help="also select names matching RE anywhere (repeatable; anchor with ^ $)")
+    p.add_argument("--all", action="store_true", help="select every feeder")
+    p.add_argument("-o", "--output", metavar="NAME",
+                   help="set name or file; - for stdout (default: the single prefix, or 'all')")
+    p.add_argument("--remove", action="store_true",
+                   help="delete the exported feeders from machine.xml")
+    p.set_defaults(run=cmd_export)
+
+    p = sub.add_parser("import", parents=[common, change], help="add a set's feeders to machine.xml")
+    p.add_argument("set", nargs="+", help="set name or file")
+    p.add_argument("--only", metavar="RE", help="import only feeders whose name matches RE")
+    g = p.add_mutually_exclusive_group()
+    g.add_argument("--skip-existing", action="store_true",
+                   help="leave feeders already in machine.xml (same id or name) as they are")
+    g.add_argument("--replace", action="store_true",
+                   help="overwrite feeders already in machine.xml with the set's version")
+    p.set_defaults(run=cmd_import)
+
+    args = ap.parse_args()
+    args.machine = os.path.join(args.config, "machine.xml")
+    try:
+        args.run(args)
+    except Problem as e:
+        sys.exit("feeder-sets: %s" % e)
+    except BrokenPipeError:        # `feeder-sets list -v | head`
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
