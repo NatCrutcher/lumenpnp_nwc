@@ -17,7 +17,7 @@ contributions to OpenPnP and Opulo. I'm using AI to help.
 |---|---|
 | `config/` | OpenPnP config (machine.xml, parts, packages, vision settings, scripts) |
 | `docs/` | Notes and guides (see below) |
-| `cad/` | 3D printable accessories (strip feeders, wire guide, adjustable legs) |
+| `cad/` | 3D printable accessories (strip feeders, wire guide, adjustable legs) and print calibration coupons |
 | `jobs/` | My OpenPnP job files |
 | `bin/` | Helper scripts — see [Repo Tools](docs/Tools.md) |
 
@@ -26,6 +26,7 @@ contributions to OpenPnP and Opulo. I'm using AI to help.
 - [LumenPnP Pick and Place Notes](docs/LumenPnP-Pick-and-Place-Notes.md) — install, calibration, feeders, fixes, enhancement ideas
 - [LumenPnP 4.1 Setup Checklist](docs/lumenpnp-4.1-setup-checklist.md)
 - [Nozzle Setup](docs/NozzleSetup.md) · [ReferenceStripFeeder](docs/ReferenceStripFeeder.md)
+- [3D Print Fit](docs/3D-Print-Fit.md) — printer, filament, and profile setup for parts that mate, plus design guidelines
 - [Issue Tracking](docs/Issue-Tracking.md) — how the [Issues](https://github.com/NatCrutcher/lumenpnp_nwc/issues) here are organized (they span LumenPnP hardware, my config, and OpenPnP software)
 - [OpenPnP Dev Guidelines](docs/openpnp-dev/OpenPnP_Dev_Guidelines.md) — rules for my OpenPnP fork work and selective upstream PRs
 - [Config Tutorial Capture](docs/Config-Tutorial-Capture.md) — method for turning the config git history into a tuning tutorial
