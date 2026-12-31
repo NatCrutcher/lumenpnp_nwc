@@ -158,9 +158,9 @@
    </package>
    <package version="1.1" bottom-vision-id="BVS_Stock" id="Cree_XE-G" description="NwcPcbLibrary:Cree_XE-G" pick-vacuum-level="0.0" place-blow-off-level="0.0">
       <footprint units="Millimeters" body-width="1.6" body-height="2.05" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
-         <pad name="A" x="-0.425" y="0.955" width="0.56" height="0.33" rotation="0.0" mark="false" roundness="20.0"/>
-         <pad name="K" x="0.425" y="0.955" width="0.56" height="0.33" rotation="0.0" mark="false" roundness="20.0"/>
-         <pad name="TP" x="0.0" y="-0.095" width="1.41" height="1.27" rotation="0.0" mark="false" roundness="7.874"/>
+         <pad name="A" x="-0.425" y="0.76" width="0.56" height="0.33" rotation="0.0" mark="false" roundness="20.0"/>
+         <pad name="K" x="0.425" y="0.76" width="0.56" height="0.33" rotation="0.0" mark="false" roundness="20.0"/>
+         <pad name="TP" x="0.0" y="-0.29" width="1.41" height="1.27" rotation="0.0" mark="false" roundness="7.874"/>
       </footprint>
       <vision-compositing compositing-method="Restricted" min-leverage-factor="0.2" extra-shots="0" allow-inside="true">
          <max-pick-tolerance value="0.0" units="Millimeters"/>
@@ -201,10 +201,10 @@
          <string>NT1</string>
       </compatible-nozzle-tip-ids>
    </package>
-   <package version="1.1" id="D_SOD-323F" description="Diode_SMD:D_SOD-323F" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+   <package version="1.1" id="D_SOD-323F" description="NwcPcbLibrary:D_SOD-323F" pick-vacuum-level="0.0" place-blow-off-level="0.0">
       <footprint units="Millimeters" body-width="1.8" body-height="1.4" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
-         <pad name="1" x="-1.1" y="0.0" width="0.5" height="0.5" rotation="0.0" mark="true" roundness="50.0"/>
-         <pad name="2" x="1.1" y="0.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="1" x="-1.05" y="0.0" width="0.8" height="0.9" rotation="0.0" mark="true" roundness="30.0"/>
+         <pad name="2" x="1.05" y="0.0" width="0.8" height="0.9" rotation="0.0" mark="false" roundness="30.0"/>
       </footprint>
       <vision-compositing compositing-method="Restricted" min-leverage-factor="0.2" extra-shots="0" allow-inside="true">
          <max-pick-tolerance value="0.0" units="Millimeters"/>
@@ -288,7 +288,7 @@
       </compatible-nozzle-tip-ids>
    </package>
    <package version="1.1" id="IND_DR1040" description="NwcPcbLibrary:IND_DR1040" pick-vacuum-level="0.0" place-blow-off-level="0.0">
-      <footprint units="Millimeters" body-width="11.0" body-height="12.8" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+      <footprint units="Millimeters" body-width="10.5" body-height="10.7" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
          <pad name="1" x="0.0" y="4.95" width="3.2" height="2.6" rotation="0.0" mark="true" roundness="30.0"/>
          <pad name="2" x="0.0" y="-4.95" width="3.2" height="2.6" rotation="0.0" mark="false" roundness="30.0"/>
       </footprint>
@@ -955,7 +955,7 @@
       </compatible-nozzle-tip-ids>
    </package>
    <package version="1.1" id="TI_WQFN-20_3x3_0.5mm" description="NwcPcbLibrary:TI_WQFN-20_3x3_0.5mm" pick-vacuum-level="0.0" place-blow-off-level="0.0">
-      <footprint units="Millimeters" body-width="3.6" body-height="3.6" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+      <footprint units="Millimeters" body-width="3.0" body-height="3.0" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
          <pad name="1" x="-1.4" y="0.75" width="0.25" height="0.6" rotation="90.0" mark="true" roundness="40.0"/>
          <pad name="2" x="-1.4" y="0.25" width="0.25" height="0.6" rotation="90.0" mark="false" roundness="40.0"/>
          <pad name="3" x="-1.4" y="-0.25" width="0.25" height="0.6" rotation="90.0" mark="false" roundness="40.0"/>
@@ -1006,20 +1006,20 @@
    </package>
    <package version="1.1" id="TSSOP-14_4.4x5mm_P0.65mm" description="Package_SO:TSSOP-14_4.4x5mm_P0.65mm" pick-vacuum-level="0.0" place-blow-off-level="0.0">
       <footprint units="Millimeters" body-width="4.4" body-height="5.0" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
-         <pad name="1" x="-2.8625" y="1.95" width="1.475" height="0.4" rotation="0.0" mark="true" roundness="50.0"/>
-         <pad name="2" x="-2.8625" y="1.3" width="1.475" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
-         <pad name="3" x="-2.8625" y="0.65" width="1.475" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
-         <pad name="4" x="-2.8625" y="0.0" width="1.475" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
-         <pad name="5" x="-2.8625" y="-0.65" width="1.475" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
-         <pad name="6" x="-2.8625" y="-1.3" width="1.475" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
-         <pad name="7" x="-2.8625" y="-1.95" width="1.475" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
-         <pad name="8" x="2.8625" y="-1.95" width="1.475" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
-         <pad name="9" x="2.8625" y="-1.3" width="1.475" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
-         <pad name="10" x="2.8625" y="-0.65" width="1.475" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
-         <pad name="11" x="2.8625" y="0.0" width="1.475" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
-         <pad name="12" x="2.8625" y="0.65" width="1.475" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
-         <pad name="13" x="2.8625" y="1.3" width="1.475" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
-         <pad name="14" x="2.8625" y="1.95" width="1.475" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="1" x="-2.875" y="1.95" width="1.55" height="0.4" rotation="0.0" mark="true" roundness="50.0"/>
+         <pad name="2" x="-2.875" y="1.3" width="1.55" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="3" x="-2.875" y="0.65" width="1.55" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="4" x="-2.875" y="0.0" width="1.55" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="5" x="-2.875" y="-0.65" width="1.55" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="6" x="-2.875" y="-1.3" width="1.55" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="7" x="-2.875" y="-1.95" width="1.55" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="8" x="2.875" y="-1.95" width="1.55" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="9" x="2.875" y="-1.3" width="1.55" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="10" x="2.875" y="-0.65" width="1.55" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="11" x="2.875" y="0.0" width="1.55" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="12" x="2.875" y="0.65" width="1.55" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="13" x="2.875" y="1.3" width="1.55" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="14" x="2.875" y="1.95" width="1.55" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
       </footprint>
       <vision-compositing compositing-method="Restricted" min-leverage-factor="0.2" extra-shots="0" allow-inside="true">
          <max-pick-tolerance value="0.0" units="Millimeters"/>
@@ -1361,6 +1361,875 @@
       <vision-compositing compositing-method="Restricted" min-leverage-factor="0.2" extra-shots="0" allow-inside="true">
          <max-pick-tolerance value="0.0" units="Millimeters"/>
       </vision-compositing>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="ADI-FC2QFN-17" description="NwcPcbLibrary:ADI-FC2QFN-17" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="3.0" body-height="3.0" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-1.3625" y="0.499" width="0.875" height="0.35" rotation="0.0" mark="true" roundness="0.0"/>
+         <pad name="2" x="-1.3875" y="-0.0265" width="0.825" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="3" x="-1.375" y="-0.526" width="0.85" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="4" x="-1.135" y="-1.3889" width="0.52" height="0.825" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="5" x="-0.57" y="-1.4139" width="0.25" height="0.775" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="6" x="0.0" y="-1.2039" width="0.3" height="1.195" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="7" x="0.57" y="-1.4139" width="0.25" height="0.775" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="8" x="1.135" y="-1.3889" width="0.52" height="0.825" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="9" x="1.375" y="-0.526" width="0.85" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="10" x="1.3875" y="-0.0265" width="0.825" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="11" x="1.3625" y="0.499" width="0.875" height="0.35" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="12" x="1.225" y="1.337" width="0.25" height="0.925" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="12" x="1.45" y="1.087" width="0.7" height="0.425" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="13" x="0.75" y="1.412" width="0.3" height="0.775" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="14" x="0.25" y="1.412" width="0.3" height="0.775" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="15" x="-0.25" y="1.412" width="0.3" height="0.775" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="16" x="-0.75" y="1.412" width="0.3" height="0.775" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="17" x="-1.45" y="1.087" width="0.7" height="0.425" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="17" x="-1.225" y="1.337" width="0.25" height="0.925" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="18" x="0.0" y="-0.0859" width="0.7" height="0.4" rotation="0.0" mark="false" roundness="0.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="Abracon_ASPI-F6060" description="NwcPcbLibrary:Abracon_ASPI-F6060" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="6.8" body-height="8.0" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="0.0" y="2.45" width="2.4" height="6.2" rotation="90.0" mark="true" roundness="29.4118"/>
+         <pad name="2" x="0.0" y="-2.45" width="2.4" height="6.2" rotation="90.0" mark="false" roundness="29.4118"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="Bourns_IND_SRP4020TA" description="NwcPcbLibrary:Bourns_IND_SRP4020TA" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="4.45" body-height="4.06" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-1.85" y="0.0" width="1.5" height="2.4" rotation="0.0" mark="true" roundness="0.0"/>
+         <pad name="2" x="1.85" y="0.0" width="1.5" height="2.4" rotation="0.0" mark="false" roundness="0.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="CP_Elec_10x12.6" description="NwcPcbLibrary:CP_Elec_10x12.6" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="10.3" body-height="10.3" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-4.35" y="0.0" width="4.4" height="1.9" rotation="0.0" mark="true" roundness="26.3158"/>
+         <pad name="2" x="4.35" y="0.0" width="4.4" height="1.9" rotation="0.0" mark="false" roundness="26.3158"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="CP_Elec_6.3x7.7" description="NwcPcbLibrary:CP_Elec_6.3x7.7" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="6.6" body-height="6.6" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-2.7" y="0.0" width="3.5" height="1.6" rotation="0.0" mark="true" roundness="31.25"/>
+         <pad name="2" x="2.7" y="0.0" width="3.5" height="1.6" rotation="0.0" mark="false" roundness="31.25"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="CP_Elec_8x10.5" description="NwcPcbLibrary:CP_Elec_8x10.5" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="8.5" body-height="8.5" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-3.7" y="0.0" width="4.4" height="2.5" rotation="0.0" mark="true" roundness="20.0"/>
+         <pad name="2" x="3.7" y="0.0" width="4.4" height="2.5" rotation="0.0" mark="false" roundness="20.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="C_0805_2012Metric_HD" description="NwcPcbLibrary:C_0805_2012Metric_HD" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="2.0" body-height="1.25" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-0.95" y="0.0" width="0.9" height="1.35" rotation="0.0" mark="true" roundness="30.0"/>
+         <pad name="2" x="0.95" y="0.0" width="0.9" height="1.35" rotation="0.0" mark="false" roundness="30.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="C_1206_3216M_SPLIT" description="NwcPcbLibrary:C_1206_3216M_SPLIT" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="3.2" body-height="1.6" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-1.475" y="0.5" width="1.15" height="0.8" rotation="0.0" mark="true" roundness="43.4782"/>
+         <pad name="2" x="-1.475" y="-0.5" width="1.15" height="0.8" rotation="0.0" mark="false" roundness="43.4782"/>
+         <pad name="3" x="1.475" y="0.5" width="1.15" height="0.8" rotation="0.0" mark="false" roundness="43.4782"/>
+         <pad name="4" x="1.475" y="-0.5" width="1.15" height="0.8" rotation="0.0" mark="false" roundness="43.4782"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="C_2220_5750M" description="NwcPcbLibrary:C_2220_5750M" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="5.7" body-height="5.0" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-2.55" y="0.0" width="1.8" height="5.4" rotation="0.0" mark="true" roundness="27.7778"/>
+         <pad name="2" x="2.55" y="0.0" width="1.8" height="5.4" rotation="0.0" mark="false" roundness="27.7778"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="Crystal_SMD_3225-4Pin_3.2x2.5mm" description="NwcPcbLibrary:Crystal_SMD_3225-4Pin_3.2x2.5mm" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="3.2" body-height="2.5" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-1.1" y="-0.85" width="1.4" height="1.2" rotation="0.0" mark="true" roundness="41.6666"/>
+         <pad name="2" x="1.1" y="-0.85" width="1.4" height="1.2" rotation="0.0" mark="false" roundness="41.6666"/>
+         <pad name="3" x="1.1" y="0.85" width="1.4" height="1.2" rotation="0.0" mark="false" roundness="41.6666"/>
+         <pad name="4" x="-1.1" y="0.85" width="1.4" height="1.2" rotation="0.0" mark="false" roundness="41.6666"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="D_SMA-FL" description="NwcPcbLibrary:D_SMA-FL" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="4.0" body-height="2.8" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-2.15" y="0.0" width="1.6" height="1.9" rotation="0.0" mark="true" roundness="27.7778"/>
+         <pad name="2" x="2.15" y="0.0" width="1.6" height="1.9" rotation="0.0" mark="false" roundness="27.7778"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="D_SMB" description="NwcPcbLibrary:D_SMB" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="4.6" body-height="4.0" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-2.15" y="0.0" width="2.5" height="2.3" rotation="0.0" mark="true" roundness="21.7391"/>
+         <pad name="2" x="2.15" y="0.0" width="2.5" height="2.3" rotation="0.0" mark="false" roundness="21.7391"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="D_SMC" description="NwcPcbLibrary:D_SMC" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="7.1" body-height="6.2" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-3.4" y="0.0" width="3.3" height="2.5" rotation="90.0" mark="true" roundness="20.0"/>
+         <pad name="2" x="3.4" y="0.0" width="3.3" height="2.5" rotation="90.0" mark="false" roundness="20.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="D_SMC_BIDIR" description="NwcPcbLibrary:D_SMC_BIDIR" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="7.1" body-height="6.2" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-3.4" y="0.0" width="3.3" height="2.5" rotation="90.0" mark="true" roundness="20.0"/>
+         <pad name="2" x="3.4" y="0.0" width="3.3" height="2.5" rotation="90.0" mark="false" roundness="20.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="Fuse_1812_4532Metric" description="NwcPcbLibrary:Fuse_1812_4532Metric" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="4.5" body-height="3.2" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-2.1375" y="0.0" width="1.125" height="3.4" rotation="0.0" mark="true" roundness="44.4444"/>
+         <pad name="2" x="2.1375" y="0.0" width="1.125" height="3.4" rotation="0.0" mark="false" roundness="44.4444"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="Fuse_Littelfuse-NANO2-451_453" description="NwcPcbLibrary:Fuse_Littelfuse-NANO2-451_453" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="6.1" body-height="2.69" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-2.455" y="0.0" width="1.96" height="3.15" rotation="0.0" mark="true" roundness="0.0"/>
+         <pad name="2" x="2.455" y="0.0" width="1.96" height="3.15" rotation="0.0" mark="false" roundness="0.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="HTSSOP-16-1EP_4.4x5mm_P0.65_EP3.4x5_ThVias" description="NwcPcbLibrary:HTSSOP-16-1EP_4.4x5mm_P0.65_EP3.4x5_ThVias" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="4.4" body-height="5.0" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-2.8625" y="2.275" width="1.575" height="0.4" rotation="0.0" mark="true" roundness="50.0"/>
+         <pad name="2" x="-2.8625" y="1.625" width="1.575" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="3" x="-2.8625" y="0.975" width="1.575" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="4" x="-2.8625" y="0.325" width="1.575" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="5" x="-2.8625" y="-0.325" width="1.575" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="6" x="-2.8625" y="-0.975" width="1.575" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="7" x="-2.8625" y="-1.625" width="1.575" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="8" x="-2.8625" y="-2.275" width="1.575" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="9" x="2.8625" y="-2.275" width="1.575" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="10" x="2.8625" y="-1.625" width="1.575" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="11" x="2.8625" y="-0.975" width="1.575" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="12" x="2.8625" y="-0.325" width="1.575" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="13" x="2.8625" y="0.325" width="1.575" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="14" x="2.8625" y="0.975" width="1.575" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="15" x="2.8625" y="1.625" width="1.575" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="16" x="2.8625" y="2.275" width="1.575" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="17" x="-1.2" y="2.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="17" x="-1.2" y="-2.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="17" x="-0.8" y="0.6" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="17" x="-0.8" y="-0.6" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="17" x="0.0" y="2.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="17" x="0.0" y="0.0" width="3.4" height="5.0" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="17" x="0.0" y="-2.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="17" x="0.8" y="0.6" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="17" x="0.8" y="-0.6" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="17" x="1.2" y="2.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="17" x="1.2" y="-2.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="IND_Abracon_AOTA-B201610S" description="NwcPcbLibrary:IND_Abracon_AOTA-B201610S" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="2.0" body-height="1.6" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-0.75" y="0.0" width="0.8" height="1.6" rotation="0.0" mark="true" roundness="50.0"/>
+         <pad name="2" x="0.75" y="0.0" width="0.8" height="1.6" rotation="0.0" mark="false" roundness="50.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="IND_Pana_PCC-M1054M" description="NwcPcbLibrary:IND_Pana_PCC-M1054M" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="10.8" body-height="10.0" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-4.95" y="0.0" width="3.8" height="4.8" rotation="0.0" mark="true" roundness="15.748"/>
+         <pad name="2" x="4.95" y="0.0" width="3.8" height="4.8" rotation="0.0" mark="false" roundness="15.748"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="LFCSP-8-EP_3x3mm_P0.5_EP1.45x1.74_ThermVias" description="NwcPcbLibrary:LFCSP-8-EP_3x3mm_P0.5_EP1.45x1.74_ThermVias" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="3.0" body-height="3.0" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-1.4375" y="0.75" width="0.875" height="0.25" rotation="0.0" mark="true" roundness="50.0"/>
+         <pad name="2" x="-1.4375" y="0.25" width="0.875" height="0.25" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="3" x="-1.4375" y="-0.25" width="0.875" height="0.25" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="4" x="-1.4375" y="-0.75" width="0.875" height="0.25" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="5" x="1.4375" y="-0.75" width="0.875" height="0.25" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="6" x="1.4375" y="-0.25" width="0.875" height="0.25" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="7" x="1.4375" y="0.25" width="0.875" height="0.25" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="8" x="1.4375" y="0.75" width="0.875" height="0.25" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="EP" x="-0.35" y="0.5" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="EP" x="-0.35" y="-0.5" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="EP" x="0.0" y="0.0" width="1.45" height="1.74" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="EP" x="0.35" y="0.5" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="EP" x="0.35" y="-0.5" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="LQFP48_7X7X1P7-0p5_AKM" description="NwcPcbLibrary:LQFP48_7X7X1P7-0p5_AKM" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="9.1948" body-height="9.1948" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-4.2291" y="2.7507" width="0.3048" height="1.4478" rotation="90.0" mark="true" roundness="0.0"/>
+         <pad name="2" x="-4.2291" y="2.2506" width="0.3048" height="1.4478" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="3" x="-4.2291" y="1.7504" width="0.3048" height="1.4478" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="4" x="-4.2291" y="1.2503" width="0.3048" height="1.4478" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="5" x="-4.2291" y="0.7502" width="0.3048" height="1.4478" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="6" x="-4.2291" y="0.2501" width="0.3048" height="1.4478" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="7" x="-4.2291" y="-0.2501" width="0.3048" height="1.4478" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="8" x="-4.2291" y="-0.7502" width="0.3048" height="1.4478" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="9" x="-4.2291" y="-1.2503" width="0.3048" height="1.4478" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="10" x="-4.2291" y="-1.7504" width="0.3048" height="1.4478" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="11" x="-4.2291" y="-2.2506" width="0.3048" height="1.4478" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="12" x="-4.2291" y="-2.7507" width="0.3048" height="1.4478" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="13" x="-2.7507" y="-4.2291" width="0.3048" height="1.4478" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="14" x="-2.2506" y="-4.2291" width="0.3048" height="1.4478" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="15" x="-1.7504" y="-4.2291" width="0.3048" height="1.4478" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="16" x="-1.2503" y="-4.2291" width="0.3048" height="1.4478" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="17" x="-0.7502" y="-4.2291" width="0.3048" height="1.4478" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="18" x="-0.2501" y="-4.2291" width="0.3048" height="1.4478" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="19" x="0.2501" y="-4.2291" width="0.3048" height="1.4478" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="20" x="0.7502" y="-4.2291" width="0.3048" height="1.4478" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="21" x="1.2503" y="-4.2291" width="0.3048" height="1.4478" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="22" x="1.7504" y="-4.2291" width="0.3048" height="1.4478" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="23" x="2.2506" y="-4.2291" width="0.3048" height="1.4478" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="24" x="2.7507" y="-4.2291" width="0.3048" height="1.4478" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="25" x="4.2291" y="-2.7507" width="0.3048" height="1.4478" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="26" x="4.2291" y="-2.2506" width="0.3048" height="1.4478" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="27" x="4.2291" y="-1.7504" width="0.3048" height="1.4478" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="28" x="4.2291" y="-1.2503" width="0.3048" height="1.4478" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="29" x="4.2291" y="-0.7502" width="0.3048" height="1.4478" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="30" x="4.2291" y="-0.2501" width="0.3048" height="1.4478" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="31" x="4.2291" y="0.2501" width="0.3048" height="1.4478" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="32" x="4.2291" y="0.7502" width="0.3048" height="1.4478" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="33" x="4.2291" y="1.2503" width="0.3048" height="1.4478" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="34" x="4.2291" y="1.7504" width="0.3048" height="1.4478" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="35" x="4.2291" y="2.2506" width="0.3048" height="1.4478" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="36" x="4.2291" y="2.7507" width="0.3048" height="1.4478" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="37" x="2.7507" y="4.2291" width="0.3048" height="1.4478" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="38" x="2.2506" y="4.2291" width="0.3048" height="1.4478" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="39" x="1.7504" y="4.2291" width="0.3048" height="1.4478" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="40" x="1.2503" y="4.2291" width="0.3048" height="1.4478" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="41" x="0.7502" y="4.2291" width="0.3048" height="1.4478" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="42" x="0.2501" y="4.2291" width="0.3048" height="1.4478" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="43" x="-0.2501" y="4.2291" width="0.3048" height="1.4478" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="44" x="-0.7502" y="4.2291" width="0.3048" height="1.4478" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="45" x="-1.2503" y="4.2291" width="0.3048" height="1.4478" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="46" x="-1.7504" y="4.2291" width="0.3048" height="1.4478" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="47" x="-2.2506" y="4.2291" width="0.3048" height="1.4478" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="48" x="-2.7507" y="4.2291" width="0.3048" height="1.4478" rotation="0.0" mark="false" roundness="0.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="MSOP-10_EP_ADI" description="NwcPcbLibrary:MSOP-10_EP_ADI" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="5.0546" body-height="3.0988" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-2.2161" y="1.0008" width="1.3335" height="0.2794" rotation="0.0" mark="true" roundness="0.0"/>
+         <pad name="2" x="-2.2161" y="0.5004" width="1.3335" height="0.2794" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="3" x="-2.2161" y="0.0" width="1.3335" height="0.2794" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="4" x="-2.2161" y="-0.5004" width="1.3335" height="0.2794" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="5" x="-2.2161" y="-1.0008" width="1.3335" height="0.2794" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="6" x="2.2161" y="-1.0008" width="1.3335" height="0.2794" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="7" x="2.2161" y="-0.5004" width="1.3335" height="0.2794" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="8" x="2.2161" y="0.0" width="1.3335" height="0.2794" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="9" x="2.2161" y="0.5004" width="1.3335" height="0.2794" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="10" x="2.2161" y="1.0008" width="1.3335" height="0.2794" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="EP" x="-0.45" y="0.6" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="EP" x="-0.45" y="-0.6" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="EP" x="0.0" y="0.0" width="1.9304" height="2.159" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="EP" x="0.45" y="0.6" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="EP" x="0.45" y="-0.6" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="MSOP-12-1EP_ADI_3x4.04mm_P0.65_EP1.65x2.8_ThVias" description="NwcPcbLibrary:MSOP-12-1EP_ADI_3x4.04mm_P0.65_EP1.65x2.8_ThVias" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="3.0" body-height="4.039" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-2.15" y="1.625" width="1.45" height="0.4" rotation="0.0" mark="true" roundness="50.0"/>
+         <pad name="2" x="-2.15" y="0.975" width="1.45" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="3" x="-2.15" y="0.325" width="1.45" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="4" x="-2.15" y="-0.325" width="1.45" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="5" x="-2.15" y="-0.975" width="1.45" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="6" x="-2.15" y="-1.625" width="1.45" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="7" x="2.15" y="-1.625" width="1.45" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="8" x="2.15" y="-0.975" width="1.45" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="9" x="2.15" y="-0.325" width="1.45" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="10" x="2.15" y="0.325" width="1.45" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="11" x="2.15" y="0.975" width="1.45" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="12" x="2.15" y="1.625" width="1.45" height="0.4" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="13" x="-0.5" y="1.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="13" x="-0.5" y="0.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="13" x="-0.5" y="-1.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="13" x="0.0" y="0.0" width="1.651" height="2.845" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="13" x="0.5" y="1.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="13" x="0.5" y="0.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="13" x="0.5" y="-1.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="Nexperia_SOD-123W" description="NwcPcbLibrary:Nexperia_SOD-123W" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="2.6" body-height="1.7" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-1.4" y="0.0" width="1.2" height="1.2" rotation="0.0" mark="true" roundness="0.0"/>
+         <pad name="2" x="1.4" y="0.0" width="1.2" height="1.2" rotation="0.0" mark="false" roundness="0.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="Oscillator_SMD_ASDLJ" description="NwcPcbLibrary:Oscillator_SMD_ASDLJ" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="2.5" body-height="2.0" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-0.925" y="-0.725" width="0.8" height="0.9" rotation="90.0" mark="true" roundness="50.0"/>
+         <pad name="2" x="0.925" y="-0.725" width="0.8" height="0.9" rotation="90.0" mark="false" roundness="50.0"/>
+         <pad name="3" x="0.925" y="0.725" width="0.8" height="0.9" rotation="90.0" mark="false" roundness="50.0"/>
+         <pad name="4" x="-0.925" y="0.725" width="0.8" height="0.9" rotation="90.0" mark="false" roundness="50.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="PinHeader_1x4_P2.54mm_SMT" description="NwcPcbLibrary:PinHeader_1x4_P2.54mm_SMT" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="8.95" body-height="10.15" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="0.0" y="0.0" width="5.5" height="1.0" rotation="0.0" mark="true" roundness="20.0"/>
+         <pad name="2" x="0.0" y="-2.54" width="5.5" height="1.0" rotation="0.0" mark="false" roundness="20.0"/>
+         <pad name="3" x="0.0" y="-5.08" width="5.5" height="1.0" rotation="0.0" mark="false" roundness="20.0"/>
+         <pad name="4" x="0.0" y="-7.62" width="5.5" height="1.0" rotation="0.0" mark="false" roundness="20.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="PulseElec-P0353NLT" description="NwcPcbLibrary:PulseElec-P0353NLT" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="17.0" body-height="19.6" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-5.65" y="8.38" width="4.5" height="1.52" rotation="0.0" mark="true" roundness="30.0"/>
+         <pad name="2" x="-5.65" y="-8.38" width="4.5" height="1.52" rotation="0.0" mark="false" roundness="30.0"/>
+         <pad name="3" x="5.65" y="8.38" width="4.5" height="1.52" rotation="0.0" mark="false" roundness="30.0"/>
+         <pad name="4" x="5.65" y="-8.38" width="4.5" height="1.52" rotation="0.0" mark="false" roundness="30.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="QFN-60-1EP_7x7mm_P0.4_EP3.4sq" description="NwcPcbLibrary:QFN-60-1EP_7x7mm_P0.4_EP3.4sq" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="7.0" body-height="7.0" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-3.45" y="2.8" width="0.8" height="0.2" rotation="0.0" mark="true" roundness="50.0"/>
+         <pad name="2" x="-3.45" y="2.4" width="0.8" height="0.2" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="3" x="-3.45" y="2.0" width="0.8" height="0.2" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="4" x="-3.45" y="1.6" width="0.8" height="0.2" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="5" x="-3.45" y="1.2" width="0.8" height="0.2" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="6" x="-3.45" y="0.8" width="0.8" height="0.2" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="7" x="-3.45" y="0.4" width="0.8" height="0.2" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="8" x="-3.45" y="0.0" width="0.8" height="0.2" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="9" x="-3.45" y="-0.4" width="0.8" height="0.2" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="10" x="-3.45" y="-0.8" width="0.8" height="0.2" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="11" x="-3.45" y="-1.2" width="0.8" height="0.2" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="12" x="-3.45" y="-1.6" width="0.8" height="0.2" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="13" x="-3.45" y="-2.0" width="0.8" height="0.2" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="14" x="-3.45" y="-2.4" width="0.8" height="0.2" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="15" x="-3.45" y="-2.8" width="0.8" height="0.2" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="16" x="-2.8" y="-3.45" width="0.2" height="0.8" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="17" x="-2.4" y="-3.45" width="0.2" height="0.8" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="18" x="-2.0" y="-3.45" width="0.2" height="0.8" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="19" x="-1.6" y="-3.45" width="0.2" height="0.8" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="20" x="-1.2" y="-3.45" width="0.2" height="0.8" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="21" x="-0.8" y="-3.45" width="0.2" height="0.8" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="22" x="-0.4" y="-3.45" width="0.2" height="0.8" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="23" x="0.0" y="-3.45" width="0.2" height="0.8" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="24" x="0.4" y="-3.45" width="0.2" height="0.8" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="25" x="0.8" y="-3.45" width="0.2" height="0.8" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="26" x="1.2" y="-3.45" width="0.2" height="0.8" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="27" x="1.6" y="-3.45" width="0.2" height="0.8" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="28" x="2.0" y="-3.45" width="0.2" height="0.8" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="29" x="2.4" y="-3.45" width="0.2" height="0.8" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="30" x="2.8" y="-3.45" width="0.2" height="0.8" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="31" x="3.45" y="-2.8" width="0.8" height="0.2" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="32" x="3.45" y="-2.4" width="0.8" height="0.2" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="33" x="3.45" y="-2.0" width="0.8" height="0.2" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="34" x="3.45" y="-1.6" width="0.8" height="0.2" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="35" x="3.45" y="-1.2" width="0.8" height="0.2" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="36" x="3.45" y="-0.8" width="0.8" height="0.2" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="37" x="3.45" y="-0.4" width="0.8" height="0.2" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="38" x="3.45" y="0.0" width="0.8" height="0.2" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="39" x="3.45" y="0.4" width="0.8" height="0.2" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="40" x="3.45" y="0.8" width="0.8" height="0.2" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="41" x="3.45" y="1.2" width="0.8" height="0.2" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="42" x="3.45" y="1.6" width="0.8" height="0.2" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="43" x="3.45" y="2.0" width="0.8" height="0.2" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="44" x="3.45" y="2.4" width="0.8" height="0.2" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="45" x="3.45" y="2.8" width="0.8" height="0.2" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="46" x="2.8" y="3.45" width="0.2" height="0.8" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="47" x="2.4" y="3.45" width="0.2" height="0.8" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="48" x="2.0" y="3.45" width="0.2" height="0.8" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="49" x="1.6" y="3.45" width="0.2" height="0.8" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="50" x="1.2" y="3.45" width="0.2" height="0.8" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="51" x="0.8" y="3.45" width="0.2" height="0.8" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="52" x="0.4" y="3.45" width="0.2" height="0.8" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="53" x="0.0" y="3.45" width="0.2" height="0.8" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="54" x="-0.4" y="3.45" width="0.2" height="0.8" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="55" x="-0.8" y="3.45" width="0.2" height="0.8" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="56" x="-1.2" y="3.45" width="0.2" height="0.8" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="57" x="-1.6" y="3.45" width="0.2" height="0.8" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="58" x="-2.0" y="3.45" width="0.2" height="0.8" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="59" x="-2.4" y="3.45" width="0.2" height="0.8" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="60" x="-2.8" y="3.45" width="0.2" height="0.8" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="61" x="0.0" y="0.0" width="3.4" height="3.4" rotation="0.0" mark="false" roundness="0.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="QFN48_7x7-0p5_AKM" description="NwcPcbLibrary:QFN48_7x7-0p5_AKM" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="7.112" body-height="7.112" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-3.4544" y="2.7507" width="0.254" height="0.8128" rotation="90.0" mark="true" roundness="0.0"/>
+         <pad name="2" x="-3.4544" y="2.2506" width="0.254" height="0.8128" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="3" x="-3.4544" y="1.7504" width="0.254" height="0.8128" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="4" x="-3.4544" y="1.2503" width="0.254" height="0.8128" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="5" x="-3.4544" y="0.7502" width="0.254" height="0.8128" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="6" x="-3.4544" y="0.2501" width="0.254" height="0.8128" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="7" x="-3.4544" y="-0.2501" width="0.254" height="0.8128" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="8" x="-3.4544" y="-0.7502" width="0.254" height="0.8128" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="9" x="-3.4544" y="-1.2503" width="0.254" height="0.8128" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="10" x="-3.4544" y="-1.7504" width="0.254" height="0.8128" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="11" x="-3.4544" y="-2.2506" width="0.254" height="0.8128" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="12" x="-3.4544" y="-2.7507" width="0.254" height="0.8128" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="13" x="-2.7507" y="-3.4544" width="0.254" height="0.8128" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="14" x="-2.2506" y="-3.4544" width="0.254" height="0.8128" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="15" x="-1.7504" y="-3.4544" width="0.254" height="0.8128" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="16" x="-1.2503" y="-3.4544" width="0.254" height="0.8128" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="17" x="-0.7502" y="-3.4544" width="0.254" height="0.8128" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="18" x="-0.2501" y="-3.4544" width="0.254" height="0.8128" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="19" x="0.2501" y="-3.4544" width="0.254" height="0.8128" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="20" x="0.7502" y="-3.4544" width="0.254" height="0.8128" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="21" x="1.2503" y="-3.4544" width="0.254" height="0.8128" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="22" x="1.7504" y="-3.4544" width="0.254" height="0.8128" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="23" x="2.2506" y="-3.4544" width="0.254" height="0.8128" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="24" x="2.7507" y="-3.4544" width="0.254" height="0.8128" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="25" x="3.4544" y="-2.7507" width="0.254" height="0.8128" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="26" x="3.4544" y="-2.2506" width="0.254" height="0.8128" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="27" x="3.4544" y="-1.7504" width="0.254" height="0.8128" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="28" x="3.4544" y="-1.2503" width="0.254" height="0.8128" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="29" x="3.4544" y="-0.7502" width="0.254" height="0.8128" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="30" x="3.4544" y="-0.2501" width="0.254" height="0.8128" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="31" x="3.4544" y="0.2501" width="0.254" height="0.8128" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="32" x="3.4544" y="0.7502" width="0.254" height="0.8128" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="33" x="3.4544" y="1.2503" width="0.254" height="0.8128" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="34" x="3.4544" y="1.7504" width="0.254" height="0.8128" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="35" x="3.4544" y="2.2506" width="0.254" height="0.8128" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="36" x="3.4544" y="2.7507" width="0.254" height="0.8128" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="37" x="2.7507" y="3.4544" width="0.254" height="0.8128" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="38" x="2.2506" y="3.4544" width="0.254" height="0.8128" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="39" x="1.7504" y="3.4544" width="0.254" height="0.8128" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="40" x="1.2503" y="3.4544" width="0.254" height="0.8128" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="41" x="0.7502" y="3.4544" width="0.254" height="0.8128" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="42" x="0.2501" y="3.4544" width="0.254" height="0.8128" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="43" x="-0.2501" y="3.4544" width="0.254" height="0.8128" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="44" x="-0.7502" y="3.4544" width="0.254" height="0.8128" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="45" x="-1.2503" y="3.4544" width="0.254" height="0.8128" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="46" x="-1.7504" y="3.4544" width="0.254" height="0.8128" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="47" x="-2.2506" y="3.4544" width="0.254" height="0.8128" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="48" x="-2.7507" y="3.4544" width="0.254" height="0.8128" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="49" x="0.0" y="0.0" width="5.1054" height="5.1054" rotation="0.0" mark="false" roundness="0.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="R_0612_1632Metric_YAGEO" description="NwcPcbLibrary:R_0612_1632Metric_YAGEO" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="1.6" body-height="3.2" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-0.9" y="0.0" width="1.2" height="3.7" rotation="0.0" mark="true" roundness="50.0"/>
+         <pad name="2" x="0.9" y="0.0" width="1.2" height="3.7" rotation="0.0" mark="false" roundness="50.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="R_1206_3216M" description="NwcPcbLibrary:R_1206_3216M" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="3.2" body-height="1.6" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-1.4625" y="0.0" width="1.125" height="1.75" rotation="0.0" mark="true" roundness="44.4444"/>
+         <pad name="2" x="1.4625" y="0.0" width="1.125" height="1.75" rotation="0.0" mark="false" roundness="44.4444"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="R_2512_6332M" description="NwcPcbLibrary:R_2512_6332M" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="6.3" body-height="3.2" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-2.9625" y="0.0" width="1.225" height="3.35" rotation="0.0" mark="true" roundness="40.8164"/>
+         <pad name="2" x="2.9625" y="0.0" width="1.225" height="3.35" rotation="0.0" mark="false" roundness="40.8164"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="SOIC-14_3.9x8.7mm_P1.27mm" description="NwcPcbLibrary:SOIC-14_3.9x8.7mm_P1.27mm" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="3.9" body-height="8.65" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-2.475" y="3.81" width="1.95" height="0.6" rotation="0.0" mark="true" roundness="50.0"/>
+         <pad name="2" x="-2.475" y="2.54" width="1.95" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="3" x="-2.475" y="1.27" width="1.95" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="4" x="-2.475" y="0.0" width="1.95" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="5" x="-2.475" y="-1.27" width="1.95" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="6" x="-2.475" y="-2.54" width="1.95" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="7" x="-2.475" y="-3.81" width="1.95" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="8" x="2.475" y="-3.81" width="1.95" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="9" x="2.475" y="-2.54" width="1.95" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="10" x="2.475" y="-1.27" width="1.95" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="11" x="2.475" y="0.0" width="1.95" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="12" x="2.475" y="1.27" width="1.95" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="13" x="2.475" y="2.54" width="1.95" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="14" x="2.475" y="3.81" width="1.95" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="SOIC-8-3.9x4.9mm" description="NwcPcbLibrary:SOIC-8-3.9x4.9mm" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="3.9" body-height="4.9" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-2.475" y="1.905" width="1.95" height="0.6" rotation="0.0" mark="true" roundness="50.0"/>
+         <pad name="2" x="-2.475" y="0.635" width="1.95" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="3" x="-2.475" y="-0.635" width="1.95" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="4" x="-2.475" y="-1.905" width="1.95" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="5" x="2.475" y="-1.905" width="1.95" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="6" x="2.475" y="-0.635" width="1.95" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="7" x="2.475" y="0.635" width="1.95" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="8" x="2.475" y="1.905" width="1.95" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="SOIC-8-EP_3.9x4.9mm_EP2.29x3mm_ThermVias" description="NwcPcbLibrary:SOIC-8-EP_3.9x4.9mm_EP2.29x3mm_ThermVias" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="3.9" body-height="4.9" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-2.475" y="1.905" width="1.95" height="0.6" rotation="0.0" mark="true" roundness="50.0"/>
+         <pad name="2" x="-2.475" y="0.635" width="1.95" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="3" x="-2.475" y="-0.635" width="1.95" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="4" x="-2.475" y="-1.905" width="1.95" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="5" x="2.475" y="-1.905" width="1.95" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="6" x="2.475" y="-0.635" width="1.95" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="7" x="2.475" y="0.635" width="1.95" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="8" x="2.475" y="1.905" width="1.95" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="EP" x="-0.65" y="1.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="EP" x="-0.65" y="0.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="EP" x="-0.65" y="-1.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="EP" x="0.0" y="0.0" width="2.29" height="3.0" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="EP" x="0.65" y="1.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="EP" x="0.65" y="0.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="EP" x="0.65" y="-1.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="SOT-223-3_TabPin2" description="NwcPcbLibrary:SOT-223-3_TabPin2" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="3.7" body-height="6.7" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-3.15" y="2.3" width="2.0" height="1.5" rotation="0.0" mark="true" roundness="50.0"/>
+         <pad name="2" x="-3.15" y="0.0" width="2.0" height="1.5" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="2" x="3.15" y="0.0" width="2.0" height="3.8" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="3" x="-3.15" y="-2.3" width="2.0" height="1.5" rotation="0.0" mark="false" roundness="50.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="SOT-23-5A" description="NwcPcbLibrary:SOT-23-5A" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="1.6" body-height="2.9" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-1.1375" y="0.95" width="1.325" height="0.6" rotation="0.0" mark="true" roundness="50.0"/>
+         <pad name="2" x="-1.1375" y="0.0" width="1.325" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="3" x="-1.1375" y="-0.95" width="1.325" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="4" x="1.1375" y="-0.95" width="1.325" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="5" x="1.1375" y="0.95" width="1.325" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="SOT-23-6A" description="NwcPcbLibrary:SOT-23-6A" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="1.6" body-height="2.9" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-1.1375" y="0.95" width="1.325" height="0.6" rotation="0.0" mark="true" roundness="50.0"/>
+         <pad name="2" x="-1.1375" y="0.0" width="1.325" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="3" x="-1.1375" y="-0.95" width="1.325" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="4" x="1.1375" y="-0.95" width="1.325" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="5" x="1.1375" y="0.0" width="1.325" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="6" x="1.1375" y="0.95" width="1.325" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="SW_219-4MST" description="NwcPcbLibrary:SW_219-4MST" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="9.7" body-height="11.63" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-4.3" y="3.81" width="2.44" height="1.13" rotation="0.0" mark="true" roundness="0.0"/>
+         <pad name="2" x="-4.3" y="1.27" width="2.44" height="1.13" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="3" x="-4.3" y="-1.27" width="2.44" height="1.13" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="4" x="-4.3" y="-3.81" width="2.44" height="1.13" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="5" x="4.3" y="-3.81" width="2.44" height="1.13" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="6" x="4.3" y="-1.27" width="2.44" height="1.13" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="7" x="4.3" y="1.27" width="2.44" height="1.13" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="8" x="4.3" y="3.81" width="2.44" height="1.13" rotation="0.0" mark="false" roundness="0.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="TDK-SPM10065VC" description="NwcPcbLibrary:TDK-SPM10065VC" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="10.5" body-height="10.0" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-4.5" y="0.0" width="3.0" height="4.5" rotation="0.0" mark="true" roundness="20.0"/>
+         <pad name="2" x="4.5" y="0.0" width="3.0" height="4.5" rotation="0.0" mark="false" roundness="20.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="TDK_ACM7060" description="NwcPcbLibrary:TDK_ACM7060" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="7.1882" body-height="6.1976" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-3.2512" y="1.5" width="2.4892" height="1.4986" rotation="0.0" mark="true" roundness="0.0"/>
+         <pad name="2" x="-3.2512" y="-1.5" width="2.4892" height="1.4986" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="3" x="3.2512" y="-1.5" width="2.4892" height="1.4986" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="4" x="3.2512" y="1.5" width="2.4892" height="1.4986" rotation="0.0" mark="false" roundness="0.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="TI-LM65645-RZT0020A" description="NwcPcbLibrary:TI-LM65645-RZT0020A" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="2.7" body-height="3.7" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-1.2125" y="1.6875" width="0.575" height="0.625" rotation="0.0" mark="true" roundness="0.0"/>
+         <pad name="2" x="-1.2" y="1.0" width="0.25" height="0.6" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="3" x="-1.2" y="0.5" width="0.25" height="0.6" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="4" x="-1.2" y="0.0" width="0.25" height="0.6" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="5" x="-1.2" y="-0.5" width="0.25" height="0.6" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="6" x="-1.2" y="-1.0" width="0.25" height="0.6" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="7" x="-1.2125" y="-1.6875" width="0.575" height="0.625" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="8" x="-0.55" y="-1.7" width="0.25" height="0.6" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="9" x="-0.05" y="-1.7" width="0.25" height="0.6" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="10" x="0.5" y="-1.7" width="0.25" height="0.6" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="11" x="1.2125" y="-1.6875" width="0.575" height="0.625" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="12" x="1.2" y="-1.0" width="0.25" height="0.6" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="13" x="1.2" y="-0.5" width="0.25" height="0.6" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="14" x="1.2" y="0.0" width="0.25" height="0.6" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="15" x="1.2" y="0.5" width="0.25" height="0.6" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="16" x="1.2" y="1.0" width="0.25" height="0.6" rotation="90.0" mark="false" roundness="0.0"/>
+         <pad name="17" x="1.2125" y="1.6875" width="0.575" height="0.625" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="18" x="0.5" y="1.7" width="0.25" height="0.6" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="19" x="-0.05" y="1.7" width="0.25" height="0.6" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="20" x="-0.55" y="1.7" width="0.25" height="0.6" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="21" x="-0.3" y="0.79" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="21" x="-0.3" y="0.24" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="21" x="-0.3" y="-0.31" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="21" x="-0.075" y="0.0" width="0.95" height="2.1" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="21" x="0.15" y="0.515" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="21" x="0.15" y="-0.035" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="21" x="0.15" y="-0.585" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="TI_RGE0024H_VQFN-24-1EP_4x4_P0.5_EP2.7x2.7_ThVias" description="NwcPcbLibrary:TI_RGE0024H_VQFN-24-1EP_4x4_P0.5_EP2.7x2.7_ThVias" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="4.0" body-height="4.0" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-1.9625" y="1.25" width="0.825" height="0.25" rotation="0.0" mark="true" roundness="50.0"/>
+         <pad name="2" x="-1.9625" y="0.75" width="0.825" height="0.25" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="3" x="-1.9625" y="0.25" width="0.825" height="0.25" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="4" x="-1.9625" y="-0.25" width="0.825" height="0.25" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="5" x="-1.9625" y="-0.75" width="0.825" height="0.25" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="6" x="-1.9625" y="-1.25" width="0.825" height="0.25" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="7" x="-1.25" y="-1.9625" width="0.25" height="0.825" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="8" x="-0.75" y="-1.9625" width="0.25" height="0.825" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="9" x="-0.25" y="-1.9625" width="0.25" height="0.825" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="10" x="0.25" y="-1.9625" width="0.25" height="0.825" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="11" x="0.75" y="-1.9625" width="0.25" height="0.825" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="12" x="1.25" y="-1.9625" width="0.25" height="0.825" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="13" x="1.9625" y="-1.25" width="0.825" height="0.25" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="14" x="1.9625" y="-0.75" width="0.825" height="0.25" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="15" x="1.9625" y="-0.25" width="0.825" height="0.25" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="16" x="1.9625" y="0.25" width="0.825" height="0.25" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="17" x="1.9625" y="0.75" width="0.825" height="0.25" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="18" x="1.9625" y="1.25" width="0.825" height="0.25" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="19" x="1.25" y="1.9625" width="0.25" height="0.825" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="20" x="0.75" y="1.9625" width="0.25" height="0.825" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="21" x="0.25" y="1.9625" width="0.25" height="0.825" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="22" x="-0.25" y="1.9625" width="0.25" height="0.825" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="23" x="-0.75" y="1.9625" width="0.25" height="0.825" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="24" x="-1.25" y="1.9625" width="0.25" height="0.825" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="25" x="-1.0" y="1.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="25" x="-1.0" y="0.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="25" x="-1.0" y="-1.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="25" x="0.0" y="1.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="25" x="0.0" y="0.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="25" x="0.0" y="0.0" width="2.7" height="2.7" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="25" x="0.0" y="-1.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="25" x="1.0" y="1.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="25" x="1.0" y="0.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="25" x="1.0" y="-1.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="TI_VQFN-24_4x4mm_P0.5mm_TPS25983" description="NwcPcbLibrary:TI_VQFN-24_4x4mm_P0.5mm_TPS25983" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="4.0" body-height="4.0" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-1.9375" y="1.25" width="0.6" height="0.25" rotation="0.0" mark="true" roundness="40.0"/>
+         <pad name="2" x="-1.9375" y="0.75" width="0.6" height="0.25" rotation="0.0" mark="false" roundness="40.0"/>
+         <pad name="3" x="-1.9375" y="0.25" width="0.6" height="0.25" rotation="0.0" mark="false" roundness="40.0"/>
+         <pad name="4" x="-1.9375" y="-0.25" width="0.6" height="0.25" rotation="0.0" mark="false" roundness="40.0"/>
+         <pad name="5" x="-1.9375" y="-0.75" width="0.6" height="0.25" rotation="0.0" mark="false" roundness="40.0"/>
+         <pad name="6" x="-1.9375" y="-1.25" width="0.6" height="0.25" rotation="0.0" mark="false" roundness="40.0"/>
+         <pad name="7" x="-1.25" y="-1.9375" width="0.25" height="0.6" rotation="0.0" mark="false" roundness="40.0"/>
+         <pad name="8" x="-0.75" y="-1.9375" width="0.25" height="0.6" rotation="0.0" mark="false" roundness="40.0"/>
+         <pad name="9" x="-0.25" y="-1.9375" width="0.25" height="0.6" rotation="0.0" mark="false" roundness="40.0"/>
+         <pad name="10" x="0.25" y="-1.9375" width="0.25" height="0.6" rotation="0.0" mark="false" roundness="40.0"/>
+         <pad name="11" x="0.75" y="-1.9375" width="0.25" height="0.6" rotation="0.0" mark="false" roundness="40.0"/>
+         <pad name="12" x="1.25" y="-1.9375" width="0.25" height="0.6" rotation="0.0" mark="false" roundness="40.0"/>
+         <pad name="13" x="1.9375" y="-1.25" width="0.6" height="0.25" rotation="0.0" mark="false" roundness="40.0"/>
+         <pad name="14" x="1.9375" y="-0.75" width="0.6" height="0.25" rotation="0.0" mark="false" roundness="40.0"/>
+         <pad name="15" x="1.9375" y="-0.25" width="0.6" height="0.25" rotation="0.0" mark="false" roundness="40.0"/>
+         <pad name="16" x="1.9375" y="0.25" width="0.6" height="0.25" rotation="0.0" mark="false" roundness="40.0"/>
+         <pad name="17" x="1.9375" y="0.75" width="0.6" height="0.25" rotation="0.0" mark="false" roundness="40.0"/>
+         <pad name="18" x="1.9375" y="1.25" width="0.6" height="0.25" rotation="0.0" mark="false" roundness="40.0"/>
+         <pad name="19" x="1.25" y="1.9375" width="0.25" height="0.6" rotation="0.0" mark="false" roundness="40.0"/>
+         <pad name="20" x="0.75" y="1.9375" width="0.25" height="0.6" rotation="0.0" mark="false" roundness="40.0"/>
+         <pad name="21" x="0.25" y="1.9375" width="0.25" height="0.6" rotation="0.0" mark="false" roundness="40.0"/>
+         <pad name="22" x="-0.25" y="1.9375" width="0.25" height="0.6" rotation="0.0" mark="false" roundness="40.0"/>
+         <pad name="23" x="-0.75" y="1.9375" width="0.25" height="0.6" rotation="0.0" mark="false" roundness="40.0"/>
+         <pad name="24" x="-1.25" y="1.9375" width="0.25" height="0.6" rotation="0.0" mark="false" roundness="40.0"/>
+         <pad name="P1" x="0.0" y="0.625" width="2.7" height="1.45" rotation="0.0" mark="false" roundness="6.8966"/>
+         <pad name="P2" x="0.0" y="-0.925" width="2.7" height="0.85" rotation="0.0" mark="false" roundness="6.8966"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="TSSOP-38-EP_TI_ThVia" description="NwcPcbLibrary:TSSOP-38-EP_TI_ThVia" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="4.5" body-height="9.8" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-2.9" y="4.5" width="1.5" height="0.3" rotation="0.0" mark="true" roundness="0.0"/>
+         <pad name="2" x="-2.9" y="4.0" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="3" x="-2.9" y="3.5" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="4" x="-2.9" y="3.0" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="5" x="-2.9" y="2.5" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="6" x="-2.9" y="2.0" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="7" x="-2.9" y="1.5" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="8" x="-2.9" y="1.0" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="9" x="-2.9" y="0.5" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="10" x="-2.9" y="0.0" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="11" x="-2.9" y="-0.5" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="12" x="-2.9" y="-1.0" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="13" x="-2.9" y="-1.5" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="14" x="-2.9" y="-2.0" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="15" x="-2.9" y="-2.5" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="16" x="-2.9" y="-3.0" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="17" x="-2.9" y="-3.5" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="18" x="-2.9" y="-4.0" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="19" x="-2.9" y="-4.5" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="20" x="2.9" y="-4.5" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="21" x="2.9" y="-4.0" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="22" x="2.9" y="-3.5" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="23" x="2.9" y="-3.0" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="24" x="2.9" y="-2.5" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="25" x="2.9" y="-2.0" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="26" x="2.9" y="-1.5" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="27" x="2.9" y="-1.0" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="28" x="2.9" y="-0.5" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="29" x="2.9" y="0.0" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="30" x="2.9" y="0.5" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="31" x="2.9" y="1.0" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="32" x="2.9" y="1.5" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="33" x="2.9" y="2.0" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="34" x="2.9" y="2.5" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="35" x="2.9" y="3.0" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="36" x="2.9" y="3.5" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="37" x="2.9" y="4.0" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="38" x="2.9" y="4.5" width="1.5" height="0.3" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="39" x="-1.2" y="4.2" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="39" x="-1.2" y="3.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="39" x="-1.2" y="1.8" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="39" x="-1.2" y="0.6" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="39" x="-1.2" y="-0.6" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="39" x="-1.2" y="-1.8" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="39" x="-1.2" y="-3.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="39" x="-1.2" y="-4.2" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="39" x="0.0" y="4.2" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="39" x="0.0" y="3.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="39" x="0.0" y="1.8" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="39" x="0.0" y="0.6" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="39" x="0.0" y="0.0" width="3.4" height="9.7" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="39" x="0.0" y="-0.6" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="39" x="0.0" y="-1.8" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="39" x="0.0" y="-3.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="39" x="0.0" y="-4.2" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="39" x="1.2" y="4.2" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="39" x="1.2" y="3.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="39" x="1.2" y="1.8" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="39" x="1.2" y="0.6" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="39" x="1.2" y="-0.6" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="39" x="1.2" y="-1.8" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="39" x="1.2" y="-3.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="39" x="1.2" y="-4.2" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="TestPoint_Keystone_5015_Micro2" description="NwcPcbLibrary:TestPoint_Keystone_5015_Micro2" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="2.7" body-height="1.0" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="0.0" y="0.0" width="3.0" height="1.5" rotation="0.0" mark="true" roundness="16.6667"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="USB_C_Rcpt_GCT_USB4105-xx-A_16P_TopMnt_Horiz" description="NwcPcbLibrary:USB_C_Rcpt_GCT_USB4105-xx-A_16P_TopMnt_Horiz" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="8.94" body-height="7.35" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="A1" x="-3.2" y="3.68" width="0.6" height="1.15" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="A4" x="-2.4" y="3.68" width="0.6" height="1.15" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="A5" x="-1.25" y="3.68" width="0.3" height="1.15" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="A6" x="-0.25" y="3.68" width="0.3" height="1.15" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="A7" x="0.25" y="3.68" width="0.3" height="1.15" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="A8" x="1.25" y="3.68" width="0.3" height="1.15" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="A9" x="2.4" y="3.68" width="0.6" height="1.15" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="A12" x="3.2" y="3.68" width="0.6" height="1.15" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="B1" x="3.2" y="3.68" width="0.6" height="1.15" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="B4" x="2.4" y="3.68" width="0.6" height="1.15" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="B5" x="1.75" y="3.68" width="0.3" height="1.15" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="B6" x="0.75" y="3.68" width="0.3" height="1.15" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="B7" x="-0.75" y="3.68" width="0.3" height="1.15" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="B8" x="-1.75" y="3.68" width="0.3" height="1.15" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="B9" x="-2.4" y="3.68" width="0.6" height="1.15" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="B12" x="-3.2" y="3.68" width="0.6" height="1.15" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="SH" x="-4.32" y="3.105" width="1.0" height="2.1" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="SH" x="-4.32" y="-1.075" width="1.0" height="1.8" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="SH" x="4.32" y="3.105" width="1.0" height="2.1" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="SH" x="4.32" y="-1.075" width="1.0" height="1.8" rotation="0.0" mark="false" roundness="100.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="VQFN-16_3x3mm_P0.5mm_EP1.66mm_ThermalVias" description="NwcPcbLibrary:VQFN-16_3x3mm_P0.5mm_EP1.66mm_ThermalVias" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="3.0" body-height="3.0" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-1.4625" y="0.75" width="0.825" height="0.25" rotation="0.0" mark="true" roundness="50.0"/>
+         <pad name="2" x="-1.4625" y="0.25" width="0.825" height="0.25" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="3" x="-1.4625" y="-0.25" width="0.825" height="0.25" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="4" x="-1.4625" y="-0.75" width="0.825" height="0.25" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="5" x="-0.75" y="-1.4625" width="0.25" height="0.825" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="6" x="-0.25" y="-1.4625" width="0.25" height="0.825" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="7" x="0.25" y="-1.4625" width="0.25" height="0.825" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="8" x="0.75" y="-1.4625" width="0.25" height="0.825" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="9" x="1.4625" y="-0.75" width="0.825" height="0.25" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="10" x="1.4625" y="-0.25" width="0.825" height="0.25" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="11" x="1.4625" y="0.25" width="0.825" height="0.25" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="12" x="1.4625" y="0.75" width="0.825" height="0.25" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="13" x="0.75" y="1.4625" width="0.25" height="0.825" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="14" x="0.25" y="1.4625" width="0.25" height="0.825" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="15" x="-0.25" y="1.4625" width="0.25" height="0.825" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="16" x="-0.75" y="1.4625" width="0.25" height="0.825" rotation="0.0" mark="false" roundness="50.0"/>
+         <pad name="EP" x="-0.59" y="0.59" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="EP" x="-0.59" y="-0.59" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="EP" x="0.0" y="0.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="EP" x="0.0" y="0.0" width="1.66" height="1.66" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="EP" x="0.59" y="0.59" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+         <pad name="EP" x="0.59" y="-0.59" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="VQFN-HR-10-TI" description="NwcPcbLibrary:VQFN-HR-10-TI" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="2.1" body-height="2.1" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-0.9" y="0.875" width="0.6" height="0.65" rotation="0.0" mark="true" roundness="0.0"/>
+         <pad name="2" x="-0.9" y="0.225" width="0.6" height="0.25" rotation="0.0" mark="false" roundness="40.0"/>
+         <pad name="3" x="-0.9" y="-0.225" width="0.6" height="0.25" rotation="0.0" mark="false" roundness="40.0"/>
+         <pad name="4" x="-0.9" y="-0.875" width="0.6" height="0.65" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="5" x="-0.25" y="0.0" width="0.3" height="2.4" rotation="0.0" mark="false" roundness="33.3333"/>
+         <pad name="6" x="0.25" y="0.0" width="0.3" height="2.4" rotation="0.0" mark="false" roundness="33.3333"/>
+         <pad name="7" x="0.9" y="-0.875" width="0.6" height="0.65" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="8" x="0.9" y="-0.225" width="0.6" height="0.25" rotation="0.0" mark="false" roundness="40.0"/>
+         <pad name="9" x="0.9" y="0.225" width="0.6" height="0.25" rotation="0.0" mark="false" roundness="40.0"/>
+         <pad name="10" x="0.9" y="0.875" width="0.6" height="0.65" rotation="0.0" mark="false" roundness="0.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="VSON-8_3.3x3.3mm_P0.65_NexFET" description="NwcPcbLibrary:VSON-8_3.3x3.3mm_P0.65_NexFET" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="3.3" body-height="3.3" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-1.44" y="0.975" width="0.63" height="0.5" rotation="0.0" mark="true" roundness="30.0"/>
+         <pad name="2" x="-1.44" y="0.325" width="0.63" height="0.5" rotation="0.0" mark="false" roundness="30.0"/>
+         <pad name="3" x="-1.44" y="-0.325" width="0.63" height="0.5" rotation="0.0" mark="false" roundness="30.0"/>
+         <pad name="4" x="-1.44" y="-0.975" width="0.63" height="0.5" rotation="0.0" mark="false" roundness="30.0"/>
+         <pad name="5" x="0.5955" y="0.0" width="2.321" height="2.45" rotation="0.0" mark="false" roundness="0.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="Wurth_WE-PPTI-1006" description="NwcPcbLibrary:Wurth_WE-PPTI-1006" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="7.716" body-height="6.73" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-4.57" y="2.54" width="1.12" height="0.96" rotation="0.0" mark="true" roundness="0.0"/>
+         <pad name="2" x="-4.57" y="0.0" width="1.12" height="0.96" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="3" x="-4.57" y="-2.54" width="1.12" height="0.96" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="4" x="4.57" y="-2.54" width="1.12" height="0.96" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="5" x="4.57" y="0.0" width="1.12" height="0.96" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="6" x="4.57" y="2.54" width="1.12" height="0.96" rotation="0.0" mark="false" roundness="0.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="Wurth_WE-PPTI-1308" description="NwcPcbLibrary:Wurth_WE-PPTI-1308" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="10.182" body-height="8.5" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-5.725" y="2.54" width="1.82" height="1.22" rotation="0.0" mark="true" roundness="0.0"/>
+         <pad name="2" x="-5.725" y="0.0" width="1.82" height="1.22" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="3" x="-5.725" y="-2.54" width="1.82" height="1.22" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="4" x="5.725" y="-2.54" width="1.82" height="1.22" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="5" x="5.725" y="0.0" width="1.82" height="1.22" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="6" x="5.725" y="2.54" width="1.82" height="1.22" rotation="0.0" mark="false" roundness="0.0"/>
+      </footprint>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+   </package>
+   <package version="1.1" id="Wurth_WE-PPTI-EPX6" description="NwcPcbLibrary:Wurth_WE-PPTI-EPX6" pick-vacuum-level="0.0" place-blow-off-level="0.0">
+      <footprint units="Millimeters" body-width="8.26" body-height="8.6" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
+         <pad name="1" x="-2.85" y="3.2" width="1.01" height="2.4" rotation="0.0" mark="true" roundness="0.0"/>
+         <pad name="2" x="-0.95" y="3.2" width="1.01" height="2.4" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="3" x="0.95" y="3.2" width="1.01" height="2.4" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="4" x="2.85" y="3.2" width="1.01" height="2.4" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="5" x="2.85" y="-3.2" width="1.01" height="2.4" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="6" x="0.95" y="-3.2" width="1.01" height="2.4" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="7" x="-0.95" y="-3.2" width="1.01" height="2.4" rotation="0.0" mark="false" roundness="0.0"/>
+         <pad name="8" x="-2.85" y="-3.2" width="1.01" height="2.4" rotation="0.0" mark="false" roundness="0.0"/>
+      </footprint>
       <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
    </package>
 </openpnp-packages>
