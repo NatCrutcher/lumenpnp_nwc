@@ -96,17 +96,20 @@ notes are in `cad/strip_feeder_adv`. See also `docs/ReferenceStripFeeder.md`.
 | Item | Value |
 |---|---|
 | Holder length | 127 mm: a 7 mm label area, then 120 mm of tape |
-| Holder width | tape width + 2.75 mm as built (10.75 mm for 8 mm tape; the CAD says 10.5 mm) |
+| Holder width | as printed and mounted: 10.61 mm for 8 mm tape, 14.45 mm for 12 mm, 18.5 mm for 16 mm (the CAD says tape width + 2.5 mm) |
 | Top of tape above the plate | 10 mm nominal |
 | Reference hole Z as taught in OpenPnP | 3.7 to 4.4 on the 9LED job |
 | Rail centerlines | 37 mm and 97 mm from the label end, 60 mm apart |
 | Rail holes | every 15 mm |
 | Alignment braces | 8 mm wide (6 mm would work), screwed through the rail holes into the plate |
-| Sprocket holes | on the left when the label is at the top; centers about 3.1 mm from the holder edge |
+| Sprocket holes | on the left when the label is at the top; centers about 3.0 mm from the holder edge |
 
 Loading convention: the cut end of the tape sits on the line between the label and the
 tape area. Cut tape is cut midway between pockets, so the first part is half a pitch from
-that line, and on 4 mm pitch the cut bisects a sprocket hole.
+that line, and on 4 mm pitch the cut bisects a sprocket hole. OpenPnP's
+`ReferenceStripFeeder` takes the first part to be 2 mm before the reference hole, so the
+reference hole to teach is the first whole hole after the first part: 4 mm from the cut
+end on 4 mm pitch.
 
 Placement notes:
 
@@ -115,28 +118,30 @@ Placement notes:
 - With the label toward the front and the back rail on the last hole row (Y 377.8), the
   holders span Y 280.8 to 407.8 and overhang the back edge by 15 mm. Spare cut tape hangs
   off the back and is pulled forward as it is used.
-- Ten 8 mm lanes (107.5 mm) fit between braces 120 mm apart.
+- Ten 8 mm lanes (106.1 mm) fit between braces 120 mm apart.
+- The PixelRun Direct setup instead has the rails on the rows at Y 257.8 and 317.8, so the
+  holders span Y 220.8 to 347.8 and leave room for boards in front of them.
 - The holders can be mounted in either direction; the 9LED job has both.
 
 ## Board holders
 
-3D-printed holders bolt to the plate. Their mounting holes are on a 15 mm by 15 mm grid,
-5.0 mm in from the holder edge, so a holder edge is always 5 mm outside a hole row or
-column. Holders of the same kind sit 5 mm apart (75 mm pitch for the node holder).
+3D-printed holders bolt to the plate. The holder outline matches the outline of the
+boards it carries, and its mounting holes are on a 7.5 mm grid, so a holder can be
+shifted in 7.5 mm steps against the plate holes.
 
 | Holder | Size | Board position |
 |---|---|---|
-| PixelRun node | 70 mm by 70 mm | 50.8 mm square board, 3 mm from the left and bottom edges, 16.2 mm from the other two |
-| PixelRun splitter | 130 mm by 175 mm | 120 mm by 163 mm board, 3 mm from the left and bottom edges, 7 mm from the right long edge, 9 mm from the top short edge |
+| PixelRun node, four boards | 112 mm by 112 mm | four 50.8 mm square boards in a 2 by 2 grid with 10.0 mm gaps |
+| PixelRun splitter | 120 mm by 163 mm, the board outline | one 120 mm by 163 mm board |
 
 ## Worked example and tooling
 
 The PixelRun Direct job uses all of the above in one setup: four strip-feeder sections
-along the back, four node holders on the left, the splitter holder on the right, and an
-SOIC-8 tray in the middle.
+across the middle of the plate, the splitter holder at the front left, an SOIC-8 tray to
+the right of the bottom camera, and the four-board node holder at the front right.
 
 - Layout file: `C:/data/proj/loomis/PixelRun_LED/repo/sch_pcb/pnp/direct_layout.toml`,
-  with its slot map `direct_feeders.csv` and scale drawing `direct_layout.png`.
+  with its slot map `direct_feeders.xlsx` and scale drawing `direct_layout.png`.
 - Generator: `C:/data/proj/nwc/parts/repo/make_openpnp_feeders.py`. It checks a layout
   against the reach limits and hole grid above, draws it, and writes the
   `ReferenceStripFeeder` entries into `machine.xml`.
@@ -147,6 +152,6 @@ hold the same numbers as this document in machine-readable form.
 ## Still to confirm
 
 - The keep-out outline around the bottom camera and tool changer, in machine coordinates.
-- Where the sprocket holes sit across the as-built 10.75 mm holder. The 3.1 mm figure
-  assumes the tape is centered; one jogged hole position would settle it.
+- Where the sprocket holes sit across the holder. The 3.0 mm figure assumes the tape is
+  centered. The PixelRun slot map now carries the jogged hole position of every lane.
 - Positions of the five powered feeders in machine coordinates.
