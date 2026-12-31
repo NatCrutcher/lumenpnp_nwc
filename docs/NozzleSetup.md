@@ -49,7 +49,8 @@ These feed **vision, not job planning**:
   than the camera view) and the nozzle-tip background-calibration mask. Max
   Part Diameter is a diameter/**diagonal**, not a side length.
 - **Max Part Height** → fallback safe-Z when a part's height is unknown
-  (`ReferenceNozzle.getSafePartHeight`).
+  (`ReferenceNozzle.getSafePartHeight`). Only read with dynamic Safe Z, which
+  is off on both nozzles; see [Safe Z](Motion-Limits.md#safe-z).
 
 Current values:
 

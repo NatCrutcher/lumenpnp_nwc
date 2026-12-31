@@ -797,6 +797,9 @@ the offset shifts N2's frame by a constant.
 
 ### Bench session A: #20 plus characterisation
 
+Firmware ranges, the travel split, soft limits and the level Safe Z (#46) are in
+[Motion Limits](../Motion-Limits.md).
+
 Same fixture (dial indicator on the aluminium plate), one session:
 
 - Measure the N1/N2 travel split (#20 procedure). Decide the switch position; #19

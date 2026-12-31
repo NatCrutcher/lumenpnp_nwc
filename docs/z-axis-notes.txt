@@ -1,0 +1,40 @@
+M260 A112 B1 S1
+M260 A109 B6 S1
+M261 A109 B2 S2
+Fix the #33 deferred retry regression and rebase the stack
+Upstream JobProcessorException never stores a secondary source through its three-argument constructor. One-line fix, separate PR candidate
+ Not done, by design:
+
+  - Nothing pushed to the fork, nothing posted. Draft comments for #44, #24 and #27 are in the scratchpad file
+    issue-comment-drafts.md for your review.
+  - Project repo changes are uncommitted: NozzleSetup.md, Vacuum-Sensing.md, and the new upstream draft
+    docs/openpnp-dev/upstream-drafts/stuck-part-recovery.md.
+  - Config is untouched. After the bench, set the deferred action to Retry the placement and the Z step through the GUI, then
+    commit.
+
+  Bench recipe: temporarily raise N045's Part Off Low to −4500 so an open tip reads stuck, run one placement with bin/pnptest, try each button, and watch the Z drop per retry in the log. Restore the range afterwards to -5150.
+
+Data I would like next, none dependent on another:
+
+  1. Overnight drift. Head parked at Safe Z, machine enabled and idle, DTI untouched. Read at start, after 1 h, and next morning,
+     then one plunge and a read. Under 30 µm overnight means the daily probe covers it. Over 100 µm moves board probing (#51) up
+     the list.
+  2. Static drift on the casting. 20 min, same clamp, DTI on the rocker arm or nozzle holder rather than the tip. This decides
+     whether the DTI load on the compliance spring is creating the extra 0.6 µm/min or the belt and rocker own it.
+ *3. Acceleration sweep. 0.1 mm plunge at F600, M204 S at 2500, 1000, 500, 250, 100 before each G1, overshoot from the slow-motion
+     video at each. One extra row at F600 with the DTI on the casting.
+  4. Room temperature logged alongside items 1 and 2, even a cheap thermometer read at each row. Without it the thermal and creep
+     explanations cannot be separated.
+
+Next data, in priority order, all written into the doc with procedures:
+
+  1.DONE Static drift: one plunge, then read every 30 s for 10 min with no motion. Then 30 identical plunges with elapsed time per row.
+  3. Plunge versus ladder, interleaved in ten pairs with no re-zero. The pairwise difference is the sniffle Final Adjustment value.
+  4. Fixed-length reversals at 0.05 and 0.5 mm, three each, to confirm or kill the length dependence.
+
+  Please record a timestamp per row and the test order in future sheets. The doc edit is uncommitted, alongside the untracked CSV
+  and xlsx and a LibreOffice lock file in docs that should not be committed.
+ 
+  5. Z axis switch repeatability
+  6. Balance z1/z2 motion
+

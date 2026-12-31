@@ -25,7 +25,7 @@ contributions to OpenPnP and Opulo. I'm using AI to help.
 
 - [LumenPnP Pick and Place Notes](docs/LumenPnP-Pick-and-Place-Notes.md) — install, calibration, feeders, fixes, enhancement ideas
 - [LumenPnP 4.1 Setup Checklist](docs/lumenpnp-4.1-setup-checklist.md)
-- [Nozzle Setup](docs/NozzleSetup.md) · [ReferenceStripFeeder](docs/ReferenceStripFeeder.md)
+- [Nozzle Setup](docs/NozzleSetup.md) · [Motion Limits](docs/Motion-Limits.md) · [ReferenceStripFeeder](docs/ReferenceStripFeeder.md)
 - [Issue Tracking](docs/Issue-Tracking.md) — how the [Issues](https://github.com/NatCrutcher/lumenpnp_nwc/issues) here are organized (they span LumenPnP hardware, my config, and OpenPnP software)
 - [OpenPnP Dev Guidelines](docs/openpnp-dev/OpenPnP_Dev_Guidelines.md) — rules for my OpenPnP fork work and selective upstream PRs
 - [Config Tutorial Capture](docs/Config-Tutorial-Capture.md) — method for turning the config git history into a tuning tutorial

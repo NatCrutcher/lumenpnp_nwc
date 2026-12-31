@@ -81,6 +81,7 @@
 
 ## Enhancements
 
+- For my new dialogs when Part-On or Part-Off detection fail, can we add a checkbox for "Remember my choice and do not show this again."?
 - If I understand correctly, the vacuum pumps also have a pressurized output nozzle. Could I connect these to a positive pressure tank with one-way valves? I'd want a pressure limit valve on the pressure tank to keep the pressure low, both to avoid too much back pressure on the pumps and to avoid too much blow-off force for SMT parts. Then, tie the pressure tank to the extra port on the vacuum solenoids, so that when the solenoid switches positions, it provides a light blow-off for the part. I see some possible issues:
   - Does the 3-way solenoid vent the unused port to free air or close it off?
   - I'll probably need one pressure tank for each pump, since the positive pressure will bleed off quickly through the open nozzles.
