@@ -17,8 +17,9 @@ Resolution is **part → package → machine default**, first hit wins:
 2. `<package … bottom-vision-id="…">` in `config/packages.xml`
 3. `config/machine.xml:1011` — `<part-alignment … bottom-vision-id="BVS_Default" …>`
 
-A part or package with no attribute inherits; it does not "have no pipeline". Today 8 of 76
-packages carry an explicit assignment and the other 68 land on `BVS_Default`.
+A part or package with no attribute inherits; it does not "have no pipeline". As of the
+2026-08 inventory below, 8 of 76 packages carried an explicit assignment; `R_0603_1608Metric_HD`
+was added on 2027-01-01.
 
 ## Hardware baseline
 
@@ -114,7 +115,7 @@ The key structural feature is the **second `MaskCircle` named "4b"** with `prope
 shipped at diameter 100000 (disabled). That is the intended hook for a part-sized crop, and it is
 exactly the knob my custom pipelines turn.
 
-Currently assigned to package `Cree_XE-G`, plus **32 part-level overrides**.
+Currently assigned to package `Cree_XE-G`, plus **7 part-level overrides**.
 
 > **Recommendation [stock]: keep as the base to specialize from.** Never edit it directly — its id
 > contains `Stock`, so `AbstractVisionSettings.isStockSetting()` treats it as read-only and the
@@ -199,15 +200,17 @@ Assigned to `C_0402_1005Metric_HD` and `R_0402_1005Metric_HD` (20 parts).
 
 ### `BVS_0603_C` — *C0603 Bottom Vision* — base: `BVS_Stock`
 
-Created in `fa975a1` ("More 9LED testing and tuning"). For 1.6 × 0.8 mm capacitors.
+Created in `fa975a1` ("More 9LED testing and tuning"). For 1.6 × 0.8 mm
+capacitors, and since 2027-01-01 for 0603 resistors too.
 
 | Change vs `BVS_Stock` | Value | Effect |
 |---|---|---|
 | `MaskCircle` **"4b"** (`partmask`) | 100000 → **100 px ≈ 3.6 mm** | The part-sized crop. This is the overhead-light fix |
 
 > **Recommendation [stock]: keep.** A 3.6 mm mask on a 1.6 × 0.8 mm body is a sensible ~2× margin
-> and matches the `d = a·p + b` rule of thumb in [PnP-Issues.md](PnP-Issues.md). Also: this is a
-> *capacitor* pipeline, but one resistor part (`n07`) points at it — see §2.
+> and matches the `d = a·p + b` rule of thumb in [PnP-Issues.md](PnP-Issues.md). Despite
+> the name it is the 0603 default for both `C_0603_1608Metric_HD` and `R_0603_1608Metric_HD`, pending
+> `BVS_Small_Rect` (issue #4).
 
 ### `BVS_L1210` — *L_1210_3225Metric* — base: `BVS_Stock`
 
@@ -421,11 +424,11 @@ Name pipelines after the *package* or the part *geometry*, which is what the cur
 | Pipeline | Base | Real change | Assigned to | Verdict |
 |---|---|---|---|---|
 | `BVS_Default` | — | — | 68 packages (inherited) | keep; assign packages deliberately |
-| `BVS_Stock` | — | — | `Cree_XE-G` + 32 parts | keep as fork base |
+| `BVS_Stock` | — | — | `Cree_XE-G` + 7 parts | keep as fork base |
 | `BVS_Stock_R` | — | — | `SOT-23-6` | keep; best base for small chips |
 | `BVS_Stock_B` | — | — | nothing | keep; untried, worth trying |
 | `BVS_0402` | `BVS_Stock_R` | subSampling 8→1, search window → 1.7 × 0.8 mm, HSV retune | 2 packages, 20 parts | **keep — the model** |
-| `BVS_0603_C` | `BVS_Stock` | partmask → 100 px (3.6 mm) | 1 package + part `n07` | keep |
+| `BVS_0603_C` | `BVS_Stock` | partmask → 100 px (3.6 mm) | 2 packages (0603 C and R) | keep |
 | `BVS_L1210` | `BVS_Stock` | partmask → 250 px (9.0 mm) | 1 package, 1 part | keep — tightened `b7afa96` |
 | `BVS_OSRAM1414` | `BVS_Stock` | threshold 99 → **80**, no mask, no colour | 1 package, 6 parts | bench-verified 2026-09-03 |
 | `BVS_VQFN24` | `BVS_Stock` | partmask → 200 px (7.2 mm), HSV value 40–100 (dark body) | `Texas_RGE0024H_VQFN-24…` package | keep — promoted `e839f37` |
@@ -442,7 +445,7 @@ The **Notes / test** column is deliberately empty. It gets filled by the separat
 with the bright overhead lights on). Record the date, the part tested, and pass/fail per attempt — an
 untested pipeline and a passing one should never look alike in this table.
 
-## A. Explicit package assignment (8)
+## A. Explicit package assignment (9)
 
 | Package | Pipeline | Body (mm) | Nozzle tips | Parts | Notes / test |
 |---|---|---|---|---|---|
@@ -452,10 +455,11 @@ untested pipeline and a passing one should never look alike in this table.
 | `L_1210_3225Metric` | `BVS_L1210` | 3.2×2.5 | N24, N045 | 1 | |
 | `OSRAM-OSLON-Pure-1414` | `BVS_OSRAM1414` | 1.6×1.6 | N045 | 6 | 2026-08-31 `p05` 6× pass, Δ ≤ 0.121 mm; 2026-09-03 6× pass at threshold 80 with MaskHsv off, Δ ≤ 0.195 mm, spread ≤ 0.018 mm, `C:0.000` five of six; `BVS_OSRAM1414_R` A/B same day lost on rotation (#2) |
 | `R_0402_1005Metric_HD` | `BVS_0402` | 1.0×0.5 | N045 | 16 | |
+| `R_0603_1608Metric_HD` | `BVS_0603_C` | 1.6×0.8 | N045 | 61 | 2026-08-30 `n07` 3× pass, Δ ≤ 0.065 mm (#8 roaming-radius regression); 2027-01-01 `r00` failed "No result found" on inherited `BVS_Default`, so moved to package level and 26 part overrides removed — `r00` retest 4× pass, Δ 0.072 mm, but a ~2° tilt was reported as 0° (#4) |
 | `SOT-23-6` | `BVS_Stock_R` | 1.6×2.9 | N045 | 4 | 2026-08-30 `k16` 3× pass, Δ ≤ 0.243 mm (#8; first live user of the footprint-derived search window) |
 | `Texas_RGE0024H_VQFN-24-1EP_4x4_P0.5_EP2.7x2.7_ThVias` | `BVS_VQFN24` | 4.0×4.0 | N24 | 1 | |
 
-## B. Inherits `BVS_Default`, but has part-level overrides (5)
+## B. Inherits `BVS_Default`, but has part-level overrides (4)
 
 These are the inconsistent ones: the package says nothing, so some parts get a
 specialised pipeline and their siblings quietly get the machine default. Commit
@@ -466,7 +470,6 @@ specialised pipeline and their siblings quietly get the machine default. Commit
 |---|---|---|---|---|---|---|
 | `C_0805_2012Metric` | `BVS_Default` | `BVS_Stock` ×2 | 2.0×1.25 | N045 | 5 | |
 | `D_SOD-123F` | `BVS_Default` | `BVS_Stock` ×1 | 2.8×1.8 | N045 | 1 | |
-| `R_0603_1608Metric_HD` | `BVS_Default` | `BVS_0603_C` ×1, `BVS_Stock` ×25 | 1.6×0.8 | N045 | 34 | 2026-08-30 `n07` (`BVS_0603_C`) 3× pass, Δ ≤ 0.065 mm (#8 roaming-radius regression) |
 | `R_0805_2012Metric_HD` | `BVS_Default` | `BVS_Stock` ×3 | 2.0×1.2 | N045 | 5 | |
 | `R_Array_Convex_4x0612_2` | `BVS_Default` | `BVS_Stock` ×1 | 1.6×3.2 | N045, N24 | 1 | |
 
