@@ -1058,23 +1058,23 @@
             <parallax-diameter value="0.0" units="Millimeters"/>
             <parallax-angle>0.0</parallax-angle>
          </feeder>
-         <feeder class="org.openpnp.machine.photon.PhotonFeeder" version="1.1" id="FDR18f6b96af528e875" name="0027801A4648570420333535" enabled="false" part-id="r00" feed-retry-count="3" pick-retry-count="0" priority="Normal" feed-options="Normal" hardware-id="0027801A4648570420333535" part-pitch="4" move-while-feeding="true">
+         <feeder class="org.openpnp.machine.photon.PhotonFeeder" version="1.1" id="FDR18f6b96af528e875" name="0027801A4648570420333535" enabled="true" part-id="r00" retry-count="3" feed-retry-count="3" pick-retry-count="0" priority="Normal" feed-options="SkipNext" hardware-id="0027801A4648570420333535" part-pitch="4" move-while-feeding="true">
+            <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="0.0"/>
+            <offset units="Millimeters" x="-0.52" y="-18.8" z="-10.6" rotation="0.0"/>
+         </feeder>
+         <feeder class="org.openpnp.machine.photon.PhotonFeeder" version="1.1" id="FDR18f6b96bfa537051" name="000000024648570520333535" enabled="false" part-id="a06" retry-count="3" feed-retry-count="3" pick-retry-count="0" priority="Normal" feed-options="Normal" hardware-id="000000024648570520333535" part-pitch="4" move-while-feeding="true">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="0.0"/>
             <offset units="Millimeters" x="0.0" y="-20.0" z="6.0" rotation="0.0"/>
          </feeder>
-         <feeder class="org.openpnp.machine.photon.PhotonFeeder" version="1.1" id="FDR18f6b96bfa537051" name="000000024648570520333535" enabled="false" part-id="a06" feed-retry-count="3" pick-retry-count="0" priority="Normal" feed-options="Normal" hardware-id="000000024648570520333535" part-pitch="4" move-while-feeding="true">
+         <feeder class="org.openpnp.machine.photon.PhotonFeeder" version="1.1" id="FDR18f6b96c04c2c548" name="000280024648570520333535" enabled="false" part-id="a0A" retry-count="3" feed-retry-count="3" pick-retry-count="0" priority="Normal" feed-options="Normal" hardware-id="000280024648570520333535" part-pitch="4" move-while-feeding="true">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="0.0"/>
             <offset units="Millimeters" x="0.0" y="-20.0" z="6.0" rotation="0.0"/>
          </feeder>
-         <feeder class="org.openpnp.machine.photon.PhotonFeeder" version="1.1" id="FDR18f6b96c04c2c548" name="000280024648570520333535" enabled="false" part-id="a0A" feed-retry-count="3" pick-retry-count="0" priority="Normal" feed-options="Normal" hardware-id="000280024648570520333535" part-pitch="4" move-while-feeding="true">
+         <feeder class="org.openpnp.machine.photon.PhotonFeeder" version="1.1" id="FDR18f6b96c0f33fd37" name="001E000C4648570520333535" enabled="false" part-id="a10" retry-count="3" feed-retry-count="3" pick-retry-count="0" priority="Normal" feed-options="Normal" hardware-id="001E000C4648570520333535" part-pitch="4" move-while-feeding="true">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="0.0"/>
             <offset units="Millimeters" x="0.0" y="-20.0" z="6.0" rotation="0.0"/>
          </feeder>
-         <feeder class="org.openpnp.machine.photon.PhotonFeeder" version="1.1" id="FDR18f6b96c0f33fd37" name="001E000C4648570520333535" enabled="false" part-id="a10" feed-retry-count="3" pick-retry-count="0" priority="Normal" feed-options="Normal" hardware-id="001E000C4648570520333535" part-pitch="4" move-while-feeding="true">
-            <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="0.0"/>
-            <offset units="Millimeters" x="0.0" y="-20.0" z="6.0" rotation="0.0"/>
-         </feeder>
-         <feeder class="org.openpnp.machine.photon.PhotonFeeder" version="1.1" id="FDR18f6b96c19955e7f" name="004C80054648570420333535" enabled="false" part-id="FIDUCIAL-HOME" feed-retry-count="3" pick-retry-count="0" priority="Normal" feed-options="Normal" hardware-id="004C80054648570420333535" part-pitch="4" move-while-feeding="true">
+         <feeder class="org.openpnp.machine.photon.PhotonFeeder" version="1.1" id="FDR18f6b96c19955e7f" name="004C80054648570420333535" enabled="false" part-id="FIDUCIAL-HOME" retry-count="3" feed-retry-count="3" pick-retry-count="0" priority="Normal" feed-options="Normal" hardware-id="004C80054648570420333535" part-pitch="4" move-while-feeding="true">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="0.0"/>
             <offset units="Millimeters" x="0.0" y="-20.0" z="6.0" rotation="0.0"/>
          </feeder>
@@ -1312,7 +1312,7 @@
             <send-on-change-jerk send-on-change="false" relative-deviation="0.001" variable="Jerk"/>
          </driver>
       </drivers>
-      <discard-location units="Millimeters" x="27.896" y="39.282" z="30.0" rotation="0.0"/>
+      <discard-location units="Millimeters" x="177.896" y="122.282" z="8.0" rotation="0.0"/>
       <default-board-location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="0.0"/>
       <properties>
          <entry>
@@ -1381,7 +1381,7 @@
                      <location units="Millimeters" x="45.103" y="75.888" z="10.0" rotation="0.0"/>
                   </slot>
                   <slot address="1">
-                     <location units="Millimeters" x="28.773" y="75.768" z="10.0" rotation="0.0"/>
+                     <location units="Millimeters" x="29.273" y="75.868" z="14.0" rotation="0.0"/>
                   </slot>
                   <slot address="3">
                      <location units="Millimeters" x="60.903" y="75.888" z="10.0" rotation="0.0"/>
@@ -1445,7 +1445,7 @@
             <max-part-diameter value="6.0" units="Millimeters"/>
             <max-part-height value="2.5" units="Millimeters"/>
             <max-pick-tolerance value="0.35" units="Millimeters"/>
-            <calibration angle-subdivisions="6" allow-misdetections="5" angle-start="-200.0" angle-stop="200.0" excenter-ratio="0.25" enabled="true" fail-homing="true" runout-compensation-algorithm="ModelCameraOffsetAffine" version="2.1" recalibration-trigger="NozzleTipChange" background-calibration-method="Brightness" background-min-hue="0" background-max-hue="255" background-tol-hue="8" background-min-saturation="0" background-max-saturation="255" background-tol-saturation="8" background-min-value="0" background-max-value="143" background-tol-value="8" background-diagnostics="&lt;html&gt;Background elements are too bright.&lt;br/&gt;Try to eliminate highlights and reflections.&lt;br/&gt;Use a shade behind the nozzle.&lt;br/&gt;Renew the blackening of dark parts of the nozzle tip.&lt;br/&gt;Clean the nozzle tip. If it is shiny, make it dull.&lt;br/&gt;Eliminate light sources that reflect on the nozzle tip.&lt;/html&gt;" min-background-mask-value="32" max-background-mask-value="128" background-worst-saturation="63" background-worst-hue-span="42" background-worst-value="127" offset-threshold="0.0" detection-threshold-margin="0.4">
+            <calibration angle-subdivisions="6" allow-misdetections="5" angle-start="-200.0" angle-stop="200.0" excenter-ratio="0.25" enabled="true" fail-homing="true" runout-compensation-algorithm="ModelCameraOffsetAffine" version="2.1" recalibration-trigger="NozzleTipChange" background-calibration-method="Brightness" background-min-hue="0" background-max-hue="255" background-tol-hue="8" background-min-saturation="0" background-max-saturation="255" background-tol-saturation="8" background-min-value="3" background-max-value="134" background-tol-value="8" background-diagnostics="&lt;html&gt;Background elements are too bright.&lt;br/&gt;Try to eliminate highlights and reflections.&lt;br/&gt;Use a shade behind the nozzle.&lt;br/&gt;Renew the blackening of dark parts of the nozzle tip.&lt;br/&gt;Clean the nozzle tip. If it is shiny, make it dull.&lt;br/&gt;Eliminate light sources that reflect on the nozzle tip.&lt;/html&gt;" min-background-mask-value="32" max-background-mask-value="128" background-worst-saturation="63" background-worst-hue-span="42" background-worst-value="127" offset-threshold="0.0" detection-threshold-margin="0.4">
                <pipeline>
                   <stages>
                      <cv-stage class="org.openpnp.vision.pipeline.stages.ImageCapture" name="image" enabled="true" default-light="true" settle-option="Settle" count="1"/>
@@ -1457,7 +1457,7 @@
                <runout-compensation-lookup class="java.util.HashMap">
                   <entry>
                      <string>N1</string>
-                     <runout-compensation class="org.openpnp.machine.reference.ReferenceNozzleTipCalibration$ModelBasedRunoutCameraOffsetCompensation" center-x="0.2734649562503894" center-y="0.026042189218551597" radius="0.05481827803130885" phase-shift="-178.70277649746706" units="Millimeters" peak-error="0.02497505907127372" rms-error="0.013296409345202476"/>
+                     <runout-compensation class="org.openpnp.machine.reference.ReferenceNozzleTipCalibration$ModelBasedRunoutCameraOffsetCompensation" center-x="0.1977210412570765" center-y="-0.007866220283568775" radius="0.05452099031965763" phase-shift="-12.205549929600256" units="Millimeters" peak-error="0.021180816937769985" rms-error="0.013768327814399272"/>
                   </entry>
                </runout-compensation-lookup>
                <minimum-detail-size value="0.2" units="Millimeters"/>
@@ -1612,7 +1612,7 @@
                <runout-compensation-lookup class="java.util.HashMap">
                   <entry>
                      <string>NOZ1710829fd33a0170</string>
-                     <runout-compensation class="org.openpnp.machine.reference.ReferenceNozzleTipCalibration$ModelBasedRunoutCameraOffsetCompensation" center-x="0.21571723685713642" center-y="0.10069616329156986" radius="0.04215240134587176" phase-shift="15.88122123516121" units="Millimeters" peak-error="0.01715079316810267" rms-error="0.014714465259111796"/>
+                     <runout-compensation class="org.openpnp.machine.reference.ReferenceNozzleTipCalibration$ModelBasedRunoutCameraOffsetCompensation" center-x="0.12672146414189905" center-y="0.06852405058076777" radius="0.041476780047063094" phase-shift="-10.981827104016038" units="Millimeters" peak-error="0.02686866717601252" rms-error="0.017274322712042746"/>
                   </entry>
                </runout-compensation-lookup>
                <minimum-detail-size value="0.2" units="Millimeters"/>
