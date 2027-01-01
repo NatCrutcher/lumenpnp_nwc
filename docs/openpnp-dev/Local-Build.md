@@ -12,10 +12,10 @@ Update this file with every redeploy. The deployed build's own record is
 | | |
 |---|---|
 | Deployed | 2027-01-01 |
-| `local-test` commit | `1f4b748e23` |
+| `local-test` commit | `6febfe21cd` |
 | Upstream base | `upstream/test` at `b8ab44d11a` (2026-08-31), which is 2.6 plus early 2.7 work |
-| Previous build | `e13f7e3177`, deployed 2026-09-13 |
-| Stock fallback | 2.6 (`5bd404c`), run with `bin/pnp26` |
+| Previous build | `1f4b748e23`, deployed earlier on 2027-01-01 |
+| Stock fallback | 2.6 (`5bd404c`), run with `bin/pnp26`. It cannot load the current live config: see [Cautions](../Placement-Offset.md#cautions) |
 
 ## Added Upstream PRs
 
@@ -47,9 +47,10 @@ None of these has been submitted upstream. Each branch is backed up on my fork.
 | `feature/part-detection-dialog` | 2026-09-13 | [#34](https://github.com/NatCrutcher/lumenpnp_nwc/issues/34) | Asks what to do when a part-on check fails during a job | [Draft](upstream-drafts/part-detection-dialog.md) |
 | `fix/retain-stuck-part` | 2026-09-13 | [#44](https://github.com/NatCrutcher/lumenpnp_nwc/issues/44) | Remembers a part still on the nozzle after place | [Draft](upstream-drafts/stuck-part-recovery.md) |
 | `feature/stuck-part-recovery` | 2026-09-13 | [#44](https://github.com/NatCrutcher/lumenpnp_nwc/issues/44) | "Stuck part after place" setting with retry, hand-place, and discard | [Draft](upstream-drafts/stuck-part-recovery.md) |
+| `feature/placement-offset` | 2027-01-01 | [#11](https://github.com/NatCrutcher/lumenpnp_nwc/issues/11) | [Placement Offset](../Placement-Offset.md) on the machine, from the unmerged upstream [#1939](https://github.com/openpnp/openpnp/pull/1939), plus an adjustment per nozzle tip | Not written yet |
 
-The last five branches are a stack, in the order shown: each contains the ones above it, back to
-`fix/vacuum-check-messages`. The first two of those came in with the
+The five branches from `fix/vacuum-check-messages` to `feature/stuck-part-recovery` are a stack, in
+the order shown: each contains the ones above it. The first two of those came in with the
 `feature/part-detection-dialog` merge, so they have no merge commit of their own.
 
 ## Base Changes
