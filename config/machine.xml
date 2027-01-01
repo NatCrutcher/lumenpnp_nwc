@@ -1058,6 +1058,26 @@
             <parallax-diameter value="0.0" units="Millimeters"/>
             <parallax-angle>0.0</parallax-angle>
          </feeder>
+         <feeder class="org.openpnp.machine.photon.PhotonFeeder" version="1.1" id="FDR18f6b96af528e875" name="0027801A4648570420333535" enabled="false" part-id="r00" feed-retry-count="3" pick-retry-count="0" priority="Normal" feed-options="Normal" hardware-id="0027801A4648570420333535" part-pitch="4" move-while-feeding="true">
+            <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="0.0"/>
+            <offset units="Millimeters" x="0.0" y="-20.0" z="6.0" rotation="0.0"/>
+         </feeder>
+         <feeder class="org.openpnp.machine.photon.PhotonFeeder" version="1.1" id="FDR18f6b96bfa537051" name="000000024648570520333535" enabled="false" part-id="a06" feed-retry-count="3" pick-retry-count="0" priority="Normal" feed-options="Normal" hardware-id="000000024648570520333535" part-pitch="4" move-while-feeding="true">
+            <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="0.0"/>
+            <offset units="Millimeters" x="0.0" y="-20.0" z="6.0" rotation="0.0"/>
+         </feeder>
+         <feeder class="org.openpnp.machine.photon.PhotonFeeder" version="1.1" id="FDR18f6b96c04c2c548" name="000280024648570520333535" enabled="false" part-id="a0A" feed-retry-count="3" pick-retry-count="0" priority="Normal" feed-options="Normal" hardware-id="000280024648570520333535" part-pitch="4" move-while-feeding="true">
+            <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="0.0"/>
+            <offset units="Millimeters" x="0.0" y="-20.0" z="6.0" rotation="0.0"/>
+         </feeder>
+         <feeder class="org.openpnp.machine.photon.PhotonFeeder" version="1.1" id="FDR18f6b96c0f33fd37" name="001E000C4648570520333535" enabled="false" part-id="a10" feed-retry-count="3" pick-retry-count="0" priority="Normal" feed-options="Normal" hardware-id="001E000C4648570520333535" part-pitch="4" move-while-feeding="true">
+            <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="0.0"/>
+            <offset units="Millimeters" x="0.0" y="-20.0" z="6.0" rotation="0.0"/>
+         </feeder>
+         <feeder class="org.openpnp.machine.photon.PhotonFeeder" version="1.1" id="FDR18f6b96c19955e7f" name="004C80054648570420333535" enabled="false" part-id="FIDUCIAL-HOME" feed-retry-count="3" pick-retry-count="0" priority="Normal" feed-options="Normal" hardware-id="004C80054648570420333535" part-pitch="4" move-while-feeding="true">
+            <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="0.0"/>
+            <offset units="Millimeters" x="0.0" y="-20.0" z="6.0" rotation="0.0"/>
+         </feeder>
       </feeders>
       <cameras>
          <camera class="org.openpnp.machine.reference.camera.OpenPnpCaptureCamera" id="CAM1614803235898" name="Bottom" looking="Up" auto-visible="false" shown-in-multi-camera-view="true" before-capture-light-on="true" user-action-light-on="true" after-capture-light-off="false" anti-glare-light-off="false" enable-units-per-pixel-3-d="false" auto-view-plane-z="false" max-relative-motion="0.05" min-motion-template-match-score="0.9" min-contrast-range="16.0" settle-method="Maximum" settle-time-ms="500" settle-timeout-ms="600" settle-threshold="8.0" settle-debounce="3" settle-full-color="false" settle-gaussian-blur="7" settle-gradients="false" settle-mask-circle="1.4142135623730951" settle-contrast-enhance="0.0" settle-diagnostics="true" fps="10.0" suspend-preview-in-tasks="false" capture-try-count="4" capture-try-timeout-ms="2000" rotation="0.08647723135575212" flip-x="true" flip-y="false" offset-x="-51" offset-y="11" crop-width="0" crop-height="0" scale-width="0" scale-height="0" red-balance="0.97" green-balance="0.87" blue-balance="0.78" red-gamma="1.06" green-gamma="0.93" blue-gamma="0.85" deinterlace="false" light-actuator-id="ACT1605385237291" allow-machine-actuators="false" focus-sensing-method="None" white-balance-lead-fractile="0.8" white-balance-clip-fractile="0.99" white-balance-gamma-fractile="0.5" unique-id="LumenPnP Bottom: LumenPnP Botto usb-0000:00:14.0-5.3.1" format-id="0" freeze-properties="false">
@@ -1358,14 +1378,20 @@
             <object class="org.openpnp.machine.photon.PhotonFeederSlots">
                <slots>
                   <slot address="2">
-                     <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="0.0"/>
+                     <location units="Millimeters" x="45.103" y="75.888" z="10.0" rotation="0.0"/>
                   </slot>
                   <slot address="1">
-                     <location units="Millimeters" x="28.673" y="45.468" z="4.0" rotation="0.0"/>
+                     <location units="Millimeters" x="28.773" y="75.768" z="10.0" rotation="0.0"/>
                   </slot>
-                  <slot address="3"/>
-                  <slot address="4"/>
-                  <slot address="5"/>
+                  <slot address="3">
+                     <location units="Millimeters" x="60.903" y="75.888" z="10.0" rotation="0.0"/>
+                  </slot>
+                  <slot address="4">
+                     <location units="Millimeters" x="76.303" y="75.688" z="10.0" rotation="0.0"/>
+                  </slot>
+                  <slot address="5">
+                     <location units="Millimeters" x="92.103" y="76.088" z="10.0" rotation="0.0"/>
+                  </slot>
                   <slot address="6">
                      <location units="Millimeters" x="106.439" y="49.801" z="4.5" rotation="200.0"/>
                   </slot>
