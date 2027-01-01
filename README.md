@@ -28,7 +28,7 @@ contributions to OpenPnP and Opulo. I'm using AI to help.
 - [LumenPnP 4.1 Setup Checklist](docs/lumenpnp-4.1-setup-checklist.md)
 - [Nozzle Setup](docs/NozzleSetup.md) 
 - [Motion Limits](docs/Motion-Limits.md) 
-- [Placement Offset](docs/Placement-Offset.md) — placing parts slightly lower to press them into the paste, and the placement Z log
+- [Placement Offset](docs/Placement-Offset.md) — setting the board height, how far parts are pressed into the paste, and the placement Z log
 - [ReferenceStripFeeder](docs/ReferenceStripFeeder.md)
 - [3D Print Fit](docs/3D-Print-Fit.md) — printer, filament, and profile setup for parts that mate, plus design guidelines
 - [Issue Tracking](docs/Issue-Tracking.md) — how the [Issues](https://github.com/NatCrutcher/lumenpnp_nwc/issues) here are organized (they span LumenPnP hardware, my config, and OpenPnP software)

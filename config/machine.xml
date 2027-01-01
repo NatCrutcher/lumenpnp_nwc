@@ -1441,6 +1441,7 @@
             <vision-template-dimension-y value="10.0" units="Millimeters"/>
             <vision-template-tolerance value="4.0" units="Millimeters"/>
             <vision-calibration-tolerance value="0.7" units="Millimeters"/>
+            <placement-offset value="0.0" units="Millimeters"/>
             <min-part-diameter value="0.5" units="Millimeters"/>
             <max-part-diameter value="6.0" units="Millimeters"/>
             <max-part-height value="2.5" units="Millimeters"/>
@@ -1496,6 +1497,7 @@
             <vision-template-dimension-y value="10.0" units="Millimeters"/>
             <vision-template-tolerance value="4.0" units="Millimeters"/>
             <vision-calibration-tolerance value="0.7" units="Millimeters"/>
+            <placement-offset value="0.0" units="Millimeters"/>
             <min-part-diameter value="1.0" units="Millimeters"/>
             <max-part-diameter value="8.0" units="Millimeters"/>
             <max-part-height value="4.0" units="Millimeters"/>
@@ -1546,6 +1548,7 @@
             <vision-template-dimension-y value="10.0" units="Millimeters"/>
             <vision-template-tolerance value="4.0" units="Millimeters"/>
             <vision-calibration-tolerance value="0.7" units="Millimeters"/>
+            <placement-offset value="0.0" units="Millimeters"/>
             <min-part-diameter value="2.0" units="Millimeters"/>
             <max-part-diameter value="14.0" units="Millimeters"/>
             <max-part-height value="7.0" units="Millimeters"/>
@@ -1596,6 +1599,7 @@
             <vision-template-dimension-y value="10.0" units="Millimeters"/>
             <vision-template-tolerance value="4.0" units="Millimeters"/>
             <vision-calibration-tolerance value="0.7" units="Millimeters"/>
+            <placement-offset value="0.0" units="Millimeters"/>
             <min-part-diameter value="2.0" units="Millimeters"/>
             <max-part-diameter value="20.0" units="Millimeters"/>
             <max-part-height value="10.0" units="Millimeters"/>
@@ -1651,6 +1655,7 @@
             <vision-template-dimension-y value="10.0" units="Millimeters"/>
             <vision-template-tolerance value="4.0" units="Millimeters"/>
             <vision-calibration-tolerance value="0.7" units="Millimeters"/>
+            <placement-offset value="0.0" units="Millimeters"/>
             <min-part-diameter value="6.0" units="Millimeters"/>
             <max-part-diameter value="30.0" units="Millimeters"/>
             <max-part-height value="15.0" units="Millimeters"/>
@@ -1701,6 +1706,7 @@
             <vision-template-dimension-y value="10.0" units="Millimeters"/>
             <vision-template-tolerance value="4.0" units="Millimeters"/>
             <vision-calibration-tolerance value="0.7" units="Millimeters"/>
+            <placement-offset value="0.0" units="Millimeters"/>
             <min-part-diameter value="9.5" units="Millimeters"/>
             <max-part-diameter value="40.0" units="Millimeters"/>
             <max-part-height value="20.0" units="Millimeters"/>
@@ -1754,6 +1760,7 @@
       <home-after-enabled>false</home-after-enabled>
       <park-after-homed>false</park-after-homed>
       <unsafe-Z-roaming-distance value="10.0" units="Millimeters"/>
+      <placement-offset value="0.06" units="Millimeters"/>
       <pool-scripting-engines>false</pool-scripting-engines>
       <auto-load-most-recent-job>false</auto-load-most-recent-job>
       <solutions show-indicator="true" target-milestone="Calibration">

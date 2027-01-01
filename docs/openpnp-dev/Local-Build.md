@@ -12,7 +12,7 @@ Update this file with every redeploy. The deployed build's own record is
 | | |
 |---|---|
 | Deployed | 2027-01-01 |
-| `local-test` commit | `6febfe21cd` |
+| `local-test` commit | `7bc38a56b2` |
 | Upstream base | `upstream/test` at `b8ab44d11a` (2026-08-31), which is 2.6 plus early 2.7 work |
 | Previous build | `1f4b748e23`, deployed earlier on 2027-01-01 |
 | Stock fallback | 2.6 (`5bd404c`), run with `bin/pnp26`. It cannot load the current live config: see [Cautions](../Placement-Offset.md#cautions) |
