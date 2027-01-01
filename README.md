@@ -32,6 +32,7 @@ contributions to OpenPnP and Opulo. I'm using AI to help.
 - [3D Print Fit](docs/3D-Print-Fit.md) — printer, filament, and profile setup for parts that mate, plus design guidelines
 - [Issue Tracking](docs/Issue-Tracking.md) — how the [Issues](https://github.com/NatCrutcher/lumenpnp_nwc/issues) here are organized (they span LumenPnP hardware, my config, and OpenPnP software)
 - [OpenPnP Dev Guidelines](docs/openpnp-dev/OpenPnP_Dev_Guidelines.md) — rules for my OpenPnP fork work and selective upstream PRs
+- [Local OpenPnP Build](docs/openpnp-dev/Local-Build.md) — the OpenPnP version I run, with the upstream PRs and local changes added to it
 - [Config Tutorial Capture](docs/Config-Tutorial-Capture.md) — method for turning the config git history into a tuning tutorial
 - [Repo Tools](docs/Tools.md) — the helper scripts in `bin/`: launching OpenPnP, feeder sets, fork workflow, bottom-vision measurement
 

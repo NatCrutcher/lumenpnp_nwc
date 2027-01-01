@@ -107,6 +107,8 @@ feature branches. Set up 2026-08-30 after bench-verifying the zoom/pan build.
   the worktree by `bin/openpnp-deploy` (refuses a dirty or wrong-branch worktree, runs the
   full `mvn package` with tests). Rebuilds in either checkout can't disturb it; it changes
   only on deliberate redeploy.
+- **Build record** — [Local-Build.md](Local-Build.md) lists the upstream base, added PRs, and
+  my branches in the deployed build. Update it with every redeploy.
 - **Launchers** (both use the live config `~/dev/lumenpnp_nwc/config`):
   - `bin/pnptest` — the deployed local-test build (prints `BUILD.txt` on start; passes the
     `--add-opens` flags the stock launcher uses, required on JDK 9+).
