@@ -265,29 +265,19 @@
             <nozzles>
                <nozzle class="org.openpnp.machine.reference.ReferenceNozzle" axis-X-id="AXS169824381580efcb" axis-Y-id="AXS16982438158c4660" axis-Z-id="AXS16982438158d0458" axis-rotation-id="AXS16b068df4e35374e" id="N1" name="N1" rotation-mode="PlacementAngle" aligning-rotation-mode="true" max-pick-articulation-angle="15.0" max-alignment-articulation-angle="30.0" pick-dwell-milliseconds="0" place-dwell-milliseconds="0" current-nozzle-tip-id="NT1" changer-enabled="false" nozzle-tip-changed-on-manual-feed="false" enable-dynamic-safe-z="false" blow-off-closing-valve="true" version="200" limit-rotation="true">
                   <compatible-nozzle-tip-ids class="java.util.ArrayList">
-                     <string>TIP16f0412f7ef9e180</string>
-                     <string>TIP16f0412ed2d50009</string>
                      <string>NT1</string>
-                     <string>TIP16cbc9505c3e1916</string>
-                     <string>TIP16f0412fef58a913</string>
-                     <string>TIP16b1a61b09e0c660</string>
                   </compatible-nozzle-tip-ids>
                   <head-offsets units="Millimeters" x="-24.59" y="-62.9" z="0.0" rotation="0.0"/>
                   <manual-nozzle-tip-change-location units="Millimeters" x="169.14600000000002" y="18.512000000000008" z="31.5" rotation="0.0"/>
                   <vacuum-sense-actuator-name>VAC1</vacuum-sense-actuator-name>
                   <vacuum-actuator-name>VAC1</vacuum-actuator-name>
                </nozzle>
-               <nozzle class="org.openpnp.machine.reference.ReferenceNozzle" axis-X-id="AXS169824381580efcb" axis-Y-id="AXS16982438158c4660" axis-Z-id="AXS17108356271a68ac" axis-rotation-id="AXS17108288e61da5fb" id="NOZ1710829fd33a0170" name="N2" rotation-mode="PlacementAngle" aligning-rotation-mode="true" max-pick-articulation-angle="15.0" max-alignment-articulation-angle="30.0" pick-dwell-milliseconds="0" place-dwell-milliseconds="0" current-nozzle-tip-id="TIP16f0412ed2d50009" changer-enabled="false" nozzle-tip-changed-on-manual-feed="false" enable-dynamic-safe-z="false" blow-off-closing-valve="true" version="200" limit-rotation="true">
+               <nozzle class="org.openpnp.machine.reference.ReferenceNozzle" axis-X-id="AXS169824381580efcb" axis-Y-id="AXS16982438158c4660" axis-Z-id="AXS17108356271a68ac" axis-rotation-id="AXS17108288e61da5fb" id="NOZ1710829fd33a0170" name="N2" rotation-mode="PlacementAngle" aligning-rotation-mode="true" max-pick-articulation-angle="15.0" max-alignment-articulation-angle="30.0" pick-dwell-milliseconds="0" place-dwell-milliseconds="0" current-nozzle-tip-id="TIP16cbc9505c3e1916" changer-enabled="false" nozzle-tip-changed-on-manual-feed="false" enable-dynamic-safe-z="false" blow-off-closing-valve="true" version="200" limit-rotation="true">
                   <compatible-nozzle-tip-ids class="java.util.ArrayList">
-                     <string>TIP16f0412f7ef9e180</string>
-                     <string>TIP16f0412ed2d50009</string>
                      <string>TIP16cbc9505c3e1916</string>
-                     <string>TIP16f0412fef58a913</string>
-                     <string>NT1</string>
-                     <string>TIP16b1a61b09e0c660</string>
                   </compatible-nozzle-tip-ids>
-                  <head-offsets units="Millimeters" x="22.675575321964114" y="-64.07005060388457" z="-0.17000000000003546" rotation="0.0"/>
-                  <manual-nozzle-tip-change-location units="Millimeters" x="263.7775753219641" y="17.83694939611543" z="31.329999999999963" rotation="0.0"/>
+                  <head-offsets units="Millimeters" x="22.675575321964114" y="-64.07005060388457" z="-0.21" rotation="0.0"/>
+                  <manual-nozzle-tip-change-location units="Millimeters" x="263.7775753219641" y="17.83694939611543" z="31.29" rotation="0.0"/>
                   <vacuum-sense-actuator-name>VAC2</vacuum-sense-actuator-name>
                   <vacuum-actuator-name>VAC2</vacuum-actuator-name>
                </nozzle>
@@ -356,7 +346,7 @@
                   <zoom property="Zoom" value="0"/>
                </camera>
             </cameras>
-            <park-location units="Millimeters" x="302.328" y="411.916" z="0.0" rotation="0.0"/>
+            <park-location units="Millimeters" x="342.328" y="461.916" z="0.0" rotation="0.0"/>
             <soft-limits-enabled>false</soft-limits-enabled>
             <homing-fiducial-location units="Millimeters" x="218.107" y="197.304" z="0.0" rotation="0.0"/>
             <calibration-primary-fiducial-location units="Millimeters" x="218.107" y="197.304" z="4.100000000000003" rotation="0.0"/>
@@ -370,7 +360,7 @@
       <feeders>
          <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDR72ec8a29a14914ac" name="PR_A01_a07" enabled="true" part-id="a07" retry-count="3" feed-retry-count="2" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="-90.0"/>
-            <reference-hole-location units="Millimeters" x="11.0" y="231.4" z="4.0" rotation="0.0"/>
+            <reference-hole-location units="Millimeters" x="11.0" y="231.4" z="3.7" rotation="0.0"/>
             <last-hole-location units="Millimeters" x="11.0" y="339.4" z="0.0" rotation="0.0"/>
             <part-pitch value="2.0" units="Millimeters"/>
             <tape-width value="8.0" units="Millimeters"/>
@@ -393,7 +383,7 @@
          </feeder>
          <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDR8b2fad2c06475f12" name="PR_A02_d0F" enabled="true" part-id="d0F" retry-count="3" feed-retry-count="2" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="90.0"/>
-            <reference-hole-location units="Millimeters" x="21.5" y="231.4" z="4.0" rotation="0.0"/>
+            <reference-hole-location units="Millimeters" x="21.81" y="231.42" z="4.0" rotation="0.0"/>
             <last-hole-location units="Millimeters" x="21.5" y="339.4" z="0.0" rotation="0.0"/>
             <part-pitch value="4.0" units="Millimeters"/>
             <tape-width value="8.0" units="Millimeters"/>
@@ -414,9 +404,9 @@
             <parallax-diameter value="0.0" units="Millimeters"/>
             <parallax-angle>0.0</parallax-angle>
          </feeder>
-         <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDRb416a607035c40d7" name="PR_A03_d11" enabled="true" part-id="d11" retry-count="3" feed-retry-count="2" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
+         <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDRb416a607035c40d7" name="PR_A03_d11" enabled="true" part-id="d11" retry-count="3" feed-retry-count="1" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="-90.0"/>
-            <reference-hole-location units="Millimeters" x="32.2" y="231.4" z="4.0" rotation="0.0"/>
+            <reference-hole-location units="Millimeters" x="32.3" y="231.6" z="4.0" rotation="0.0"/>
             <last-hole-location units="Millimeters" x="32.2" y="339.4" z="0.0" rotation="0.0"/>
             <part-pitch value="4.0" units="Millimeters"/>
             <tape-width value="8.0" units="Millimeters"/>
@@ -439,7 +429,7 @@
          </feeder>
          <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDRfb98d1096f3101c6" name="PR_A04_d12" enabled="true" part-id="d12" retry-count="3" feed-retry-count="2" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="-90.0"/>
-            <reference-hole-location units="Millimeters" x="42.9" y="231.4" z="4.0" rotation="0.0"/>
+            <reference-hole-location units="Millimeters" x="42.8" y="231.7" z="4.0" rotation="0.0"/>
             <last-hole-location units="Millimeters" x="42.9" y="339.4" z="0.0" rotation="0.0"/>
             <part-pitch value="4.0" units="Millimeters"/>
             <tape-width value="8.0" units="Millimeters"/>
@@ -462,7 +452,7 @@
          </feeder>
          <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDRb70b43f521ecb94b" name="PR_A05_k39" enabled="true" part-id="k39" retry-count="3" feed-retry-count="2" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="90.0"/>
-            <reference-hole-location units="Millimeters" x="53.5" y="231.4" z="4.0" rotation="0.0"/>
+            <reference-hole-location units="Millimeters" x="53.53" y="231.65" z="4.0" rotation="0.0"/>
             <last-hole-location units="Millimeters" x="53.5" y="339.4" z="0.0" rotation="0.0"/>
             <part-pitch value="4.0" units="Millimeters"/>
             <tape-width value="8.0" units="Millimeters"/>
@@ -485,7 +475,7 @@
          </feeder>
          <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDRd16fd0d532e09f99" name="PR_A06_p20" enabled="true" part-id="p20" retry-count="3" feed-retry-count="2" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="90.0"/>
-            <reference-hole-location units="Millimeters" x="64.0" y="231.4" z="4.0" rotation="0.0"/>
+            <reference-hole-location units="Millimeters" x="64.03" y="231.79" z="4.0" rotation="0.0"/>
             <last-hole-location units="Millimeters" x="64.0" y="339.4" z="0.0" rotation="0.0"/>
             <part-pitch value="4.0" units="Millimeters"/>
             <tape-width value="8.0" units="Millimeters"/>
@@ -508,7 +498,7 @@
          </feeder>
          <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDRed18d1c307eb01fb" name="PR_A07_r03" enabled="true" part-id="r03" retry-count="3" feed-retry-count="2" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="-90.0"/>
-            <reference-hole-location units="Millimeters" x="74.5" y="231.4" z="4.0" rotation="0.0"/>
+            <reference-hole-location units="Millimeters" x="74.62" y="231.76" z="4.0" rotation="0.0"/>
             <last-hole-location units="Millimeters" x="74.5" y="339.4" z="0.0" rotation="0.0"/>
             <part-pitch value="4.0" units="Millimeters"/>
             <tape-width value="8.0" units="Millimeters"/>
@@ -531,7 +521,7 @@
          </feeder>
          <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDR92a13df4ffc2d06a" name="PR_A08_r04" enabled="true" part-id="r04" retry-count="3" feed-retry-count="2" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="-90.0"/>
-            <reference-hole-location units="Millimeters" x="85.2" y="231.4" z="4.0" rotation="0.0"/>
+            <reference-hole-location units="Millimeters" x="85.22" y="231.82" z="4.0" rotation="0.0"/>
             <last-hole-location units="Millimeters" x="85.2" y="339.4" z="0.0" rotation="0.0"/>
             <part-pitch value="4.0" units="Millimeters"/>
             <tape-width value="8.0" units="Millimeters"/>
@@ -554,7 +544,7 @@
          </feeder>
          <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDR4ac79b6313fe1771" name="PR_A09_r07" enabled="true" part-id="r07" retry-count="3" feed-retry-count="2" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="-90.0"/>
-            <reference-hole-location units="Millimeters" x="95.9" y="231.4" z="4.0" rotation="0.0"/>
+            <reference-hole-location units="Millimeters" x="95.95" y="231.57" z="4.0" rotation="0.0"/>
             <last-hole-location units="Millimeters" x="95.9" y="339.4" z="0.0" rotation="0.0"/>
             <part-pitch value="4.0" units="Millimeters"/>
             <tape-width value="8.0" units="Millimeters"/>
@@ -577,7 +567,7 @@
          </feeder>
          <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDR14a04f7f139a4d90" name="PR_A10_r0C" enabled="true" part-id="r0C" retry-count="3" feed-retry-count="2" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="-90.0"/>
-            <reference-hole-location units="Millimeters" x="106.4" y="231.4" z="4.0" rotation="0.0"/>
+            <reference-hole-location units="Millimeters" x="106.43" y="231.7" z="4.0" rotation="0.0"/>
             <last-hole-location units="Millimeters" x="106.4" y="339.4" z="0.0" rotation="0.0"/>
             <part-pitch value="4.0" units="Millimeters"/>
             <tape-width value="8.0" units="Millimeters"/>
@@ -600,7 +590,7 @@
          </feeder>
          <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDRfad5a9ec604b42d3" name="PR_B01_r0F" enabled="true" part-id="r0F" retry-count="3" feed-retry-count="2" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="-90.0"/>
-            <reference-hole-location units="Millimeters" x="128.9" y="231.4" z="4.0" rotation="0.0"/>
+            <reference-hole-location units="Millimeters" x="128.91" y="231.62" z="4.0" rotation="0.0"/>
             <last-hole-location units="Millimeters" x="128.9" y="339.4" z="0.0" rotation="0.0"/>
             <part-pitch value="4.0" units="Millimeters"/>
             <tape-width value="8.0" units="Millimeters"/>
@@ -623,7 +613,7 @@
          </feeder>
          <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDR6cd2bfc19d823d1a" name="PR_B02_r10" enabled="true" part-id="r10" retry-count="3" feed-retry-count="2" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="-90.0"/>
-            <reference-hole-location units="Millimeters" x="139.5" y="231.4" z="4.0" rotation="0.0"/>
+            <reference-hole-location units="Millimeters" x="139.51" y="231.7" z="4.0" rotation="0.0"/>
             <last-hole-location units="Millimeters" x="139.5" y="339.4" z="0.0" rotation="0.0"/>
             <part-pitch value="4.0" units="Millimeters"/>
             <tape-width value="8.0" units="Millimeters"/>
@@ -646,7 +636,7 @@
          </feeder>
          <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDRd977046b83779dfd" name="PR_B03_r13" enabled="true" part-id="r13" retry-count="3" feed-retry-count="2" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="-90.0"/>
-            <reference-hole-location units="Millimeters" x="149.8" y="231.4" z="4.0" rotation="0.0"/>
+            <reference-hole-location units="Millimeters" x="149.82" y="231.58" z="4.0" rotation="0.0"/>
             <last-hole-location units="Millimeters" x="149.8" y="339.4" z="0.0" rotation="0.0"/>
             <part-pitch value="4.0" units="Millimeters"/>
             <tape-width value="8.0" units="Millimeters"/>
@@ -669,7 +659,7 @@
          </feeder>
          <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDR34f39e5f3e97dbc5" name="PR_B04_r14" enabled="true" part-id="r14" retry-count="3" feed-retry-count="2" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="-90.0"/>
-            <reference-hole-location units="Millimeters" x="160.3" y="231.4" z="4.0" rotation="0.0"/>
+            <reference-hole-location units="Millimeters" x="160.38" y="231.58" z="4.0" rotation="0.0"/>
             <last-hole-location units="Millimeters" x="160.3" y="339.4" z="0.0" rotation="0.0"/>
             <part-pitch value="4.0" units="Millimeters"/>
             <tape-width value="8.0" units="Millimeters"/>
@@ -692,7 +682,7 @@
          </feeder>
          <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDR227b7816e399dfe8" name="PR_B05_r48" enabled="true" part-id="r48" retry-count="3" feed-retry-count="2" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="-90.0"/>
-            <reference-hole-location units="Millimeters" x="171.0" y="231.4" z="4.0" rotation="0.0"/>
+            <reference-hole-location units="Millimeters" x="171.02" y="231.62" z="4.0" rotation="0.0"/>
             <last-hole-location units="Millimeters" x="171.0" y="339.4" z="0.0" rotation="0.0"/>
             <part-pitch value="4.0" units="Millimeters"/>
             <tape-width value="8.0" units="Millimeters"/>
@@ -715,7 +705,7 @@
          </feeder>
          <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDR1ba37b3e53ec66a2" name="PR_B06_r56" enabled="true" part-id="r56" retry-count="3" feed-retry-count="2" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="-90.0"/>
-            <reference-hole-location units="Millimeters" x="181.6" y="231.4" z="4.0" rotation="0.0"/>
+            <reference-hole-location units="Millimeters" x="181.64" y="231.69" z="4.0" rotation="0.0"/>
             <last-hole-location units="Millimeters" x="181.6" y="339.4" z="0.0" rotation="0.0"/>
             <part-pitch value="4.0" units="Millimeters"/>
             <tape-width value="8.0" units="Millimeters"/>
@@ -738,8 +728,8 @@
          </feeder>
          <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDR2e98b97c214b20eb" name="PR_B07_r57" enabled="true" part-id="r57" retry-count="3" feed-retry-count="2" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="-90.0"/>
-            <reference-hole-location units="Millimeters" x="192.0" y="231.4" z="4.0" rotation="0.0"/>
-            <last-hole-location units="Millimeters" x="192.0" y="339.4" z="0.0" rotation="0.0"/>
+            <reference-hole-location units="Millimeters" x="192.04" y="231.61" z="4.0" rotation="0.0"/>
+            <last-hole-location units="Millimeters" x="192.04" y="235.61" z="0.0" rotation="0.0"/>
             <part-pitch value="4.0" units="Millimeters"/>
             <tape-width value="8.0" units="Millimeters"/>
             <pipeline>
@@ -761,7 +751,7 @@
          </feeder>
          <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDR4ada4cd79c51089d" name="PR_B08_r58" enabled="true" part-id="r58" retry-count="3" feed-retry-count="2" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="-90.0"/>
-            <reference-hole-location units="Millimeters" x="202.7" y="231.4" z="4.0" rotation="0.0"/>
+            <reference-hole-location units="Millimeters" x="202.7" y="231.7" z="4.0" rotation="0.0"/>
             <last-hole-location units="Millimeters" x="202.7" y="339.4" z="0.0" rotation="0.0"/>
             <part-pitch value="4.0" units="Millimeters"/>
             <tape-width value="8.0" units="Millimeters"/>
@@ -784,7 +774,7 @@
          </feeder>
          <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDR40a370f2ee6f4882" name="PR_B09_r5A" enabled="true" part-id="r5A" retry-count="3" feed-retry-count="2" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="-90.0"/>
-            <reference-hole-location units="Millimeters" x="213.3" y="231.4" z="4.0" rotation="0.0"/>
+            <reference-hole-location units="Millimeters" x="213.35" y="231.66" z="4.0" rotation="0.0"/>
             <last-hole-location units="Millimeters" x="213.3" y="339.4" z="0.0" rotation="0.0"/>
             <part-pitch value="4.0" units="Millimeters"/>
             <tape-width value="8.0" units="Millimeters"/>
@@ -805,9 +795,9 @@
             <parallax-diameter value="0.0" units="Millimeters"/>
             <parallax-angle>0.0</parallax-angle>
          </feeder>
-         <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDRfaed66ba6b984547" name="PR_B10_u02" enabled="true" part-id="u02" retry-count="3" feed-retry-count="2" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
+         <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDRfaed66ba6b984547" name="PR_B10_u02" enabled="true" part-id="u02" retry-count="3" feed-retry-count="1" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="-90.0"/>
-            <reference-hole-location units="Millimeters" x="223.9" y="231.4" z="4.0" rotation="0.0"/>
+            <reference-hole-location units="Millimeters" x="223.9" y="231.71" z="4.0" rotation="0.0"/>
             <last-hole-location units="Millimeters" x="223.9" y="339.4" z="0.0" rotation="0.0"/>
             <part-pitch value="4.0" units="Millimeters"/>
             <tape-width value="8.0" units="Millimeters"/>
@@ -830,8 +820,8 @@
          </feeder>
          <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDR1ad757225726f3fe" name="PR_C01_d0C" enabled="true" part-id="d0C" retry-count="3" feed-retry-count="2" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="-90.0"/>
-            <reference-hole-location units="Millimeters" x="252.6" y="233.4" z="4.0" rotation="0.0"/>
-            <last-hole-location units="Millimeters" x="252.6" y="341.4" z="0.0" rotation="0.0"/>
+            <reference-hole-location units="Millimeters" x="252.72" y="235.0" z="4.0" rotation="0.0"/>
+            <last-hole-location units="Millimeters" x="252.72" y="239.0" z="0.0" rotation="0.0"/>
             <part-pitch value="8.0" units="Millimeters"/>
             <tape-width value="12.0" units="Millimeters"/>
             <pipeline>
@@ -851,10 +841,10 @@
             <parallax-diameter value="0.0" units="Millimeters"/>
             <parallax-angle>0.0</parallax-angle>
          </feeder>
-         <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDR6ceb4d4d6a7adfe5" name="PR_C02_d13" enabled="true" part-id="d13" retry-count="3" feed-retry-count="2" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
+         <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDR6ceb4d4d6a7adfe5" name="PR_C02_d13" enabled="true" part-id="d13" retry-count="3" feed-retry-count="1" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="-90.0"/>
-            <reference-hole-location units="Millimeters" x="267.0" y="231.4" z="4.0" rotation="0.0"/>
-            <last-hole-location units="Millimeters" x="267.0" y="339.4" z="0.0" rotation="0.0"/>
+            <reference-hole-location units="Millimeters" x="267.06" y="231.2" z="4.0" rotation="0.0"/>
+            <last-hole-location units="Millimeters" x="267.06" y="235.2" z="0.0" rotation="0.0"/>
             <part-pitch value="4.0" units="Millimeters"/>
             <tape-width value="12.0" units="Millimeters"/>
             <pipeline>
@@ -874,10 +864,10 @@
             <parallax-diameter value="0.0" units="Millimeters"/>
             <parallax-angle>0.0</parallax-angle>
          </feeder>
-         <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDRe14053e640851606" name="PR_C03_k32" enabled="true" part-id="k32" retry-count="3" feed-retry-count="2" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
+         <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDRe14053e640851606" name="PR_C03_k32" enabled="true" part-id="k32" retry-count="3" feed-retry-count="1" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="0.0"/>
-            <reference-hole-location units="Millimeters" x="281.6" y="233.4" z="4.0" rotation="0.0"/>
-            <last-hole-location units="Millimeters" x="281.6" y="341.4" z="0.0" rotation="0.0"/>
+            <reference-hole-location units="Millimeters" x="281.66" y="234.54" z="4.0" rotation="0.0"/>
+            <last-hole-location units="Millimeters" x="281.66" y="238.54" z="0.0" rotation="0.0"/>
             <part-pitch value="8.0" units="Millimeters"/>
             <tape-width value="12.0" units="Millimeters"/>
             <pipeline>
@@ -897,10 +887,10 @@
             <parallax-diameter value="0.0" units="Millimeters"/>
             <parallax-angle>0.0</parallax-angle>
          </feeder>
-         <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDRc164dbfdbc46e4d3" name="PR_C04_k38" enabled="true" part-id="k38" retry-count="3" feed-retry-count="2" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
+         <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDRc164dbfdbc46e4d3" name="PR_C04_k38" enabled="true" part-id="k38" retry-count="3" feed-retry-count="1" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="0.0"/>
-            <reference-hole-location units="Millimeters" x="295.9" y="233.4" z="4.0" rotation="0.0"/>
-            <last-hole-location units="Millimeters" x="295.9" y="341.4" z="0.0" rotation="0.0"/>
+            <reference-hole-location units="Millimeters" x="296.02" y="234.59" z="4.0" rotation="0.0"/>
+            <last-hole-location units="Millimeters" x="296.02" y="238.59" z="0.0" rotation="0.0"/>
             <part-pitch value="8.0" units="Millimeters"/>
             <tape-width value="12.0" units="Millimeters"/>
             <pipeline>
@@ -922,8 +912,8 @@
          </feeder>
          <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDR1608e74912807077" name="PR_C05_n14" enabled="true" part-id="n14" retry-count="3" feed-retry-count="2" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="-90.0"/>
-            <reference-hole-location units="Millimeters" x="310.3" y="233.4" z="4.0" rotation="0.0"/>
-            <last-hole-location units="Millimeters" x="310.3" y="341.4" z="0.0" rotation="0.0"/>
+            <reference-hole-location units="Millimeters" x="310.43" y="235.09" z="4.0" rotation="0.0"/>
+            <last-hole-location units="Millimeters" x="310.43" y="239.09" z="0.0" rotation="0.0"/>
             <part-pitch value="8.0" units="Millimeters"/>
             <tape-width value="12.0" units="Millimeters"/>
             <pipeline>
@@ -943,10 +933,10 @@
             <parallax-diameter value="0.0" units="Millimeters"/>
             <parallax-angle>0.0</parallax-angle>
          </feeder>
-         <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDRf906667782e73053" name="PR_D01_k3A" enabled="true" part-id="k3A" retry-count="3" feed-retry-count="2" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
+         <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDRf906667782e73053" name="PR_D01_k3A" enabled="true" part-id="k3A" retry-count="3" feed-retry-count="1" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="-90.0"/>
-            <reference-hole-location units="Millimeters" x="338.9" y="231.4" z="4.0" rotation="0.0"/>
-            <last-hole-location units="Millimeters" x="338.9" y="339.4" z="0.0" rotation="0.0"/>
+            <reference-hole-location units="Millimeters" x="338.93" y="231.1" z="4.0" rotation="0.0"/>
+            <last-hole-location units="Millimeters" x="338.93" y="235.1" z="0.0" rotation="0.0"/>
             <part-pitch value="4.0" units="Millimeters"/>
             <tape-width value="8.0" units="Millimeters"/>
             <pipeline>
@@ -966,10 +956,10 @@
             <parallax-diameter value="0.0" units="Millimeters"/>
             <parallax-angle>0.0</parallax-angle>
          </feeder>
-         <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDR1388b8e0bdfe423f" name="PR_D02_u04" enabled="true" part-id="u04" retry-count="3" feed-retry-count="2" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
+         <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDR1388b8e0bdfe423f" name="PR_D02_u04" enabled="true" part-id="u04" retry-count="3" feed-retry-count="1" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="-90.0"/>
-            <reference-hole-location units="Millimeters" x="353.4" y="231.4" z="4.0" rotation="0.0"/>
-            <last-hole-location units="Millimeters" x="353.4" y="339.4" z="0.0" rotation="0.0"/>
+            <reference-hole-location units="Millimeters" x="353.5" y="231.0" z="4.0" rotation="0.0"/>
+            <last-hole-location units="Millimeters" x="353.5" y="235.0" z="0.0" rotation="0.0"/>
             <part-pitch value="4.0" units="Millimeters"/>
             <tape-width value="12.0" units="Millimeters"/>
             <pipeline>
@@ -989,10 +979,10 @@
             <parallax-diameter value="0.0" units="Millimeters"/>
             <parallax-angle>0.0</parallax-angle>
          </feeder>
-         <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDR7750b0f2c4481a9f" name="PR_D03_n15" enabled="true" part-id="n15" retry-count="3" feed-retry-count="2" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
+         <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDR7750b0f2c4481a9f" name="PR_D03_n15" enabled="true" part-id="n15" retry-count="3" feed-retry-count="1" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="0.0"/>
-            <reference-hole-location units="Millimeters" x="372.0" y="235.4" z="4.0" rotation="0.0"/>
-            <last-hole-location units="Millimeters" x="372.0" y="343.4" z="0.0" rotation="0.0"/>
+            <reference-hole-location units="Millimeters" x="371.98" y="234.75" z="4.0" rotation="0.0"/>
+            <last-hole-location units="Millimeters" x="371.99" y="238.75" z="0.0" rotation="0.0"/>
             <part-pitch value="12.0" units="Millimeters"/>
             <tape-width value="16.0" units="Millimeters"/>
             <pipeline>
@@ -1012,10 +1002,10 @@
             <parallax-diameter value="0.0" units="Millimeters"/>
             <parallax-angle>0.0</parallax-angle>
          </feeder>
-         <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDR9c310db97e0af4c8" name="PR_D04_n16" enabled="true" part-id="n16" retry-count="3" feed-retry-count="2" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
+         <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDR9c310db97e0af4c8" name="PR_D04_n16" enabled="true" part-id="n16" retry-count="3" feed-retry-count="1" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="90.0"/>
-            <reference-hole-location units="Millimeters" x="390.5" y="233.4" z="4.0" rotation="0.0"/>
-            <last-hole-location units="Millimeters" x="390.5" y="341.4" z="0.0" rotation="0.0"/>
+            <reference-hole-location units="Millimeters" x="390.52" y="234.74" z="4.0" rotation="0.0"/>
+            <last-hole-location units="Millimeters" x="390.52" y="238.74" z="0.0" rotation="0.0"/>
             <part-pitch value="8.0" units="Millimeters"/>
             <tape-width value="16.0" units="Millimeters"/>
             <pipeline>
@@ -1035,10 +1025,10 @@
             <parallax-diameter value="0.0" units="Millimeters"/>
             <parallax-angle>0.0</parallax-angle>
          </feeder>
-         <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDR454a063f8b7f44ee" name="PR_D05_a1B" enabled="true" part-id="a1B" retry-count="3" feed-retry-count="2" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
+         <feeder class="org.openpnp.machine.reference.feeder.ReferenceStripFeeder" version="1.1" id="FDR454a063f8b7f44ee" name="PR_D05_a1B" enabled="true" part-id="a1B" retry-count="3" feed-retry-count="1" pick-retry-count="0" priority="Normal" feed-options="Normal" tape-type="WhitePaper" standard-eia-481="true" vision-enabled="true" feed-count="0" max-feed-count="0">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="-90.0"/>
-            <reference-hole-location units="Millimeters" x="401.2" y="231.4" z="4.0" rotation="0.0"/>
-            <last-hole-location units="Millimeters" x="401.2" y="339.4" z="0.0" rotation="0.0"/>
+            <reference-hole-location units="Millimeters" x="401.21" y="231.34" z="4.0" rotation="0.0"/>
+            <last-hole-location units="Millimeters" x="401.21" y="235.34" z="0.0" rotation="0.0"/>
             <part-pitch value="4.0" units="Millimeters"/>
             <tape-width value="8.0" units="Millimeters"/>
             <pipeline>
@@ -1058,13 +1048,13 @@
             <parallax-diameter value="0.0" units="Millimeters"/>
             <parallax-angle>0.0</parallax-angle>
          </feeder>
-         <feeder class="org.openpnp.machine.photon.PhotonFeeder" version="1.1" id="FDR18f6b96af528e875" name="0027801A4648570420333535" enabled="true" part-id="r00" retry-count="3" feed-retry-count="3" pick-retry-count="0" priority="Normal" feed-options="SkipNext" hardware-id="0027801A4648570420333535" part-pitch="4" move-while-feeding="true">
+         <feeder class="org.openpnp.machine.photon.PhotonFeeder" version="1.1" id="FDR18f6b96af528e875" name="0027801A4648570420333535" enabled="true" part-id="r00" retry-count="3" feed-retry-count="3" pick-retry-count="0" priority="Normal" feed-options="Normal" hardware-id="0027801A4648570420333535" part-pitch="4" move-while-feeding="true">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="0.0"/>
             <offset units="Millimeters" x="-0.52" y="-18.8" z="-10.6" rotation="0.0"/>
          </feeder>
-         <feeder class="org.openpnp.machine.photon.PhotonFeeder" version="1.1" id="FDR18f6b96bfa537051" name="000000024648570520333535" enabled="false" part-id="a06" retry-count="3" feed-retry-count="3" pick-retry-count="0" priority="Normal" feed-options="Normal" hardware-id="000000024648570520333535" part-pitch="4" move-while-feeding="true">
+         <feeder class="org.openpnp.machine.photon.PhotonFeeder" version="1.1" id="FDR18f6b96bfa537051" name="000000024648570520333535" enabled="true" part-id="a06" retry-count="3" feed-retry-count="3" pick-retry-count="0" priority="Normal" feed-options="Normal" hardware-id="000000024648570520333535" part-pitch="4" move-while-feeding="true">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="0.0"/>
-            <offset units="Millimeters" x="0.0" y="-20.0" z="6.0" rotation="0.0"/>
+            <offset units="Millimeters" x="-0.5" y="-20.2" z="-10.5" rotation="0.0"/>
          </feeder>
          <feeder class="org.openpnp.machine.photon.PhotonFeeder" version="1.1" id="FDR18f6b96c04c2c548" name="000280024648570520333535" enabled="false" part-id="a0A" retry-count="3" feed-retry-count="3" pick-retry-count="0" priority="Normal" feed-options="Normal" hardware-id="000280024648570520333535" part-pitch="4" move-while-feeding="true">
             <location units="Millimeters" x="0.0" y="0.0" z="0.0" rotation="0.0"/>
@@ -1378,7 +1368,7 @@
             <object class="org.openpnp.machine.photon.PhotonFeederSlots">
                <slots>
                   <slot address="2">
-                     <location units="Millimeters" x="45.103" y="75.888" z="10.0" rotation="0.0"/>
+                     <location units="Millimeters" x="45.193" y="75.928" z="14.0" rotation="0.0"/>
                   </slot>
                   <slot address="1">
                      <location units="Millimeters" x="29.273" y="75.868" z="14.0" rotation="0.0"/>
@@ -1446,7 +1436,7 @@
             <max-part-diameter value="6.0" units="Millimeters"/>
             <max-part-height value="2.5" units="Millimeters"/>
             <max-pick-tolerance value="0.35" units="Millimeters"/>
-            <calibration angle-subdivisions="6" allow-misdetections="5" angle-start="-200.0" angle-stop="200.0" excenter-ratio="0.25" enabled="true" fail-homing="true" runout-compensation-algorithm="ModelCameraOffsetAffine" version="2.1" recalibration-trigger="NozzleTipChange" background-calibration-method="Brightness" background-min-hue="0" background-max-hue="255" background-tol-hue="8" background-min-saturation="0" background-max-saturation="255" background-tol-saturation="8" background-min-value="3" background-max-value="134" background-tol-value="8" background-diagnostics="&lt;html&gt;Background elements are too bright.&lt;br/&gt;Try to eliminate highlights and reflections.&lt;br/&gt;Use a shade behind the nozzle.&lt;br/&gt;Renew the blackening of dark parts of the nozzle tip.&lt;br/&gt;Clean the nozzle tip. If it is shiny, make it dull.&lt;br/&gt;Eliminate light sources that reflect on the nozzle tip.&lt;/html&gt;" min-background-mask-value="32" max-background-mask-value="128" background-worst-saturation="63" background-worst-hue-span="42" background-worst-value="127" offset-threshold="0.0" detection-threshold-margin="0.4">
+            <calibration angle-subdivisions="6" allow-misdetections="5" angle-start="-200.0" angle-stop="200.0" excenter-ratio="0.25" enabled="true" fail-homing="true" runout-compensation-algorithm="ModelCameraOffsetAffine" version="2.1" recalibration-trigger="NozzleTipChange" background-calibration-method="Brightness" background-min-hue="0" background-max-hue="255" background-tol-hue="8" background-min-saturation="0" background-max-saturation="255" background-tol-saturation="8" background-min-value="3" background-max-value="137" background-tol-value="8" background-diagnostics="&lt;html&gt;Background elements are too bright.&lt;br/&gt;Try to eliminate highlights and reflections.&lt;br/&gt;Use a shade behind the nozzle.&lt;br/&gt;Renew the blackening of dark parts of the nozzle tip.&lt;br/&gt;Clean the nozzle tip. If it is shiny, make it dull.&lt;br/&gt;Eliminate light sources that reflect on the nozzle tip.&lt;/html&gt;" min-background-mask-value="32" max-background-mask-value="128" background-worst-saturation="63" background-worst-hue-span="42" background-worst-value="127" offset-threshold="0.0" detection-threshold-margin="0.4">
                <pipeline>
                   <stages>
                      <cv-stage class="org.openpnp.vision.pipeline.stages.ImageCapture" name="image" enabled="true" default-light="true" settle-option="Settle" count="1"/>
@@ -1458,7 +1448,7 @@
                <runout-compensation-lookup class="java.util.HashMap">
                   <entry>
                      <string>N1</string>
-                     <runout-compensation class="org.openpnp.machine.reference.ReferenceNozzleTipCalibration$ModelBasedRunoutCameraOffsetCompensation" center-x="0.1977210412570765" center-y="-0.007866220283568775" radius="0.05452099031965763" phase-shift="-12.205549929600256" units="Millimeters" peak-error="0.021180816937769985" rms-error="0.013768327814399272"/>
+                     <runout-compensation class="org.openpnp.machine.reference.ReferenceNozzleTipCalibration$ModelBasedRunoutCameraOffsetCompensation" center-x="0.18613204463146255" center-y="-0.03339513576522263" radius="0.06354310033474712" phase-shift="-10.0507955499954" units="Millimeters" peak-error="0.02345911347845248" rms-error="0.01727556646089572"/>
                   </entry>
                </runout-compensation-lookup>
                <minimum-detail-size value="0.2" units="Millimeters"/>
@@ -1562,7 +1552,12 @@
                      <cv-stage class="org.openpnp.vision.pipeline.stages.ConvertModelToKeyPoints" name="results" enabled="true" model-stage-name="cir"/>
                   </stages>
                </pipeline>
-               <runout-compensation-lookup class="java.util.HashMap"/>
+               <runout-compensation-lookup class="java.util.HashMap">
+                  <entry>
+                     <string>NOZ1710829fd33a0170</string>
+                     <runout-compensation class="org.openpnp.machine.reference.ReferenceNozzleTipCalibration$ModelBasedRunoutCameraOffsetCompensation" center-x="0.14647088327288374" center-y="0.03365673355920636" radius="0.03513307768243254" phase-shift="115.87917070551337" units="Millimeters" peak-error="0.025439610308943574" rms-error="0.014136590635561925"/>
+                  </entry>
+               </runout-compensation-lookup>
                <minimum-detail-size value="0.2" units="Millimeters"/>
                <offset-threshold-length value="2.0" units="Millimeters"/>
                <calibration-Z-offset value="0.0" units="Millimeters"/>
@@ -1616,7 +1611,7 @@
                <runout-compensation-lookup class="java.util.HashMap">
                   <entry>
                      <string>NOZ1710829fd33a0170</string>
-                     <runout-compensation class="org.openpnp.machine.reference.ReferenceNozzleTipCalibration$ModelBasedRunoutCameraOffsetCompensation" center-x="0.12672146414189905" center-y="0.06852405058076777" radius="0.041476780047063094" phase-shift="-10.981827104016038" units="Millimeters" peak-error="0.02686866717601252" rms-error="0.017274322712042746"/>
+                     <runout-compensation class="org.openpnp.machine.reference.ReferenceNozzleTipCalibration$ModelBasedRunoutCameraOffsetCompensation" center-x="0.13462920111604612" center-y="0.055509175767524704" radius="0.045857216590146264" phase-shift="129.05018584858496" units="Millimeters" peak-error="0.022850234861462818" rms-error="0.01749515215235342"/>
                   </entry>
                </runout-compensation-lookup>
                <minimum-detail-size value="0.2" units="Millimeters"/>

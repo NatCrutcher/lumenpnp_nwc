@@ -165,6 +165,7 @@ settings on this machine:
 | Tip | Method | Vacuum Range (Low … High) | Establish Level | Pick dwell |
 |---|---|---|---|---|
 | N045 | Absolute | −7900 … −5800 | on | 800 ms |
+| N14 | Absolute | ?? | on | ?? |
 | N24 | Absolute | −7800 … −3500 | on | 500 ms |
 
 The N045 High comes from ten 0402 picks. The after-pick check read −6302 … −6949 (σ ≈ 256:
@@ -227,6 +228,7 @@ an open tip), so the two separate early. These probes were recorded at 500 ms; 3
 | Tip | Method | Range (Low … High) | Probing Time | Dwell Time | Checked |
 |---|---|---|---|---|---|
 | N045 | Absolute | −5150 … 500 | 300 ms | 0 | after place |
+| N14 | Absolute | ?? | ?? | 0 | after place, ?? |
 | N24 | Absolute | −2500 … 500 | 250 ms | 0 | after place, before pick |
 
 N045 has the smallest margin, so its probe time came from the data. At each candidate time,
