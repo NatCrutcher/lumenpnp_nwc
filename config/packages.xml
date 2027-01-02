@@ -140,8 +140,7 @@
          <max-pick-tolerance value="0.0" units="Millimeters"/>
       </vision-compositing>
       <compatible-nozzle-tip-ids class="java.util.ArrayList">
-         <string>NT1</string>
-         <string>TIP16f0412ed2d50009</string>
+         <string>TIP16cbc9505c3e1916</string>
       </compatible-nozzle-tip-ids>
    </package>
    <package version="1.1" id="C_Elec_5x5.8" description="Capacitor_SMD:C_Elec_5x5.8" pick-vacuum-level="0.0" place-blow-off-level="0.0">
@@ -1393,14 +1392,18 @@
          <pad name="1" x="0.0" y="2.45" width="2.4" height="6.2" rotation="90.0" mark="true" roundness="29.4118"/>
          <pad name="2" x="0.0" y="-2.45" width="2.4" height="6.2" rotation="90.0" mark="false" roundness="29.4118"/>
       </footprint>
-      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList">
+         <string>TIP16cbc9505c3e1916</string>
+      </compatible-nozzle-tip-ids>
    </package>
    <package version="1.1" id="Bourns_IND_SRP4020TA" description="NwcPcbLibrary:Bourns_IND_SRP4020TA" pick-vacuum-level="0.0" place-blow-off-level="0.0">
       <footprint units="Millimeters" body-width="4.45" body-height="4.06" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
          <pad name="1" x="-1.85" y="0.0" width="1.5" height="2.4" rotation="0.0" mark="true" roundness="0.0"/>
          <pad name="2" x="1.85" y="0.0" width="1.5" height="2.4" rotation="0.0" mark="false" roundness="0.0"/>
       </footprint>
-      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList">
+         <string>TIP16cbc9505c3e1916</string>
+      </compatible-nozzle-tip-ids>
    </package>
    <package version="1.1" id="CP_Elec_10x12.6" description="NwcPcbLibrary:CP_Elec_10x12.6" pick-vacuum-level="0.0" place-blow-off-level="0.0">
       <footprint units="Millimeters" body-width="10.3" body-height="10.3" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
@@ -1460,14 +1463,18 @@
          <pad name="1" x="-2.15" y="0.0" width="1.6" height="1.9" rotation="0.0" mark="true" roundness="27.7778"/>
          <pad name="2" x="2.15" y="0.0" width="1.6" height="1.9" rotation="0.0" mark="false" roundness="27.7778"/>
       </footprint>
-      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList">
+         <string>TIP16cbc9505c3e1916</string>
+      </compatible-nozzle-tip-ids>
    </package>
    <package version="1.1" id="D_SMB" description="NwcPcbLibrary:D_SMB" pick-vacuum-level="0.0" place-blow-off-level="0.0">
       <footprint units="Millimeters" body-width="4.6" body-height="4.0" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
          <pad name="1" x="-2.15" y="0.0" width="2.5" height="2.3" rotation="0.0" mark="true" roundness="21.7391"/>
          <pad name="2" x="2.15" y="0.0" width="2.5" height="2.3" rotation="0.0" mark="false" roundness="21.7391"/>
       </footprint>
-      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList">
+         <string>TIP16cbc9505c3e1916</string>
+      </compatible-nozzle-tip-ids>
    </package>
    <package version="1.1" id="D_SMC" description="NwcPcbLibrary:D_SMC" pick-vacuum-level="0.0" place-blow-off-level="0.0">
       <footprint units="Millimeters" body-width="7.1" body-height="6.2" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
@@ -1495,7 +1502,9 @@
          <pad name="1" x="-2.455" y="0.0" width="1.96" height="3.15" rotation="0.0" mark="true" roundness="0.0"/>
          <pad name="2" x="2.455" y="0.0" width="1.96" height="3.15" rotation="0.0" mark="false" roundness="0.0"/>
       </footprint>
-      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList">
+         <string>TIP16cbc9505c3e1916</string>
+      </compatible-nozzle-tip-ids>
    </package>
    <package version="1.1" id="HTSSOP-16-1EP_4.4x5mm_P0.65_EP3.4x5_ThVias" description="NwcPcbLibrary:HTSSOP-16-1EP_4.4x5mm_P0.65_EP3.4x5_ThVias" pick-vacuum-level="0.0" place-blow-off-level="0.0">
       <footprint units="Millimeters" body-width="4.4" body-height="5.0" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
@@ -1527,7 +1536,9 @@
          <pad name="17" x="1.2" y="2.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
          <pad name="17" x="1.2" y="-2.0" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
       </footprint>
-      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList">
+         <string>TIP16cbc9505c3e1916</string>
+      </compatible-nozzle-tip-ids>
    </package>
    <package version="1.1" id="IND_Abracon_AOTA-B201610S" description="NwcPcbLibrary:IND_Abracon_AOTA-B201610S" pick-vacuum-level="0.0" place-blow-off-level="0.0">
       <footprint units="Millimeters" body-width="2.0" body-height="1.6" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
@@ -1663,7 +1674,9 @@
          <pad name="1" x="-1.4" y="0.0" width="1.2" height="1.2" rotation="0.0" mark="true" roundness="0.0"/>
          <pad name="2" x="1.4" y="0.0" width="1.2" height="1.2" rotation="0.0" mark="false" roundness="0.0"/>
       </footprint>
-      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList">
+         <string>NT1</string>
+      </compatible-nozzle-tip-ids>
    </package>
    <package version="1.1" id="Oscillator_SMD_ASDLJ" description="NwcPcbLibrary:Oscillator_SMD_ASDLJ" pick-vacuum-level="0.0" place-blow-off-level="0.0">
       <footprint units="Millimeters" body-width="2.5" body-height="2.0" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
@@ -1824,7 +1837,9 @@
          <pad name="1" x="-1.4625" y="0.0" width="1.125" height="1.75" rotation="0.0" mark="true" roundness="44.4444"/>
          <pad name="2" x="1.4625" y="0.0" width="1.125" height="1.75" rotation="0.0" mark="false" roundness="44.4444"/>
       </footprint>
-      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList">
+         <string>NT1</string>
+      </compatible-nozzle-tip-ids>
    </package>
    <package version="1.1" id="R_2512_6332M" description="NwcPcbLibrary:R_2512_6332M" pick-vacuum-level="0.0" place-blow-off-level="0.0">
       <footprint units="Millimeters" body-width="6.3" body-height="3.2" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
@@ -1902,7 +1917,9 @@
          <pad name="4" x="1.1375" y="-0.95" width="1.325" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
          <pad name="5" x="1.1375" y="0.95" width="1.325" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
       </footprint>
-      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList">
+         <string>NT1</string>
+      </compatible-nozzle-tip-ids>
    </package>
    <package version="1.1" id="SOT-23-6A" description="NwcPcbLibrary:SOT-23-6A" pick-vacuum-level="0.0" place-blow-off-level="0.0">
       <footprint units="Millimeters" body-width="1.6" body-height="2.9" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
@@ -1913,7 +1930,9 @@
          <pad name="5" x="1.1375" y="0.0" width="1.325" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
          <pad name="6" x="1.1375" y="0.95" width="1.325" height="0.6" rotation="0.0" mark="false" roundness="50.0"/>
       </footprint>
-      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList">
+         <string>NT1</string>
+      </compatible-nozzle-tip-ids>
    </package>
    <package version="1.1" id="SW_219-4MST" description="NwcPcbLibrary:SW_219-4MST" pick-vacuum-level="0.0" place-blow-off-level="0.0">
       <footprint units="Millimeters" body-width="9.7" body-height="11.63" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
@@ -1942,7 +1961,9 @@
          <pad name="3" x="3.2512" y="-1.5" width="2.4892" height="1.4986" rotation="0.0" mark="false" roundness="0.0"/>
          <pad name="4" x="3.2512" y="1.5" width="2.4892" height="1.4986" rotation="0.0" mark="false" roundness="0.0"/>
       </footprint>
-      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList">
+         <string>TIP16cbc9505c3e1916</string>
+      </compatible-nozzle-tip-ids>
    </package>
    <package version="1.1" id="TI-LM65645-RZT0020A" description="NwcPcbLibrary:TI-LM65645-RZT0020A" pick-vacuum-level="0.0" place-blow-off-level="0.0">
       <footprint units="Millimeters" body-width="2.7" body-height="3.7" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
@@ -1974,7 +1995,9 @@
          <pad name="21" x="0.15" y="-0.035" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
          <pad name="21" x="0.15" y="-0.585" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
       </footprint>
-      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList">
+         <string>NT1</string>
+      </compatible-nozzle-tip-ids>
    </package>
    <package version="1.1" id="TI_RGE0024H_VQFN-24-1EP_4x4_P0.5_EP2.7x2.7_ThVias" description="NwcPcbLibrary:TI_RGE0024H_VQFN-24-1EP_4x4_P0.5_EP2.7x2.7_ThVias" pick-vacuum-level="0.0" place-blow-off-level="0.0">
       <footprint units="Millimeters" body-width="4.0" body-height="4.0" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
@@ -2170,6 +2193,9 @@
          <pad name="EP" x="0.59" y="0.59" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
          <pad name="EP" x="0.59" y="-0.59" width="0.5" height="0.5" rotation="0.0" mark="false" roundness="100.0"/>
       </footprint>
+      <vision-compositing compositing-method="Restricted" min-leverage-factor="0.2" extra-shots="0" allow-inside="true">
+         <max-pick-tolerance value="0.0" units="Millimeters"/>
+      </vision-compositing>
       <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
    </package>
    <package version="1.1" id="VQFN-HR-10-TI" description="NwcPcbLibrary:VQFN-HR-10-TI" pick-vacuum-level="0.0" place-blow-off-level="0.0">
@@ -2185,7 +2211,12 @@
          <pad name="9" x="0.9" y="0.225" width="0.6" height="0.25" rotation="0.0" mark="false" roundness="40.0"/>
          <pad name="10" x="0.9" y="0.875" width="0.6" height="0.65" rotation="0.0" mark="false" roundness="0.0"/>
       </footprint>
-      <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
+      <vision-compositing compositing-method="Restricted" min-leverage-factor="0.2" extra-shots="0" allow-inside="true">
+         <max-pick-tolerance value="0.0" units="Millimeters"/>
+      </vision-compositing>
+      <compatible-nozzle-tip-ids class="java.util.ArrayList">
+         <string>NT1</string>
+      </compatible-nozzle-tip-ids>
    </package>
    <package version="1.1" id="VSON-8_3.3x3.3mm_P0.65_NexFET" description="NwcPcbLibrary:VSON-8_3.3x3.3mm_P0.65_NexFET" pick-vacuum-level="0.0" place-blow-off-level="0.0">
       <footprint units="Millimeters" body-width="3.3" body-height="3.3" outer-dimension="0.0" inner-dimension="0.0" pad-count="0" pad-pitch="0.0" pad-across="0.0" pad-roundness="0.0">
@@ -2195,6 +2226,9 @@
          <pad name="4" x="-1.44" y="-0.975" width="0.63" height="0.5" rotation="0.0" mark="false" roundness="30.0"/>
          <pad name="5" x="0.5955" y="0.0" width="2.321" height="2.45" rotation="0.0" mark="false" roundness="0.0"/>
       </footprint>
+      <vision-compositing compositing-method="Restricted" min-leverage-factor="0.2" extra-shots="0" allow-inside="true">
+         <max-pick-tolerance value="0.0" units="Millimeters"/>
+      </vision-compositing>
       <compatible-nozzle-tip-ids class="java.util.ArrayList"/>
    </package>
    <package version="1.1" id="Wurth_WE-PPTI-1006" description="NwcPcbLibrary:Wurth_WE-PPTI-1006" pick-vacuum-level="0.0" place-blow-off-level="0.0">

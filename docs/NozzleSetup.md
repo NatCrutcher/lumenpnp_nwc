@@ -6,7 +6,8 @@ first prototype-board run (Aug 2026). Verified against the shipped
 
 Plan for this machine: **no automatic tip changes.** N045 stays on N1 for
 chip parts, N24 stays on N2 for larger parts. Both nozzles already list all
-six tips as compatible, so either can take either tip when swapped by hand.
+six tips as compatible, so either can take either tip when swapped by hand. See
+[Nozzle Tip Change](Nozzle-Tip-Change.md) for the steps.
 
 ## Nozzle-tip / part compatibility
 

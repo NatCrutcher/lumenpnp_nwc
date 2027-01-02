@@ -27,6 +27,7 @@ contributions to OpenPnP and Opulo. I'm using AI to help.
 - [LumenPnP Pick and Place Notes](docs/LumenPnP-Pick-and-Place-Notes.md) — install, calibration, feeders, fixes, enhancement ideas
 - [LumenPnP 4.1 Setup Checklist](docs/lumenpnp-4.1-setup-checklist.md)
 - [Nozzle Setup](docs/NozzleSetup.md) 
+- [Nozzle Tip Change](docs/Nozzle-Tip-Change.md) — changing a tip by hand, and what to do if it was swapped with OpenPnP closed
 - [Motion Limits](docs/Motion-Limits.md) 
 - [Placement Offset](docs/Placement-Offset.md) — setting the board height, how far parts are pressed into the paste, and the placement Z log
 - [ReferenceStripFeeder](docs/ReferenceStripFeeder.md)
