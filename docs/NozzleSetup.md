@@ -5,9 +5,39 @@ first prototype-board run (Aug 2026). Verified against the shipped
 `~/openpnp/v2.6/openpnp-gui-0.0.1-alpha-SNAPSHOT.jar` where noted.
 
 Plan for this machine: **no automatic tip changes.** N045 stays on N1 for
-chip parts, N24 stays on N2 for larger parts. Both nozzles already list all
-six tips as compatible, so either can take either tip when swapped by hand. See
-[Nozzle Tip Change](Nozzle-Tip-Change.md) for the steps.
+chip parts, and N14 is on N2 for larger parts. Each nozzle should accept only its
+fitted tip; see [Blocking Tip Changes](#blocking-tip-changes). To swap a tip by hand, see
+[Nozzle Tip Change](Nozzle-Tip-Change.md) for the steps, and its
+[Tip Height Check](Nozzle-Tip-Change.md#tip-height-check) for checking a nozzle's Z height.
+
+## N14 On N2
+
+N14 replaced N24 on N2 on 2027-01-01, for the PixelRun Direct Node and Splitter
+boards. N24's 2.4 mm bore is too wide for the 1210 capacitors, SMA-FL diode and
+2410 fuse, which are only 2.5–2.8 mm across: a small pick error would leak.
+N14's bore is 1.4 mm.
+
+| Tip | PixelRun parts |
+| --- | --- |
+| N045 (N1) | All 0402, 0603 and 0805; `u02` (1206 fuse); `d0F`, `k39` (SOT-23); `d11` (SOD-123W); `d12` (SOD-323F); `k32` (LM65645); `k3A` (TPS259472A) |
+| N14 (N2) | `a10`, `a1B` (1210); `d13` (SMA-FL); `d0C` (SMB); `u04` (2410 fuse); `k38` (HTSSOP-16); `n14`, `n15` (inductors); `n16` (choke) |
+
+Status:
+
+- **Runout:** calibrated.
+- **Height:** checked against N1 and corrected. N2's Z offset went from −0.17 to
+  **−0.21 mm**. Repeat the [check](Nozzle-Tip-Change.md#tip-height-check) if N24
+  goes back on.
+- **Part detection: off**, both part-on and part-off, so a missed pick or a stuck
+  part is not caught. Its stored vacuum ranges are placeholders. Measure them as in
+  [Try It Yourself](Vacuum-Sensing.md#try-it-yourself) before turning it on
+  ([#41](https://github.com/NatCrutcher/lumenpnp_nwc/issues/41)).
+- **Test picks:** not recorded yet. Start with `n15`, the heaviest part, then `u04`
+  and `a10`.
+
+Packages that allow only N24 can't be placed while N14 is fitted. Either refit N24
+or add N14 to those packages. On the 9LED board, `k05` can't be placed with any tip
+yet: its package (`TI_RGE0024H_VQFN-24…`) has an empty list.
 
 ## Nozzle-tip / part compatibility
 
@@ -26,20 +56,50 @@ empty list means **no tip is compatible with anything**. That is the normal
 state after importing parts from a board file, and it is what blocked the
 0402s.
 
-There is no bulk editor in the GUI, so for the 74 packages in this config the
-lists were written directly into `packages.xml` (OpenPnP closed — it rewrites
-its config files on exit and would clobber the edit). Rule used, on the
-package's larger body dimension:
+There is no bulk editor in the GUI, so the lists were written directly into
+`packages.xml` (OpenPnP closed — it rewrites its config files on exit and would
+clobber the edit). The first 74 packages were assigned in Aug 2026 by the larger
+body dimension: N045 up to 4 mm, N24 from 4 mm, and both for some 3–4 mm packages.
+The 14 PixelRun packages were assigned by hand on 2027-01-01, as in
+[N14 On N2](#n14-on-n2).
 
-| Max body dimension | Tips assigned | Count |
-| --- | --- | --- |
-| 0 (fiducials) | none — never picked | 2 |
-| ≤ 4 mm | N045 | 31 |
-| 3–4 mm (overlap) | N045 + N24 | 14 |
-| ≥ 4 mm | N24 | 27 |
+Lists as of 2027-01-01:
 
-The 3–4 mm overlap (1206, 1210, 0612, QFN-4×4, Cree XP-L) lets the planner use
-either nozzle. Uncheck N24 there if those should always go to N045.
+| Tips allowed | Packages |
+| --- | --- |
+| N045 | 35 |
+| N14 | 8 |
+| N24 | 28 |
+| N045 + N24 | 14 |
+| none (fiducials, and packages not assigned yet) | 44 |
+
+## Blocking Tip Changes
+
+To stop OpenPnP from interrupting a job for a tip change, let each nozzle accept only the
+tip that is fitted. In **Machine Setup → Heads → H1 → Nozzles → N1 / N2 → Nozzle Tips**:
+
+- **N1:** tick **Compatible?** only for N045.
+- **N2:** tick **Compatible?** only for N14.
+
+Leave **Loaded?** alone; unticking it starts a tip change.
+
+When a nozzle has nothing left to place with its own tip, the job planner looks for another
+tip that both the nozzle and a remaining package allow. With one tip per nozzle there is none,
+so it never asks. A part that can use neither tip fails the checks at the start of the job,
+before anything is placed: "No compatible, loadable nozzle tip found for part…". Fix that
+package's list or disable the placement.
+
+The package lists can then show every tip that suits a package, fitted or not. The 14
+packages that allow N045 + N24 simply use N045.
+
+Side effects:
+
+- A manual tip change needs the new tip's **Compatible?** ticked first. It is a step in the
+  [procedure](Nozzle-Tip-Change.md#procedure).
+- Issues & Solutions reports that the tips left out have "no compatible nozzle". Dismiss those.
+
+Both nozzles have been set this way since 2027-01-01. The behavior described here comes from the
+OpenPnP source (`SimplePnpJobPlanner`, `validatePartNozzleTip`) and has not been tested in a job.
 
 ## Part Dimensions
 
@@ -55,12 +115,12 @@ These feed **vision, not job planning**:
 
 Current values:
 
-| | N045 | N24 |
-| --- | --- | --- |
-| Min part diameter | 0.5 mm (0402 short side) | 2.0 mm |
-| Max part diameter | 6.0 mm (1206, SOT-23, QFN-4×4 diagonals) | 20 mm |
-| Max part height | 2.5 mm | 10 mm |
-| Max pick tolerance | 0.3 mm | 1.0 mm |
+| | N045 | N14 | N24 |
+| --- | --- | --- | --- |
+| Min part diameter | 0.5 mm (0402 short side) | 2.0 mm | 2.0 mm |
+| Max part diameter | 6.0 mm (1206, SOT-23, QFN-4×4 diagonals) | 14 mm | 20 mm |
+| Max part height | 2.5 mm | 7 mm | 10 mm |
+| Max pick tolerance | 0.35 mm | 1.0 mm | 1.0 mm |
 
 Max Part Diameter should track whatever the compatibility lists actually allow
 onto that tip — it sizes the bottom-vision window.
@@ -85,7 +145,8 @@ negative), so a Difference Range is negative, and the Vacuum Range's *Low*
 field holds the sealed, high-vacuum end. The stock `0.0 .. 0.0` fails
 everything — set it before selecting the method.
 
-**Establish Level** (part-on only, on N045 and N24): during the pick the
+**Establish Level** (part-on only; in use on N045 and N24, since N14 has no
+part detection yet): during the pick the
 level is sampled repeatedly until it reaches the Vacuum Range **or the pick
 dwell expires**, whichever comes first. Pick Dwell is therefore a timeout on
 vacuum build-up, not just a settling delay — too short and a slow-sealing part
