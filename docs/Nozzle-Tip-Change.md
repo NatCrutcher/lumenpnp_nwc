@@ -47,8 +47,8 @@ After every change:
 The first time a tip is used on a nozzle, also:
 
 - Do the [tip height check](#tip-height-check).
-- Set up its vacuum ranges, using [Try It Yourself](Vacuum-Sensing.md#try-it-yourself). Part
-  detection is off on every tip except N045 and N24.
+- Set up its vacuum ranges, using [Tip Setup](Vacuum-Sensing.md#tip-setup). Part
+  detection is off on every tip except N045, N14 and N24.
 - Check that the packages in the job allow the tip. See [compatibility](NozzleSetup.md#nozzle-tip--part-compatibility).
 
 ## Tip Height Check

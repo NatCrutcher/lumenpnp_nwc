@@ -28,12 +28,11 @@ Status:
 - **Height:** checked against N1 and corrected. N2's Z offset went from −0.17 to
   **−0.21 mm**. Repeat the [check](Nozzle-Tip-Change.md#tip-height-check) if N24
   goes back on.
-- **Part detection: off**, both part-on and part-off, so a missed pick or a stuck
-  part is not caught. Its stored vacuum ranges are placeholders. Measure them as in
-  [Try It Yourself](Vacuum-Sensing.md#try-it-yourself) before turning it on
-  ([#41](https://github.com/NatCrutcher/lumenpnp_nwc/issues/41)).
-- **Test picks:** not recorded yet. Start with `n15`, the heaviest part, then `u04`
-  and `a10`.
+- **Part detection: on** since 2027-01-01, for both part-on and part-off. Checked with `a1B`, an
+  empty pocket and a taped tip; see [Vacuum Sensing](Vacuum-Sensing.md#part-on-detection).
+- **Test picks:** `n15`, `u04` and `a1B` were each picked and recycled three times while recording
+  vacuum curves. `n15` seals poorly until it is lifted, so check its pick height. Bottom vision
+  alignment is not recorded yet.
 
 Packages that allow only N24 can't be placed while N14 is fitted. Either refit N24
 or add N14 to those packages. On the 9LED board, `k05` can't be placed with any tip
@@ -145,8 +144,7 @@ negative), so a Difference Range is negative, and the Vacuum Range's *Low*
 field holds the sealed, high-vacuum end. The stock `0.0 .. 0.0` fails
 everything — set it before selecting the method.
 
-**Establish Level** (part-on only; in use on N045 and N24, since N14 has no
-part detection yet): during the pick the
+**Establish Level** (part-on only; in use on N045, N14 and N24): during the pick the
 level is sampled repeatedly until it reaches the Vacuum Range **or the pick
 dwell expires**, whichever comes first. Pick Dwell is therefore a timeout on
 vacuum build-up, not just a settling delay — too short and a slow-sealing part

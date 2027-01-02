@@ -141,9 +141,23 @@ Levels on this machine, after 2 s of vacuum:
 | **N045** (VAC1) | −5353 | −6764 | −7268 | — | −7390 |
 | **N24** (VAC2) | −1056 | — | — | −6865 | −7237 |
 
+N14 on N2 (VAC2), measured 2027-01-01. The open and finger values are manual sensor reads; the
+parts are three picks each with a 2 s dwell:
+
+| | End of dwell, tip on part | After-pick check | Reaches −3500 | At 250 ms |
+|---|---|---|---|---|
+| Open | −1070 … −1091 | — | never | — |
+| `n15` (6.6 × 6.4 mm inductor) | −5154 … −5637 | −7048 … −7101 | 127–236 ms | −3742 … −4733 |
+| `u04` (2410 fuse) | −6595 … −6765 | −6932 … −7000 | 114–197 ms | −4474 … −5312 |
+| `a1B` (1210) | −6214 … −6274 | −6267 … −6284 | 93–142 ms | −4783 … −5236 |
+| Finger | −7149, −7157 | — | — | — |
+
+`n15` leaks while the tip is down in the pocket, then gains about 1500–1900 counts once lifted. The tip
+may not be pressing fully on the part, so its pick height is worth checking.
+
 - **Noise** is about σ 4–8 counts, up to 14 for the 0402, the leakiest seal. The smallest
   signal, 0402 against open, is 1400 counts.
-- **Atmosphere** reads +33 … +66, a small positive offset that differs slightly between the
+- **Atmosphere** reads +21 … +66, a small positive offset that differs slightly between the
   two sensors.
 - **Dead time:** 20–85 ms from the valve/pump command to the first sign of vacuum, longest
   with an open tip.
@@ -165,7 +179,7 @@ settings on this machine:
 | Tip | Method | Vacuum Range (Low … High) | Establish Level | Pick dwell |
 |---|---|---|---|---|
 | N045 | Absolute | −7900 … −5800 | on | 800 ms |
-| N14 | Absolute | ?? | on | ?? |
+| N14 | Absolute | −7800 … −3500 | on | 500 ms |
 | N24 | Absolute | −7800 … −3500 | on | 500 ms |
 
 The N045 High comes from ten 0402 picks. The after-pick check read −6302 … −6949 (σ ≈ 256:
@@ -174,6 +188,19 @@ midway between the worst 0402 and no part. The first High, −6050, was set midw
 2 s plateaus of a single 0402 pick and an open tip. That looked like 700 counts of margin each
 side, but it left the worst real pick only 252 counts inside. **One pick's plateau isn't the
 spread of many.**
+
+The N14 values come from the nine 2 s picks in [What the Numbers Mean](#what-the-numbers-mean). The
+dwell is about twice the slowest time to reach High (236 ms). Checked with these settings on
+2027-01-01, using `a1B` only:
+
+| Test | After-pick check | Result |
+|---|---|---|
+| Three normal picks | −6222, −6224, −6242 | Passed. In range after 146–212 ms |
+| Empty pocket | −1115 | Failed, as it should |
+
+The midpoint between the empty pocket's lowest reading (−1129) and the worst pick (−6222) is −3680.
+High stays at −3500, which is 2371 counts from the first and 2722 from the second. `n15` and `u04`
+have only been picked with the 2 s dwell.
 
 The 0402 enters range at 409–581 ms, well inside the 800 ms timeout.
 
@@ -225,10 +252,10 @@ The orange curves are three real stuck 0402s, all caught; the blue ones are ten 
 A sealed tip starts pulling vacuum sooner (37–68 ms after the valve opens, against 53–123 ms for
 an open tip), so the two separate early. These probes were recorded at 500 ms; 300 ms is enough.
 
-| Tip | Method | Range (Low … High) | Probing Time | Dwell Time | Checked |
+| Tip | Method | Vacuum Range (Low … High) | Probing Time | Dwell Time | Checked |
 |---|---|---|---|---|---|
 | N045 | Absolute | −5150 … 500 | 300 ms | 0 | after place |
-| N14 | Absolute | ?? | ?? | 0 | after place, ?? |
+| N14 | Absolute | −2500 … 500 | 250 ms | 0 | after place, before pick |
 | N24 | Absolute | −2500 … 500 | 250 ms | 0 | after place, before pick |
 
 N045 has the smallest margin, so its probe time came from the data. At each candidate time,
@@ -244,7 +271,18 @@ the threshold goes midway between the worst stuck and the worst open sample:
 the spread in when an open tip starts pulling vacuum dominates. The probe costs its full
 length on every placement, so it's worth trimming.
 
-**The probe depends on how long the pump has been off.** All of the above was measured on
+For N14 at 250 ms, −2500 is 1409 counts below the worst open reading and 1242 above the weakest
+part. The part figure comes from pick curves, not from real stuck parts. Checked on 2027-01-01:
+
+- **Open tip:** all eight probes passed, settling at about −1100.
+- **Sealed tip:** Kapton tape over the tip read −5331 and failed the check before the pick, as it
+  should. The pump had been off for over two minutes, so this was a cold probe. Tape seals better
+  than most parts.
+- **Don't shorten the N14 probe much.** Right after a place, an open tip dips to about −2050 at
+  50–110 ms, then recovers to about −1100 by 250 ms. A much shorter probe would read that dip, which
+  is close to the −2500 limit.
+
+**The probe depends on how long the pump has been off.** All of the N045 data above was measured on
 probes 1.5–2 s after the place cut the pump, while it was still spinning down. A probe of the
 same open tip 12–15 s after the pump last ran reads about 1000 counts weaker (−3884 against
 −4670 to −4856 on 2026-09-13, both with the range temporarily raised). The retry and discard
@@ -253,6 +291,10 @@ so is a before-pick check at the start of a job. Until the cold-pump curves are 
 assume a stuck part can read above −5150 on them. Candidates: a longer probe for margin, or
 *Vacuum pump control* set to *KeepRunning* on the head during jobs. Tracked in
 [#57](https://github.com/NatCrutcher/lumenpnp_nwc/issues/57).
+
+The N14 picks hint at the same effect: the three made after the pump had been off for 21 s or more
+took 197–236 ms to reach −3500, and the other six, after 7–17 s, took 93–168 ms. The −2500
+threshold is set from the slow ones.
 
 **Where's the graph?** The Part Detection tab only shows the part-off graph when Establish
 Level (part-off) is ticked or the method is Difference. With Absolute and Establish Level off,
@@ -315,23 +357,57 @@ These apply to OpenPnP 2.6 and are true on any machine, not just a LumenPnP:
   sideways jog against the tape pocket fixes it on recycle — see
   [Peel Jog](NozzleSetup.md#peel-jog) and #45.
 
-## Try It Yourself
+## Sensor Setup
 
-1. Change the read command and `CONNECT_COMMAND` as in [The Config](#the-config). Read VAC1 and
-   VAC2 in **Machine Controls → Actuators**: about +50 with the pump off, a few thousand
-   negative with it on, more negative with a finger over the tip.
-2. Set **Method Part On** to *None* on every tip. The old ranges will fail every pick.
-3. **Record a full curve** for each tip: set Method to *Difference*, untick Establish Level,
-   set both ranges to −32000 … 32000, and set the pick dwell to 2000 ms. Difference with
-   Establish Level off samples for the whole dwell with no early exit. Pick nothing, then a
-   small part, then a big one, and screenshot each graph.
-4. Put **High** midway between the open level and the *worst* of several picks of your
-   smallest part, read at the after-pick check. The plateau of a single pick overstates the
-   margin. Put **Low** below your finger reading. Switch back to *Absolute* with Establish Level on, and set the
-   pick dwell to comfortably past where the smallest part enters the range.
-5. For part-off, set **Dwell Time to 0**, then find the probe time where an open tip and a
-   stuck part are well separated. Holding a finger on the tip at safe Z right after a place is
-   a decent stand-in for a stuck part.
+Do this once per machine. Change the read command and `CONNECT_COMMAND` as in
+[The Config](#the-config), and set **Measurement Method** to *None* on every tip until it has been
+through [Tip Setup](#tip-setup), because the old ranges will fail every pick.
+
+## Tip Setup
+
+Do this for each tip before using part detection with it. Make the changes in the GUI, in
+**Machine Setup → Nozzle Tips → *tip* → Part Detection**: OpenPnP overwrites edits to `machine.xml`
+while it is running.
+
+1. **Take static readings.** In **Machine Controls → Actuators**, read the nozzle's sensor (VAC1
+   or VAC2) a few times each with the pump off, the tip open, and a finger over the tip. Expect
+   about +50 with the pump off, about −7000 or lower with a finger, and the open tip in between
+   (−1100 for N14, −5350 for N045).
+2. **Record seal curves.**
+   - Set part-off to *None* and part-on to *Difference*.
+   - Turn part-on **Establish Level** off and tick **After Pick**.
+   - Set both part-on ranges, Vacuum and Difference, to −32000 … 32000.
+   - Set the pick dwell to 2000 ms and the log level to Trace.
+   - Pick at least three parts, three times each, with **Feeders → Pick...** and then **Recycle**.
+     Include the smallest or narrowest part and the heaviest. For a small-bore tip such as N045,
+     also pick from an empty pocket, because its open tip takes much longer to settle.
+3. **Read the curves.** `bin/vacuum-log --min 1` lists every run, with each after-pick check as a
+   run of one sample. `--csv HH:MM:SS` exports one curve.
+4. **Work out and enter the settings** from the *weakest* curve, then set both methods to
+   *Absolute* (this will hide the Difference Range entry fields).
+
+   | Setting | Value |
+   |---|---|
+   | Part-on Vacuum Range, Low Value | About 600 below the finger reading |
+   | Part-on Vacuum Range, High Value | Midway between open and the weakest after-pick reading. Provisional until step 5 |
+   | Part-on Establish Level | On |
+   | Pick dwell | At least twice the time the slowest part takes to reach High |
+   | Part-off valve open | A time at which the weakest part is well clear of an open tip |
+   | Part-off Vacuum Range, Low Value | Midway between open and the weakest part at that time |
+   | Part-off Vacuum Range, High Value | 500 |
+   | Part-off valve close | 0 |
+   | Part-off Establish Level | Off |
+
+   Each pick starts with the pump off, so its curve also stands in for a stuck part on a cold pump.
+5. **Verify part-on.** Make about ten normal picks across the same parts. Then take a part out of
+   its pocket by hand and pick from the empty pocket, which must fail. Move High to midway between
+   open and the *worst* after-pick reading. Picks that stop early read weaker than the 2 s ones.
+6. **Verify part-off**, with both **After Place** and **Before Pick** ticked for the test.
+   - **Open tip:** every pick and recycle probes the open tip, and all of them should pass.
+   - **Stuck part:** put Kapton tape over the tip and press **Pick...**. It should stop with "Part
+     vacuum-detected on nozzle before pick" before the nozzle goes down. Remove the tape, and set
+     the feeder's feed count back by one.
+7. **Record the results** in the tables above and in [Nozzle Tip Setup](NozzleSetup.md).
 
 ## Still Open
 
@@ -340,7 +416,8 @@ These apply to OpenPnP 2.6 and are true on any machine, not just a LumenPnP:
   `bin/vacuum-log --messages` lists every failed check.
 - **Place dwell** ([#25]), currently a temporary 1000 ms. The reading is back at atmosphere in
   under 150 ms, and a longer wait doesn't help a part that's sticking for some other reason.
-- **Cross-checks** ([#41]): N045 on N2 and N24 on N1, plus the other four tips.
+- **N14 on N2** ([#41]): confirm with normal picks of `n15` and `u04`, and check the `n15` pick height.
+- **Cross-checks** ([#41]): N045 on N2 and N24 on N1, plus N08, N40 and N75.
 - **Reporting it to Opulo** ([#42]), since the one-byte read came with the LumenPnP 4.1 config.
 - **OpenPnP fixes:** the hidden part-off graph ([#43]), and stuck parts that are neither
   discarded nor retried ([#44]).
